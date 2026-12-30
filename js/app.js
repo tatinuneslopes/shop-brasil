@@ -2287,7 +2287,16 @@ async function processOrderCheckout() {
     address: customerAddress
   };
 
+  let pixGeneratedOk = false;
   try {
+    const orderItemsPayload = cart.map(item => ({
+      id: (item.product && item.product.id) || "produto",
+      title: (item.product && item.product.title) || "Produto Shopping Brasil",
+      description: item.color ? `Variação: ${item.color}` : "Pedido Shopping Brasil",
+      price: Number(getCartItemPrice(item).toFixed(2)),
+      quantity: item.quantity || 1
+    }));
+
     let response = await fetch("/api/pix", {
       method: "POST",
       headers: {
@@ -2296,6 +2305,7 @@ async function processOrderCheckout() {
       body: JSON.stringify({
         amount: finalTotal,
         identifier: orderNum.replace("#", ""),
+        items: orderItemsPayload,
         client: {
           name: customerName,
           email: customerEmail,
@@ -2307,17 +2317,25 @@ async function processOrderCheckout() {
     });
 
     let data = null;
-    if (response && response.ok) {
+    try {
       data = await response.json();
+    } catch (e) {
+      data = null;
     }
 
-    console.log("BravoPay Transaction Response:", data);
+    console.log("Sunize Transaction Response:", data);
 
     const pixCode = data ? (data.pixCode || data.qr_code || data.pixPayload) : null;
 
+    if (!response || !response.ok || !data || !data.success || !pixCode) {
+      const errMsg = (data && data.error) || "Não foi possível gerar o Pix na Sunize no momento. Tente novamente em instantes.";
+      showToast(`⚠️ ${errMsg}`);
+      return;
+    }
+
     window.currentTransaction = {
-      id: String((data && (data.transactionId || data.id)) || orderNum),
-      reference: randomRef,
+      id: String(data.transactionId || data.id || orderNum),
+      reference: String(data.identifier || orderNum.replace("#", "")),
       amount: totalInCents,
       paid: false,
       status: "pending",
@@ -2328,21 +2346,19 @@ async function processOrderCheckout() {
       localStorage.setItem("shopping_brasil_current_tx", JSON.stringify(window.currentTransaction));
     } catch(e) {}
 
-    if (data && pixCode) {
-      document.getElementById("pixCodeText").textContent = pixCode;
-      const qrUrl = data.qrImageSrc || `https://api.qrserver.com/v1/create-qr-code/?size=250x250&margin=10&data=${encodeURIComponent(pixCode)}`;
-      document.getElementById("pixQrImg").src = qrUrl;
-      document.getElementById("orderNumberDisplay").textContent = `#${data.transactionId || orderNum}`;
-      showToast("Cobrança Pix oficial gerada com sucesso!");
-    } else {
-      console.warn("BravoPay response without pixCode, using fallback:", data);
-      generateLocalPixFallback(finalTotal, orderNum);
-    }
+    document.getElementById("pixCodeText").textContent = pixCode;
+    const qrUrl = data.qrImageSrc || `https://api.qrserver.com/v1/create-qr-code/?size=250x250&margin=10&data=${encodeURIComponent(pixCode)}`;
+    document.getElementById("pixQrImg").src = qrUrl;
+    document.getElementById("orderNumberDisplay").textContent = `#${data.transactionId || orderNum.replace("#", "")}`;
+    showToast("Cobrança Pix gerada com sucesso via Sunize!");
+    pixGeneratedOk = true;
   } catch (err) {
-    console.warn("BravoPay fetch error, fallback activated:", err);
-    generateLocalPixFallback(finalTotal, orderNum);
+    console.warn("Sunize fetch error:", err);
+    showToast("⚠️ Erro de conexão ao gerar o Pix. Verifique sua internet e tente novamente.");
+    return;
   } finally {
     overlay.classList.remove("active");
+    if (!pixGeneratedOk) return;
     try {
       const orderItems = cart.map(item => ({
         title: item.product.title,
@@ -3212,24 +3228,104 @@ const PRODUCT_CUSTOM_REVIEWS = {
     "Amei demais! Peguei o modelo de 4 andares de 3 metros, ela é bem funda e alta como dá pra ver na foto. Cabem os adultos tranquilamente sentados para se refrescar nos dias de calor!",
     "Material super resistente de alta qualidade, acabamento das bordas arredondadas e não fura fácil. Comprei no Pix com frete grátis e o rastreio avisou tudo pelo WhatsApp.",
     "Melhor compra pro verão! Atendimento nota 10 da Shopping Brasil, veio muito bem embalada e com nota fiscal. Recomendo para toda família!"
+  ],
+  "ventilador-teto-led-120w-6-pas": [
+    "Rosqueei no bocal E27 do quarto e funcionou de primeira! Vento bem forte e silencioso, a luz LED tem 3 tons super bonitos e o controle remoto facilita demais.",
+    "Chegou super rápido e muito bem embalado! Pelo preço de R$ 29,90 valeu muito a pena, já pedi mais dois para a sala e cozinha.",
+    "Excelente produto! As 6 pás são bem firmes, não trepida nada no teto e a luminária ilumina o quarto inteiro. Super recomendo!",
+    "Muito prático de instalar, não precisei chamar eletricista. O timer do controle remoto é ótimo para dormir com ele ligado.",
+    "Entrega nota 10 pela Shopping Brasil! Funciona perfeitamente e superou minhas expectativas."
+  ],
+  "air-fryer-gaabor-6-5l-touch": [
+    "Que espetáculo de Air Fryer! Os 6,5 litros são enormes, cabe até um frango inteiro. O visor transparente é sensacional para acompanhar o ponto sem abrir.",
+    "Aproveitei o desconto de 90% e peguei a 220V! Painel touch super responsivo, esquenta muito rápido e faz batata bem crocante sem óleo.",
+    "Chegou impecável em 3 dias, muito bem protegida na caixa original. Acabamento lindo preto com inox, deixou minha cozinha muito mais moderna.",
+    "Testei nas funções de bife, asas de frango e pão de queijo, todas ficaram perfeitas. Muito fácil de lavar!",
+    "Melhor compra do ano na Shopping Brasil! Grande, silenciosa e a função manter quente quebra um galho enorme."
+  ],
+  "movitsports-bicicleta-ergometrica-spinning-120kg": [
+    "Bike super firme e silenciosa! O sistema por correia realmente não faz barulho nenhum, consigo treinar cedo sem acordar ninguém em casa.",
+    "Estrutura bem pesada e resistente, aguentou tranquilamente meus treinos intensos de spinning. O ajuste de resistência é bem preciso.",
+    "Chegou certinho na caixa com todas as peças para montagem rápida. Pelo preço promocional foi um achado inacreditável!",
+    "Selim confortável, ajustes de altura práticos e o suporte para celular ajuda muito a acompanhar as aulas no YouTube.",
+    "Recomendo demais a Shopping Brasil! Ótima qualidade profissional para treinar em casa todos os dias."
+  ],
+  "kit-12-pratos-vidro-borda-dourada": [
+    "Os pratos são simplesmente deslumbrantes! A borda dourada dá um toque de luxo incrível na mesa de jantar, todo mundo elogiou na ceia.",
+    "Chegaram todos os 12 intactos, super bem embalados com muito plástico bolha! Os 6 de 26 cm e os 6 de 19 cm têm acabamento impecável.",
+    "Qualidade maravilhosa pelo valor de R$ 49,90! O vidro é grosso, brilhante e fica perfeito na mesa posta de fim de ano.",
+    "Amei demais! Comprei dois kits para receber a família toda e não me arrependo, parecem pratos de loja de decoração caríssima.",
+    "Entrega rápida e muito cuidadosa. Super recomendo a Shopping Brasil!"
+  ],
+  "kit-sutias-poliamida-sem-aro": [
+    "Amei demais! Comprei o kit 3 Nude e o Preto, Nude, Branco no tamanho M e vestiram perfeitamente. Tecido super macio que não marca na roupa!",
+    "Chegaram super rápido, muito bem dobradinhos e cheirosos! Não tem aro então não machuca nada, uso o dia inteiro sem sentir incômodo.",
+    "Super confortáveis e com ótima sustentação! Pedi o tamanho G e a modelagem natural ficou linda, as alças largas fazem toda diferença.",
+    "Comprei o 3 Colorido para experimentar e me apaixonei pela qualidade da poliamida. Pelo valor de R$ 19,90 vou voltar para pedir mais kits!",
+    "Acabamento impecável, sem costura que aperta e os 3 ajustes nas costas são ótimos. Recomendo muito para todas as mulheres!"
+  ],
+  "tomi-mito-mochila-escolar-3-pecas-x219": [
+    "Minha filha ficou encantada! Peguei a cor Rosa e veio exatamente igual à foto, mochila bem grande e reforçada com bolsa de mão e estojo combinando.",
+    "Comprei a Preta para a faculdade e cabe notebook, cadernos e garrafinha com folga. Zíperes fortes e tecido de ótima qualidade.",
+    "Chegou super rápido! A cor Vermelha ao vivo é ainda mais bonita, costura muito bem feita e as alças acolchoadas não machucam o ombro.",
+    "Kit completo de 3 peças muito prático para o dia a dia! Recomendo demais aproveitar essa promoção da Shopping Brasil.",
+    "Espaçosa, bonita e muito bem acabada. Pedi a Roxa e chegou certinho no prazo!"
+  ],
+  "kit-3-mochila-multineos-flor-fofo": [
+    "A mochila Azul é linda demais! O detalhe em matelassê e o chaveiro de flor deixaram minha filha apaixonada, e o estojo com elásticos para lápis é enorme.",
+    "Comprei a Preta e chegou certinho igualzinho à foto! Material bem resistente, acabamento caprichado e muitos bolsos internos.",
+    "Muito fofa e espaçosa! A cor Rosa é um encanto e os zíperes deslizam super bem. Valeu cada centavo!",
+    "Excelente qualidade da Multineos Original! Ideal tanto para a escola quanto para viagens curtas.",
+    "Chegou bem embalada e rápido demais! Atendimento nota 10 da Shopping Brasil."
   ]
 };
+
+const FEMALE_BRAZILIAN_REVIEWERS = [
+  { name: "Camila Ferreira", city: "São Paulo - SP" },
+  { name: "Juliana Santos", city: "Rio de Janeiro - RJ" },
+  { name: "Fernanda Oliveira", city: "Belo Horizonte - MG" },
+  { name: "Mariana Costa", city: "Curitiba - PR" },
+  { name: "Patrícia Almeida", city: "Salvador - BA" }
+];
 
 function getProductSpecificReviews(prod) {
   if (!prod) {
     prod = currentProduct || (typeof PRODUCTS !== "undefined" && PRODUCTS.length > 0 ? PRODUCTS[0] : null);
   }
-  const prodImg = (prod && prod.id === "drone-cz11-pro-brushless") ? "images/loja/drone-cz11-maleta.png" : ((prod && prod.id === "triciclo-eletrico-drift-infantil") ? "images/loja/triciclo-drift-menina-comentario.jpg" : ((prod && prod.id === "hoverboard-eletrico-600w") ? "images/loja/hoverboard-menina-comentario-1.jpg" : ((prod && prod.id === "piscina-inflavel-azul-pvc-reforcada") ? "images/loja/piscina-inflavel-azul-1.jpg" : ((prod && prod.image) ? prod.image : ""))));
-  const secondPhoto = (prod && (prod.id === "drone-cz11-pro-brushless" || prod.id === "triciclo-eletrico-drift-infantil")) ? "" : ((prod && prod.id === "hoverboard-eletrico-600w") ? "images/loja/hoverboard-caixa-comentario.png" : ((prod && prod.id === "piscina-inflavel-azul-pvc-reforcada") ? "images/loja/piscina-inflavel-azul-3m-video-frame.jpg" : ((prod && prod.images && prod.images.length > 1) ? prod.images[1] : "")));
+  const prodImg = (prod && prod.id === "drone-cz11-pro-brushless")
+    ? "images/loja/drone-cz11-maleta.png"
+    : ((prod && prod.id === "triciclo-eletrico-drift-infantil")
+      ? "images/loja/triciclo-drift-menina-comentario.jpg"
+      : ((prod && prod.id === "hoverboard-eletrico-600w")
+        ? "images/loja/hoverboard-menina-comentario-1.jpg"
+        : ((prod && prod.id === "piscina-inflavel-azul-pvc-reforcada")
+          ? "images/loja/piscina-inflavel-azul-1.jpg"
+          : ((prod && prod.id === "kit-sutias-poliamida-sem-aro")
+            ? "images/loja/sutia-poliamida-5.jpg"
+            : ((prod && prod.id === "kit-12-pratos-vidro-borda-dourada")
+              ? "images/loja/kit-12-pratos-dourado-2.jpg"
+              : ((prod && prod.image) ? prod.image : ""))))));
+  const secondPhoto = (prod && (prod.id === "drone-cz11-pro-brushless" || prod.id === "triciclo-eletrico-drift-infantil"))
+    ? ""
+    : ((prod && prod.id === "hoverboard-eletrico-600w")
+      ? "images/loja/hoverboard-caixa-comentario.png"
+      : ((prod && prod.id === "piscina-inflavel-azul-pvc-reforcada")
+        ? "images/loja/piscina-inflavel-azul-3m-video-frame.jpg"
+        : ((prod && prod.id === "kit-sutias-poliamida-sem-aro")
+          ? "images/loja/sutia-poliamida-9.jpg"
+          : ((prod && prod.id === "kit-12-pratos-vidro-borda-dourada")
+            ? "images/loja/kit-12-pratos-dourado-4.jpg"
+            : ((prod && prod.images && prod.images.length > 1) ? prod.images[1] : "")))));
   const prodIdx = (typeof PRODUCTS !== "undefined" && Array.isArray(PRODUCTS))
     ? Math.max(0, PRODUCTS.findIndex(p => p.id === (prod ? prod.id : "")))
     : 0;
 
-  const r1 = BRAZILIAN_REVIEWERS[(prodIdx * 5 + 0) % BRAZILIAN_REVIEWERS.length];
-  const r2 = BRAZILIAN_REVIEWERS[(prodIdx * 5 + 1) % BRAZILIAN_REVIEWERS.length];
-  const r3 = BRAZILIAN_REVIEWERS[(prodIdx * 5 + 2) % BRAZILIAN_REVIEWERS.length];
-  const r4 = BRAZILIAN_REVIEWERS[(prodIdx * 5 + 3) % BRAZILIAN_REVIEWERS.length];
-  const r5 = BRAZILIAN_REVIEWERS[(prodIdx * 5 + 4) % BRAZILIAN_REVIEWERS.length];
+  const isFemaleOnly = Boolean(prod && prod.id === "kit-sutias-poliamida-sem-aro");
+  const r1 = isFemaleOnly ? FEMALE_BRAZILIAN_REVIEWERS[0] : BRAZILIAN_REVIEWERS[(prodIdx * 5 + 0) % BRAZILIAN_REVIEWERS.length];
+  const r2 = isFemaleOnly ? FEMALE_BRAZILIAN_REVIEWERS[1] : BRAZILIAN_REVIEWERS[(prodIdx * 5 + 1) % BRAZILIAN_REVIEWERS.length];
+  const r3 = isFemaleOnly ? FEMALE_BRAZILIAN_REVIEWERS[2] : BRAZILIAN_REVIEWERS[(prodIdx * 5 + 2) % BRAZILIAN_REVIEWERS.length];
+  const r4 = isFemaleOnly ? FEMALE_BRAZILIAN_REVIEWERS[3] : BRAZILIAN_REVIEWERS[(prodIdx * 5 + 3) % BRAZILIAN_REVIEWERS.length];
+  const r5 = isFemaleOnly ? FEMALE_BRAZILIAN_REVIEWERS[4] : BRAZILIAN_REVIEWERS[(prodIdx * 5 + 4) % BRAZILIAN_REVIEWERS.length];
 
   const customTexts = prod && PRODUCT_CUSTOM_REVIEWS[prod.id];
   let comments = [];

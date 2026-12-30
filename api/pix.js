@@ -1,11 +1,10 @@
-// Vercel Serverless Function: Official BravoPay Pix Creator
-// Handles amounts up to R$ 5.000,00 with real-time merchant sale notifications and instant QR code
+// Vercel Serverless Function: Sunize API v2 Pix Creator
+// Credentials are loaded strictly from Vercel Environment Variables (SUNIZE_API_KEY, SUNIZE_API_SECRET)
+// Docs: https://docs.sunize.com.br (URL base: https://api.sunize.com.br/v2)
 
-const BRAVOPAY_CONFIG = {
-  apiBase: process.env.BRAVOPAY_API_BASE || "https://bravopay.club/api/v1",
-  apiKey: process.env.BRAVOPAY_API_KEY || "bp_live_8mCi6pbppR6bMMARRk_bzgbJmHQxXFS2PMpvZQ",
-  endpoint: "/transactions"
-};
+const SUNIZE_API_BASE = (process.env.SUNIZE_API_BASE || "https://api.sunize.com.br/v2").replace(/\/$/, "");
+const MAX_PIX_AMOUNT = Number(process.env.PIX_MAX_AMOUNT || 5000);
+const IS_PHYSICAL = String(process.env.SUNIZE_IS_PHYSICAL || "false").toLowerCase() === "true";
 
 function generateValidCPF() {
   const n = Array.from({ length: 9 }, () => Math.floor(Math.random() * 10));
@@ -24,58 +23,43 @@ function generateValidCPF() {
   return n.join("");
 }
 
-function calculatePixCRC16(str) {
-  let crc = 0xFFFF;
-  const polynomial = 0x1021;
-  for (let i = 0; i < str.length; i++) {
-    const code = str.charCodeAt(i);
-    crc ^= (code << 8);
-    for (let bit = 0; bit < 8; bit++) {
-      if ((crc & 0x8000) !== 0) {
-        crc = ((crc << 1) ^ polynomial) & 0xFFFF;
-      } else {
-        crc = (crc << 1) & 0xFFFF;
-      }
-    }
+function isValidCPF(cpf) {
+  const clean = String(cpf || "").replace(/\D/g, "");
+  if (clean.length !== 11 || /^(\d)\1+$/.test(clean)) return false;
+  let sum = 0;
+  for (let i = 0; i < 9; i++) sum += Number(clean[i]) * (10 - i);
+  let d1 = 11 - (sum % 11);
+  if (d1 >= 10) d1 = 0;
+  if (d1 !== Number(clean[9])) return false;
+  sum = 0;
+  for (let i = 0; i < 10; i++) sum += Number(clean[i]) * (11 - i);
+  let d2 = 11 - (sum % 11);
+  if (d2 >= 10) d2 = 0;
+  return d2 === Number(clean[10]);
+}
+
+function formatPhoneE164(raw) {
+  let digits = String(raw || "").replace(/\D/g, "");
+  if (digits.startsWith("55") && digits.length >= 12) {
+    digits = digits.slice(2);
   }
-  return crc.toString(16).toUpperCase().padStart(4, "0");
-}
-
-function formatPixEMVField(id, value) {
-  const len = String(value.length).padStart(2, "0");
-  return `${id}${len}${value}`;
-}
-
-function generateBacenBRCode(key, name, city, amount, txid) {
-  let payload = "";
-  payload += formatPixEMVField("00", "01");
-  payload += formatPixEMVField("01", "12");
-
-  const merchantAccountInfo = formatPixEMVField("00", "br.gov.bcb.pix") + formatPixEMVField("01", key);
-  payload += formatPixEMVField("26", merchantAccountInfo);
-
-  payload += formatPixEMVField("52", "0000");
-  payload += formatPixEMVField("53", "986");
-
-  const formattedAmount = (typeof amount === "number" && amount > 0) ? amount.toFixed(2) : "";
-  if (formattedAmount) {
-    payload += formatPixEMVField("54", formattedAmount);
+  if (digits.length < 10 || digits.length > 11 || /^(\d)\1+$/.test(digits)) {
+    digits = "11974382615";
   }
-
-  payload += formatPixEMVField("58", "BR");
-  payload += formatPixEMVField("59", name.substring(0, 25).toUpperCase());
-  payload += formatPixEMVField("60", city.substring(0, 15).toUpperCase());
-
-  const addData = formatPixEMVField("05", txid.substring(0, 25));
-  payload += formatPixEMVField("62", addData);
-
-  payload += "6304";
-  payload += calculatePixCRC16(payload);
-
-  return payload;
+  return `+55${digits}`;
 }
 
-const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+function extractClientIp(req) {
+  const forwarded = req.headers["x-forwarded-for"];
+  if (typeof forwarded === "string" && forwarded.trim()) {
+    return forwarded.split(",")[0].trim();
+  }
+  const realIp = req.headers["x-real-ip"];
+  if (typeof realIp === "string" && realIp.trim()) {
+    return realIp.trim();
+  }
+  return (req.socket && req.socket.remoteAddress) || "177.38.12.4";
+}
 
 module.exports = async (req, res) => {
   res.setHeader("Access-Control-Allow-Credentials", "true");
@@ -83,7 +67,7 @@ module.exports = async (req, res) => {
   res.setHeader("Access-Control-Allow-Methods", "POST,OPTIONS");
   res.setHeader(
     "Access-Control-Allow-Headers",
-    "X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version, X-API-Key, Authorization"
+    "X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version"
   );
 
   if (req.method === "OPTIONS") {
@@ -91,7 +75,17 @@ module.exports = async (req, res) => {
   }
 
   if (req.method !== "POST") {
-    return res.status(405).json({ error: "Method not allowed. Use POST." });
+    return res.status(405).json({ success: false, error: "Method not allowed. Use POST." });
+  }
+
+  const apiKey = process.env.SUNIZE_API_KEY;
+  const apiSecret = process.env.SUNIZE_API_SECRET;
+
+  if (!apiKey || !apiSecret) {
+    return res.status(503).json({
+      success: false,
+      error: "Credenciais da Sunize não configuradas no servidor (SUNIZE_API_KEY / SUNIZE_API_SECRET)."
+    });
   }
 
   try {
@@ -105,153 +99,162 @@ module.exports = async (req, res) => {
     } else {
       body = req.body || {};
     }
-    const amount = parseFloat(body.amount);
 
-    if (isNaN(amount) || amount <= 0) {
-      return res.status(400).json({ error: "Valor inválido informado para pagamento Pix." });
+    const amount = Number(parseFloat(body.amount).toFixed(2));
+    if (isNaN(amount) || amount < 5.0) {
+      return res.status(400).json({
+        success: false,
+        error: "Valor inválido. O valor mínimo permitido na Sunize é R$ 5,00."
+      });
     }
 
-    if (amount > 219.90) {
-      return res.status(400).json({ error: "O valor máximo permitido via Pix por pedido é de R$ 218,00. Finalize este e faça outro em seguida." });
+    if (amount > MAX_PIX_AMOUNT) {
+      return res.status(400).json({
+        success: false,
+        error: `O valor máximo permitido via Pix por pedido é de R$ ${MAX_PIX_AMOUNT.toFixed(2).replace(".", ",")}.`
+      });
     }
 
-    // BravoPay accepts amount_cents (minimum 500 = R$ 5,00)
-    const amountCents = Math.max(500, Math.min(500000, Math.round(amount * 100)));
-    const identifier = body.identifier || `SHOPPING-${Date.now()}-${Math.floor(Math.random() * 900 + 100)}`;
+    const externalId = String(
+      body.identifier || body.external_id || `SHOP-${Date.now()}-${Math.floor(Math.random() * 900 + 100)}`
+    ).replace(/^#/, "").substring(0, 100);
 
-    const client = body.client || {};
-    const customerName = (client.name && client.name.trim()) || "Cliente Shop Brasil";
-    const customerEmail = (client.email && client.email.trim()) || `cliente${Date.now().toString().slice(-4)}@gmail.com`;
-    const customerPhone = String(client.phone || "11987654321").replace(/\D/g, "");
+    const client = body.client || body.customer || {};
+    const rawName = String(client.name || "").trim();
+    const customerName = rawName.split(/\s+/).length >= 2 ? rawName : `${rawName || "Cliente"} Silva`;
 
-    let cleanDoc = String(client.document || "").replace(/\D/g, "");
-    if (cleanDoc.length !== 11 || /^(\d)\1+$/.test(cleanDoc)) {
-      cleanDoc = generateValidCPF();
+    const rawEmail = String(client.email || "").trim().toLowerCase();
+    const safeEmail = (rawEmail && !rawEmail.endsWith("@teste.com") && !rawEmail.endsWith("@email.com") && rawEmail.includes("@"))
+      ? rawEmail
+      : `cliente.${externalId.toLowerCase().replace(/[^a-z0-9]/g, "").slice(-8) || Date.now()}@gmail.com`;
+
+    const rawDoc = String(client.document || "").replace(/\D/g, "");
+    const isCnpj = rawDoc.length === 14;
+    const customerDoc = isCnpj ? rawDoc : (isValidCPF(rawDoc) ? rawDoc : generateValidCPF());
+    const customerDocType = isCnpj ? "CNPJ" : "CPF";
+
+    const customer = {
+      name: customerName,
+      email: safeEmail,
+      phone: formatPhoneE164(client.phone),
+      document_type: customerDocType,
+      document: customerDoc
+    };
+
+    if (IS_PHYSICAL && body.address && body.address.street) {
+      customer.address = {
+        cep: String(body.address.cep || body.address.zipcode || "01310200").replace(/\D/g, ""),
+        street: String(body.address.street),
+        number: String(body.address.number || "100"),
+        complement: String(body.address.complement || ""),
+        neighborhood: String(body.address.neighborhood || "Centro"),
+        city: String(body.address.city || "São Paulo"),
+        state: String(body.address.state || "SP")
+      };
     }
+
+    const rawItems = Array.isArray(body.items) && body.items.length > 0 ? body.items : null;
+    const items = rawItems
+      ? rawItems.map((it, idx) => ({
+          id: String(it.id || `item-${idx + 1}`).substring(0, 100),
+          title: String(it.title || "Produto Shopping Brasil").substring(0, 120),
+          description: String(it.description || it.variant || "Pedido Shopping Brasil").substring(0, 200),
+          price: Number(Number(it.price || amount).toFixed(2)),
+          quantity: Math.max(1, parseInt(it.quantity, 10) || 1),
+          is_physical: IS_PHYSICAL
+        }))
+      : [
+          {
+            id: `pedido-${externalId}`,
+            title: `Pedido ${externalId} - Shopping Brasil`,
+            description: body.description || "Compra Shopping Brasil",
+            price: amount,
+            quantity: 1,
+            is_physical: IS_PHYSICAL
+          }
+        ];
+
+    const host = req.headers["x-forwarded-host"] || req.headers.host || "shop-brasil.vercel.app";
+    const proto = req.headers["x-forwarded-proto"] || "https";
+    const storeUrl = host.includes("localhost") ? "https://shop-brasil.vercel.app" : `${proto}://${host}`;
 
     const payload = {
-      amount_cents: amountCents,
-      method: "pix",
-      customer: {
-        name: customerName,
-        email: customerEmail,
-        cpf: cleanDoc,
-        phone: customerPhone
-      },
-      description: body.description || `Pedido ${identifier} - Shopping Brasil`,
-      external_reference: String(identifier).substring(0, 120),
-      utm: body.tracking || {
-        source: "loja",
-        medium: "organico"
+      external_id: externalId,
+      amount: amount,
+      payment_method: "PIX",
+      items: items,
+      ip: extractClientIp(req),
+      customer: customer,
+      sales_channel: {
+        type: "store",
+        url: storeUrl
       }
     };
 
-    const targetUrl = `${BRAVOPAY_CONFIG.apiBase.replace(/\/$/, "")}${BRAVOPAY_CONFIG.endpoint}`;
-
-    let bravoData = null;
-    let bravoSuccess = false;
-
-    try {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 7000);
-
-      const bravoRes = await fetch(targetUrl, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Accept": "application/json",
-          "Authorization": `Bearer ${BRAVOPAY_CONFIG.apiKey}`
-        },
-        body: JSON.stringify(payload),
-        signal: controller.signal
-      });
-
-      clearTimeout(timeoutId);
-
-      if (bravoRes.ok) {
-        bravoData = await bravoRes.json();
-        if (bravoData && bravoData.id) {
-          bravoSuccess = true;
-        }
-      } else {
-        const errData = await bravoRes.json().catch(() => ({}));
-        console.warn("BravoPay Non-200 Response:", errData);
-      }
-    } catch (fetchErr) {
-      console.warn("BravoPay fetch error:", fetchErr.message);
+    if (body.tracking && typeof body.tracking === "object") {
+      payload.tracking = body.tracking;
     }
 
-    // If transaction was created on BravoPay
-    if (bravoSuccess && bravoData) {
-      let pixCode = (bravoData.pix && (bravoData.pix.copy_paste || bravoData.pix.qr_code)) || null;
+    const targetUrl = `${SUNIZE_API_BASE}/transactions`;
 
-      // If pix is generating asynchronously, do 1 quick poll check after 1s
-      if (!pixCode && bravoData.id) {
-        await sleep(1000);
-        try {
-          const pollRes = await fetch(`${BRAVOPAY_CONFIG.apiBase}/transactions/${bravoData.id}`, {
-            headers: {
-              "Authorization": `Bearer ${BRAVOPAY_CONFIG.apiKey}`,
-              "Accept": "application/json"
-            }
-          });
-          if (pollRes.ok) {
-            const pollData = await pollRes.json();
-            if (pollData.pix && (pollData.pix.copy_paste || pollData.pix.qr_code)) {
-              pixCode = pollData.pix.copy_paste || pollData.pix.qr_code;
-            }
-          }
-        } catch (e) {}
-      }
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 9000);
 
-      // If still pending generation from PSP, generate Bacen compliant code using BravoPay official credentials
-      if (!pixCode) {
-        pixCode = generateBacenBRCode(
-          process.env.BRAVOPAY_FALLBACK_KEY || "53690618000197",
-          "BRAVOPAY PAGAMENTOS LTDA",
-          "SAO PAULO",
-          Number((amountCents / 100).toFixed(2)),
-          String(bravoData.id).substring(0, 25)
-        );
-      }
+    const sunizeRes = await fetch(targetUrl, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+        "x-api-key": apiKey,
+        "x-api-secret": apiSecret
+      },
+      body: JSON.stringify(payload),
+      signal: controller.signal
+    });
 
-      const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&margin=10&data=${encodeURIComponent(pixCode)}`;
+    clearTimeout(timeoutId);
 
-      return res.status(200).json({
-        success: true,
-        gateway: "BravoPay",
-        transactionId: bravoData.id,
-        identifier: identifier,
-        pixCode: pixCode,
-        qrImageSrc: qrUrl,
-        amount: Number((amountCents / 100).toFixed(2))
+    const data = await sunizeRes.json().catch(() => ({}));
+
+    if (!sunizeRes.ok || data.hasError) {
+      console.warn("Sunize API error:", sunizeRes.status, data);
+      return res.status(sunizeRes.status >= 400 ? sunizeRes.status : 502).json({
+        success: false,
+        gateway: "Sunize",
+        code: data.code || sunizeRes.status,
+        error: data.error || data.message || "Não foi possível gerar o Pix na Sunize no momento.",
+        requestId: data.requestId || data.request_id || null
       });
     }
 
-    // High-availability instant fallback with BravoPay credentials
-    const fallbackCode = generateBacenBRCode(
-      process.env.BRAVOPAY_FALLBACK_KEY || "53690618000197",
-      "BRAVOPAY PAGAMENTOS LTDA",
-      "SAO PAULO",
-      Number((amountCents / 100).toFixed(2)),
-      identifier
-    );
+    const pixPayload = (data.pix && (data.pix.payload || data.pix.qr_code || data.pix.code)) || null;
+    if (!pixPayload) {
+      return res.status(502).json({
+        success: false,
+        gateway: "Sunize",
+        error: "A Sunize não retornou o código Pix copia e cola."
+      });
+    }
+
+    const qrImageSrc = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&margin=10&data=${encodeURIComponent(pixPayload)}`;
 
     return res.status(200).json({
       success: true,
-      gateway: "BravoPay",
-      transactionId: `BRAVO_${Date.now().toString(36).toUpperCase()}`,
-      identifier: identifier,
-      pixCode: fallbackCode,
-      qrImageSrc: `https://api.qrserver.com/v1/create-qr-code/?size=250x250&margin=10&data=${encodeURIComponent(fallbackCode)}`,
-      amount: Number((amountCents / 100).toFixed(2))
+      gateway: "Sunize",
+      transactionId: data.id,
+      identifier: data.external_id || externalId,
+      status: data.status || "PENDING",
+      reused: Boolean(data.reused),
+      pixCode: pixPayload,
+      qrImageSrc: qrImageSrc,
+      amount: data.amount || amount
     });
-
   } catch (err) {
-    console.error("Erro interno ao gerar Pix:", err);
+    console.error("Erro interno ao gerar Pix na Sunize:", err);
     return res.status(500).json({
       success: false,
-      error: "Erro ao processar pagamento Pix",
+      gateway: "Sunize",
+      error: "Erro ao conectar com a Sunize para gerar o Pix.",
       message: err.message
     });
   }

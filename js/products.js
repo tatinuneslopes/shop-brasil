@@ -32,6 +32,266 @@ const CATEGORIES = [
 ];
 
 const PRODUCTS = [
+  // ==========================================
+  // NOVIDADES - QUEIMA DE ESTOQUE FIM DE ANO
+  // ==========================================
+  {
+    id: "ventilador-teto-led-120w-6-pas",
+    title: "Ventilador de Teto LED 120W 6 Pás Bivolt com Controle Remoto, 3 Cores de Luz e Luminária Silenciosa",
+    category: "casa",
+    categoryName: "Casa & Conforto",
+    price: 29.90,
+    oldPrice: 78.24,
+    discount: "-62%",
+    sold: "3.480",
+    rating: 4.9,
+    reviews: 1240,
+    image: "images/loja/ventilador-led-120w-1.jpg",
+    images: [
+      "images/loja/ventilador-led-120w-1.jpg",
+      "images/loja/ventilador-led-120w-2.jpg",
+      "images/loja/ventilador-led-120w-3.jpg",
+      "images/loja/ventilador-led-120w-4.jpg",
+      "images/loja/ventilador-led-120w-5.jpg"
+    ],
+    badge: "🔥 Queima de Estoque",
+    freeShipping: true,
+    urgency: {
+      viewers: "2.640",
+      stock: "18"
+    },
+    description: "Ventilador de Teto LED 120W 6 Pás Bivolt com Controle Remoto, 3 Cores de Luz e Luminária Silenciosa. Instalação simples direto no soquete E27 — basta rosquear como uma lâmpada comum! Possui 6 hélices silenciosas de alto desempenho, 6 velocidades de ventilação, temporizador (1H/2H/4H/8H), luz LED integrada com 3 temperaturas de cor e diâmetro compacto de 42 cm. Acompanha 1 controle remoto. Envio imediato da Loja Oficial Shopping Brasil."
+  },
+  {
+    id: "air-fryer-gaabor-6-5l-touch",
+    title: "Fritadeira Air Fryer 6.5L Grande Tela Touch Digital Sem Óleo Gaabor com Agendamento e Conservação de Calor",
+    category: "eletro",
+    categoryName: "Eletrodomésticos",
+    price: 69.90,
+    oldPrice: 690.00,
+    discount: "-90%",
+    sold: "4.120",
+    rating: 4.9,
+    reviews: 1685,
+    image: "images/loja/air-fryer-gaabor-65l-1.png",
+    images: [
+      "images/loja/air-fryer-gaabor-65l-1.png",
+      "images/loja/air-fryer-gaabor-65l-2.jpg",
+      "images/loja/air-fryer-gaabor-65l-3.jpg",
+      "images/loja/air-fryer-gaabor-65l-4.jpg",
+      "images/loja/air-fryer-gaabor-65l-5.png"
+    ],
+    voltageLabel: "Voltagem:",
+    voltages: [
+      "110V",
+      "220V"
+    ],
+    voltageDeltas: {
+      "220V": 10.00
+    },
+    badge: "🔥 -90% OFF • Visor Transparente",
+    freeShipping: true,
+    urgency: {
+      viewers: "3.120",
+      stock: "12"
+    },
+    description: "Fritadeira Air Fryer 6.5L Grande Tela Touch Digital Sem Óleo Gaabor com Agendamento e Conservação de Calor. Super capacidade de 6,5 litros (287 x 281 x 369 mm) com amplo visor transparente para acompanhar o ponto dos alimentos sem abrir a gaveta. Painel LED Touch inteligente com 12 funções pré-programadas (batatas fritas, peixe, camarão, legumes, bife, linguiça, asas de frango, pizza, pão, bolo, frutas secas e manter quente). Disponível em 110V e 220V com garantia e envio imediato Shopping Brasil."
+  },
+  {
+    id: "movitsports-bicicleta-ergometrica-spinning-120kg",
+    title: "Movitsports Bicicleta Bike Ergométrica Spinning Academia Fitness Profissional 120kg",
+    category: "casa",
+    categoryName: "Casa & Conforto",
+    price: 89.90,
+    oldPrice: 999.99,
+    discount: "-91%",
+    sold: "2.840",
+    rating: 4.9,
+    reviews: 965,
+    image: "images/loja/bike-spinning-movit-1.jpg",
+    images: [
+      "images/loja/bike-spinning-movit-1.jpg",
+      "images/loja/bike-spinning-movit-2.jpg",
+      "images/loja/bike-spinning-movit-3.jpg",
+      "images/loja/bike-spinning-movit-4.png",
+      "images/loja/bike-spinning-movit-5.jpg"
+    ],
+    badge: "🔥 -91% OFF • Queima de Estoque",
+    freeShipping: true,
+    urgency: {
+      viewers: "2.890",
+      stock: "9"
+    },
+    description: "Movitsports Bicicleta Bike Ergométrica Spinning Academia Fitness Profissional até 120kg. Estrutura reforçada super estável e silenciosa com sistema de acionamento por correia durável e de baixo ruído. Controle gradual de resistência por fricção de 0 a 100% (aquecimento, treino cardiovascular, resistência e força). Selim e guidão ajustáveis para diferentes alturas, pedais com firma-pé e suporte para celular/tablet. Ideal para treinar em casa com performance de academia."
+  },
+  {
+    id: "kit-12-pratos-vidro-borda-dourada",
+    title: "Kit 12 Pratos de Vidro com Borda Dourada — 6 Grandes de 26 cm e 6 Pequenos de 19 cm",
+    category: "natal",
+    categoryName: "Especial de Natal 🎄",
+    price: 49.90,
+    oldPrice: 120.00,
+    discount: "-58%",
+    sold: "3.650",
+    rating: 4.9,
+    reviews: 1410,
+    image: "images/loja/kit-12-pratos-dourado-1.jpg",
+    images: [
+      "images/loja/kit-12-pratos-dourado-1.jpg",
+      "images/loja/kit-12-pratos-dourado-2.jpg",
+      "images/loja/kit-12-pratos-dourado-3.jpg",
+      "images/loja/kit-12-pratos-dourado-4.jpg",
+      "images/loja/kit-12-pratos-dourado-5.jpg"
+    ],
+    badge: "✨ Mesa Posta Luxo • 12 Peças",
+    freeShipping: true,
+    urgency: {
+      viewers: "2.580",
+      stock: "15"
+    },
+    description: "Kit 12 Pratos de Vidro com Borda Dourada — 6 Grandes rasos de 26 cm e 6 Pequenos de sobremesa/entrada de 19 cm. Acabamento sofisticado com borda dourada vazada em alto relevo, perfeito para ceias de Natal, Réveillon, jantares especiais e datas comemorativas. Vidro resistente de excelente brilho e fácil limpeza, embalado com proteção reforçada para chegar intacto até a sua casa."
+  },
+  {
+    id: "kit-sutias-poliamida-sem-aro",
+    title: "Kit até 5 Sutiãs Poliamida Sem Aro com 3 Ajustes Confortável Básico Reforçado de Poliamida Suporte Tridimensional e Sem Costura",
+    category: "beleza",
+    categoryName: "Saúde & Beleza",
+    price: 19.90,
+    oldPrice: 79.90,
+    discount: "-75%",
+    sold: "4.910",
+    rating: 4.9,
+    reviews: 1980,
+    image: "images/loja/sutia-poliamida-1.jpg",
+    images: [
+      "images/loja/sutia-poliamida-1.jpg",
+      "images/loja/sutia-poliamida-2.jpg",
+      "images/loja/sutia-poliamida-3.jpg",
+      "images/loja/sutia-poliamida-4.jpg",
+      "images/loja/sutia-poliamida-5.jpg",
+      "images/loja/sutia-poliamida-6.png",
+      "images/loja/sutia-poliamida-7.jpg",
+      "images/loja/sutia-poliamida-8.jpg",
+      "images/loja/sutia-poliamida-9.jpg",
+      "images/loja/sutia-poliamida-tabela.png"
+    ],
+    optionLabel: "Cor (7):",
+    colors: [
+      "PRETO, NUDE, BRANCO",
+      "3 NUDE",
+      "2 NUDE 1 PRETO",
+      "3 COLORIDO",
+      "3 PRETO",
+      "3 BRANCO",
+      "2 PRETO 1 NUDE"
+    ],
+    colorImages: {
+      "PRETO, NUDE, BRANCO": "images/loja/sutia-poliamida-5.jpg",
+      "3 NUDE": "images/loja/sutia-poliamida-3.jpg",
+      "2 NUDE 1 PRETO": "images/loja/sutia-poliamida-6.png",
+      "3 COLORIDO": "images/loja/sutia-poliamida-9.jpg",
+      "3 PRETO": "images/loja/sutia-poliamida-5.jpg",
+      "3 BRANCO": "images/loja/sutia-poliamida-5.jpg",
+      "2 PRETO 1 NUDE": "images/loja/sutia-poliamida-6.png"
+    },
+    voltageLabel: "Tamanho:",
+    voltages: [
+      "P",
+      "M",
+      "G",
+      "GG"
+    ],
+    badge: "🔥 Oferta Relâmpago • -75% OFF",
+    freeShipping: true,
+    urgency: {
+      viewers: "3.150",
+      stock: "19"
+    },
+    description: "Kit até 5 Sutiãs Poliamida Sem Aro com 3 Ajustes Confortável Básico Reforçado de Poliamida com Suporte Tridimensional e Sem Costura. Modelagem anatômica com efeito push-up suave (tamanhos P e M com bolha push-up; G e GG sem bolha para modelagem natural). Costuras invisíveis, reforço de base para segurança o dia todo, tecido macio e respirável. Disponível nos tamanhos P (38/40), M (42), G (44) e GG (46) e em 7 combinações de cores pelo mesmo valor promocional."
+  },
+  {
+    id: "tomi-mito-mochila-escolar-3-pecas-x219",
+    title: "TOMI MITO Conjunto Mochila Escolar 3 Peças com Bolsa de Mão e Estojo, Espaçosa e Prática para Estudos e Uso Cotidiano X219",
+    category: "viagem",
+    categoryName: "Viagem",
+    price: 49.90,
+    oldPrice: 189.90,
+    discount: "-74%",
+    sold: "4.290",
+    rating: 4.9,
+    reviews: 1530,
+    image: "images/loja/mochila-x219-vermelha.png",
+    images: [
+      "images/loja/mochila-x219-vermelha.png",
+      "images/loja/mochila-x219-preta.jpg",
+      "images/loja/mochila-x219-rosa.png",
+      "images/loja/mochila-x219-marrom.png",
+      "images/loja/mochila-x219-roxa.png",
+      "images/loja/mochila-x219-aleatoria.png"
+    ],
+    optionLabel: "Cor:",
+    colors: [
+      "Vermelha",
+      "Preta",
+      "Rosa",
+      "Marrom",
+      "Roxa",
+      "Aleatória"
+    ],
+    colorImages: {
+      "Vermelha": "images/loja/mochila-x219-vermelha.png",
+      "Preta": "images/loja/mochila-x219-preta.jpg",
+      "Rosa": "images/loja/mochila-x219-rosa.png",
+      "Marrom": "images/loja/mochila-x219-marrom.png",
+      "Roxa": "images/loja/mochila-x219-roxa.png",
+      "Aleatória": "images/loja/mochila-x219-aleatoria.png"
+    },
+    badge: "🎒 Kit 3 Peças • Volta às Aulas",
+    freeShipping: true,
+    urgency: {
+      viewers: "2.720",
+      stock: "14"
+    },
+    description: "TOMI MITO Conjunto Mochila Escolar 3 Peças (modelo X219) com mochila principal espaçosa (44 x 30 x 16 cm), bolsa de mão combinando e estojo organizador. Múltiplos bolsos frontais com zíper reforçado, fechos de engate rápido, alças acolchoadas confortáveis e tecido resistente para estudos, faculdade e uso cotidiano. Escolha entre 5 cores exclusivas (Vermelha, Preta, Rosa, Marrom e Roxa) ou a opção Aleatória."
+  },
+  {
+    id: "kit-3-mochila-multineos-flor-fofo",
+    title: "Kit 3 Mochila Grande Com Estojo Com Chaveiro Flor Fofo Feminina Escolar Viajar Multineos Original",
+    category: "viagem",
+    categoryName: "Viagem",
+    price: 59.90,
+    oldPrice: 199.90,
+    discount: "-70%",
+    sold: "3.870",
+    rating: 4.9,
+    reviews: 1320,
+    image: "images/loja/mochila-multineos-azul-1.jpg",
+    images: [
+      "images/loja/mochila-multineos-azul-1.jpg",
+      "images/loja/mochila-multineos-rosa.png",
+      "images/loja/mochila-multineos-preta.jpg",
+      "images/loja/mochila-multineos-azul-2.jpg",
+      "images/loja/mochila-multineos-interna.png"
+    ],
+    optionLabel: "Cor:",
+    colors: [
+      "Azul",
+      "Rosa",
+      "Preta"
+    ],
+    colorImages: {
+      "Azul": "images/loja/mochila-multineos-azul-1.jpg",
+      "Rosa": "images/loja/mochila-multineos-rosa.png",
+      "Preta": "images/loja/mochila-multineos-preta.jpg"
+    },
+    badge: "🌸 Multineos Original • Chaveiro Flor",
+    freeShipping: true,
+    urgency: {
+      viewers: "2.490",
+      stock: "16"
+    },
+    description: "Kit Mochila Grande Feminina Escolar e Viagem Multineos Original com Estojo Organizador (21,5 x 15 x 5,5 cm) e Chaveiro de Flor Fofo. Mochila espaçosa (45 x 31 x 15 cm) com acabamento matelassê, divisória interna acolchoada para cadernos/notebook, bolsos laterais telados para garrafa, fivelas frontais ajustáveis e estojo amplo com divisória para lápis. Disponível nas cores Azul, Rosa e Preta."
+  },
   {
     id: "ps5-slim-825gb-edicao-digital-dualsense",
     title: "Console PlayStation 5 825GB SSD Controle Sem Fio DualSense + 2 Jogos Digitais Edição Digital 825GB",

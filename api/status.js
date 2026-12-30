@@ -1,8 +1,5 @@
-// Vercel Serverless Function: Check status of a transaction via BravoPay & Webhook cache
-const BRAVOPAY_CONFIG = {
-  apiBase: process.env.BRAVOPAY_API_BASE || "https://bravopay.club/api/v1",
-  apiKey: process.env.BRAVOPAY_API_KEY || "bp_live_8mCi6pbppR6bMMARRk_bzgbJmHQxXFS2PMpvZQ"
-};
+// Vercel Serverless Function: Check transaction status via Webhook cache & Sunize API v2
+const SUNIZE_API_BASE = (process.env.SUNIZE_API_BASE || "https://api.sunize.com.br/v2").replace(/\/$/, "");
 
 module.exports = async (req, res) => {
   res.setHeader("Access-Control-Allow-Credentials", "true");
@@ -10,7 +7,7 @@ module.exports = async (req, res) => {
   res.setHeader("Access-Control-Allow-Methods", "GET,OPTIONS,POST");
   res.setHeader(
     "Access-Control-Allow-Headers",
-    "X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version, X-API-Key, Authorization"
+    "X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version"
   );
 
   if (req.method === "OPTIONS") {
@@ -28,54 +25,51 @@ module.exports = async (req, res) => {
     isPaid = true;
   }
 
-  // Direct status verification with BravoPay API
-  if (!isPaid && (id || ref) && BRAVOPAY_CONFIG.apiKey) {
-    try {
-      // 1. Check by BravoPay transaction ID
-      if (id && !id.startsWith("BRAVO_") && !id.startsWith("SHOPPING-")) {
-        const bravoRes = await fetch(`${BRAVOPAY_CONFIG.apiBase}/transactions/${encodeURIComponent(id)}`, {
-          headers: {
-            "Authorization": `Bearer ${BRAVOPAY_CONFIG.apiKey}`,
-            "Accept": "application/json"
-          }
-        });
+  const apiKey = process.env.SUNIZE_API_KEY;
+  const apiSecret = process.env.SUNIZE_API_SECRET;
 
-        if (bravoRes.ok) {
-          const tx = await bravoRes.json();
-          const st = String((tx && tx.status) || "").toUpperCase();
-          if (st === "PAID" || st === "APPROVED" || st === "COMPLETED") {
+  if (!isPaid && apiKey && apiSecret && (id || ref)) {
+    try {
+      const headers = {
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+        "x-api-key": apiKey,
+        "x-api-secret": apiSecret
+      };
+
+      if (id && String(id).startsWith("tr_")) {
+        const sunizeRes = await fetch(`${SUNIZE_API_BASE}/transactions/${encodeURIComponent(id)}`, { headers });
+        if (sunizeRes.ok) {
+          const tx = await sunizeRes.json();
+          if (tx && String(tx.status || "").toUpperCase() === "AUTHORIZED") {
             isPaid = true;
             global.confirmedTx[String(id)] = true;
-            if (ref) global.confirmedTx[String(ref)] = true;
-            if (tx.external_reference) global.confirmedTx[String(tx.external_reference)] = true;
+            if (tx.external_id) global.confirmedTx[String(tx.external_id)] = true;
           }
         }
       }
 
-      // 2. Check by external_reference
       if (!isPaid && ref) {
-        const listRes = await fetch(`${BRAVOPAY_CONFIG.apiBase}/transactions?external_reference=${encodeURIComponent(ref)}`, {
-          headers: {
-            "Authorization": `Bearer ${BRAVOPAY_CONFIG.apiKey}`,
-            "Accept": "application/json"
-          }
-        });
-
+        const listRes = await fetch(
+          `${SUNIZE_API_BASE}/transactions?external_id=${encodeURIComponent(ref)}&limit=5`,
+          { headers }
+        );
         if (listRes.ok) {
           const listData = await listRes.json();
-          if (listData && Array.isArray(listData.data) && listData.data.length > 0) {
-            const tx = listData.data[0];
-            const st = String((tx && tx.status) || "").toUpperCase();
-            if (st === "PAID" || st === "APPROVED" || st === "COMPLETED") {
+          if (listData && Array.isArray(listData.data)) {
+            const paidTx = listData.data.find(
+              (tx) => String((tx && tx.status) || "").toUpperCase() === "AUTHORIZED"
+            );
+            if (paidTx) {
               isPaid = true;
-              if (id) global.confirmedTx[String(id)] = true;
+              if (paidTx.id) global.confirmedTx[String(paidTx.id)] = true;
               global.confirmedTx[String(ref)] = true;
             }
           }
         }
       }
     } catch (e) {
-      console.warn("Erro ao consultar status na BravoPay:", e.message);
+      console.warn("Erro ao consultar status na Sunize:", e.message);
     }
   }
 
@@ -84,6 +78,6 @@ module.exports = async (req, res) => {
     ref: ref || null,
     paid: isPaid,
     status: isPaid ? "approved" : "pending",
-    gateway: "BravoPay"
+    gateway: "Sunize"
   });
 };
