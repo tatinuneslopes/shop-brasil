@@ -1,5 +1,5 @@
-// Vercel Serverless Function: Check transaction status via Webhook cache & Sunize API v2
-const SUNIZE_API_BASE = (process.env.SUNIZE_API_BASE || "https://api.sunize.com.br/v2").replace(/\/$/, "");
+// Vercel Serverless Function: Check transaction status via Webhook cache & Mangofy API v1
+const MANGOFY_API_BASE = (process.env.MANGOFY_API_BASE || "https://checkout.mangofy.com.br/api/v1").replace(/\/$/, "");
 
 module.exports = async (req, res) => {
   res.setHeader("Access-Control-Allow-Credentials", "true");
@@ -25,51 +25,31 @@ module.exports = async (req, res) => {
     isPaid = true;
   }
 
-  const apiKey = process.env.SUNIZE_API_KEY;
-  const apiSecret = process.env.SUNIZE_API_SECRET;
+  const apiKey = process.env.MANGOFY_API_KEY;
+  const storeCode = process.env.MANGOFY_STORE_CODE;
 
-  if (!isPaid && apiKey && apiSecret && (id || ref)) {
+  if (!isPaid && apiKey && storeCode && id) {
     try {
-      const headers = {
-        "Accept": "application/json",
-        "Content-Type": "application/json",
-        "x-api-key": apiKey,
-        "x-api-secret": apiSecret
-      };
-
-      if (id && String(id).startsWith("tr_")) {
-        const sunizeRes = await fetch(`${SUNIZE_API_BASE}/transactions/${encodeURIComponent(id)}`, { headers });
-        if (sunizeRes.ok) {
-          const tx = await sunizeRes.json();
-          if (tx && String(tx.status || "").toUpperCase() === "AUTHORIZED") {
-            isPaid = true;
-            global.confirmedTx[String(id)] = true;
-            if (tx.external_id) global.confirmedTx[String(tx.external_id)] = true;
-          }
+      const mangofyRes = await fetch(`${MANGOFY_API_BASE}/payment/${encodeURIComponent(id)}`, {
+        headers: {
+          "Authorization": apiKey,
+          "Store-Code": storeCode,
+          "Content-Type": "application/json",
+          "Accept": "application/json"
         }
-      }
+      });
 
-      if (!isPaid && ref) {
-        const listRes = await fetch(
-          `${SUNIZE_API_BASE}/transactions?external_id=${encodeURIComponent(ref)}&limit=5`,
-          { headers }
-        );
-        if (listRes.ok) {
-          const listData = await listRes.json();
-          if (listData && Array.isArray(listData.data)) {
-            const paidTx = listData.data.find(
-              (tx) => String((tx && tx.status) || "").toUpperCase() === "AUTHORIZED"
-            );
-            if (paidTx) {
-              isPaid = true;
-              if (paidTx.id) global.confirmedTx[String(paidTx.id)] = true;
-              global.confirmedTx[String(ref)] = true;
-            }
-          }
+      if (mangofyRes.ok) {
+        const tx = await mangofyRes.json();
+        const st = String((tx && tx.payment_status) || "").toLowerCase();
+        if (st === "approved" || st === "paid" || st === "completed") {
+          isPaid = true;
+          global.confirmedTx[String(id)] = true;
+          if (tx.external_code) global.confirmedTx[String(tx.external_code)] = true;
         }
       }
     } catch (e) {
-      console.warn("Erro ao consultar status na Sunize:", e.message);
+      console.warn("Erro ao consultar status na Mangofy:", e.message);
     }
   }
 
@@ -78,6 +58,6 @@ module.exports = async (req, res) => {
     ref: ref || null,
     paid: isPaid,
     status: isPaid ? "approved" : "pending",
-    gateway: "Sunize"
+    gateway: "Mangofy"
   });
 };

@@ -2323,12 +2323,12 @@ async function processOrderCheckout() {
       data = null;
     }
 
-    console.log("Sunize Transaction Response:", data);
+    console.log("Mangofy Transaction Response:", data);
 
     const pixCode = data ? (data.pixCode || data.qr_code || data.pixPayload) : null;
 
     if (!response || !response.ok || !data || !data.success || !pixCode) {
-      const errMsg = (data && data.error) || "Não foi possível gerar o Pix na Sunize no momento. Tente novamente em instantes.";
+      const errMsg = (data && data.error) || "Não foi possível gerar o Pix na Mangofy no momento. Tente novamente em instantes.";
       showToast(`⚠️ ${errMsg}`);
       return;
     }
@@ -2350,10 +2350,10 @@ async function processOrderCheckout() {
     const qrUrl = data.qrImageSrc || `https://api.qrserver.com/v1/create-qr-code/?size=250x250&margin=10&data=${encodeURIComponent(pixCode)}`;
     document.getElementById("pixQrImg").src = qrUrl;
     document.getElementById("orderNumberDisplay").textContent = `#${data.transactionId || orderNum.replace("#", "")}`;
-    showToast("Cobrança Pix gerada com sucesso via Sunize!");
+    showToast("Cobrança Pix gerada com sucesso via Mangofy!");
     pixGeneratedOk = true;
   } catch (err) {
-    console.warn("Sunize fetch error:", err);
+    console.warn("Mangofy fetch error:", err);
     showToast("⚠️ Erro de conexão ao gerar o Pix. Verifique sua internet e tente novamente.");
     return;
   } finally {
