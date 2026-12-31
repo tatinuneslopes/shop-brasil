@@ -3231,6 +3231,13 @@ const PRODUCT_CUSTOM_REVIEWS = {
     "Qualidade excelente pelo preço promocional! O plástico preto é bem grosso e não quebra fácil no sol.",
     "Amei que não mancha e não marca as roupas claras. Já vou pedir mais um kit para deixar de reserva!",
     "Ótimo custo-benefício e entrega rápida pela Shopping Brasil. Recomendo muito!"
+  ],
+  "kit-canetas-brush-2-em-1-dual-pen": [
+    "Que canetinhas incríveis! As duas pontas (brush e fina) deslizam muito macio no papel e as cores são super vibrantes. Peguei o kit de 80pc!",
+    "Amei demais! Minha filha está usando todo dia para lettering e desenhos da escola. Chegou no estojo super bem organizado.",
+    "Pelo preço promocional é um achado! Tinta não atravessa a folha, seca rápido e não tem cheiro forte.",
+    "Comprei o de 60pc por R$ 11,96 e fiquei chocada com a qualidade! Vale muito mais do que o valor pago.",
+    "Entrega rápida pela Shopping Brasil! Todas as canetas vieram funcionando perfeitamente e sem nenhuma falhando."
   ]
 };
 
@@ -3250,7 +3257,8 @@ const CUSTOM_REVIEW_PHOTO_1 = {
   "kit-sutias-poliamida-sem-aro": "images/loja/sutia-poliamida-5.jpg",
   "kit-12-pratos-vidro-borda-dourada": "images/loja/kit-12-pratos-dourado-2.jpg",
   "piscina-inflavel-retangular-150-a-305cm": "images/loja/piscina-ret-review-real.jpg",
-  "prendedores-plastico-72-unidades": "images/loja/prendedores-mesa-review.jpg"
+  "prendedores-plastico-72-unidades": "images/loja/prendedores-mesa-review.jpg",
+  "kit-canetas-brush-2-em-1-dual-pen": "images/loja/canetas-brush-5.jpg"
 };
 
 const CUSTOM_REVIEW_PHOTO_2 = {
@@ -3261,7 +3269,8 @@ const CUSTOM_REVIEW_PHOTO_2 = {
   "kit-sutias-poliamida-sem-aro": "images/loja/sutia-poliamida-9.jpg",
   "kit-12-pratos-vidro-borda-dourada": "images/loja/kit-12-pratos-dourado-4.jpg",
   "saco-de-lixo-lavanda-perfumado-34x38cm": "images/loja/saco-lixo-lavanda-3.jpg",
-  "prendedores-plastico-72-unidades": "images/loja/prendedores-72un-3.jpg"
+  "prendedores-plastico-72-unidades": "images/loja/prendedores-72un-3.jpg",
+  "kit-canetas-brush-2-em-1-dual-pen": "images/loja/canetas-brush-9.jpg"
 };
 
 function getProductSpecificReviews(prod) {

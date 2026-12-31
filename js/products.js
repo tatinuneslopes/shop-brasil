@@ -36,6 +36,73 @@ const PRODUCTS = [
   // NOVIDADES - QUEIMA DE ESTOQUE FIM DE ANO
   // ==========================================
   {
+    id: "kit-canetas-brush-2-em-1-dual-pen",
+    title: "Kit de Canetas 2 em 1 – 12, 24, 36, 48, 60, 80, 100 ou 120 Cores. Brush Lettering e Ponta Fina Dual Pen. 🖊️🎨",
+    category: "viagem",
+    categoryName: "Volta às Aulas & Arte",
+    price: 6.90,
+    oldPrice: 15.00,
+    discount: "-54%",
+    sold: "7.840",
+    rating: 4.9,
+    reviews: 2680,
+    image: "images/loja/canetas-brush-1.jpg",
+    images: [
+      "images/loja/canetas-brush-1.jpg",
+      "images/loja/canetas-brush-2.jpg",
+      "images/loja/canetas-brush-3.jpg",
+      "images/loja/canetas-brush-4.jpg",
+      "images/loja/canetas-brush-5.jpg",
+      "images/loja/canetas-brush-6.jpg",
+      "images/loja/canetas-brush-7.jpg",
+      "images/loja/canetas-brush-8.jpg",
+      "images/loja/canetas-brush-9.jpg"
+    ],
+    optionLabel: "Quantidade:",
+    colors: [
+      "12pc",
+      "24pc",
+      "36pc",
+      "48pc",
+      "60pc",
+      "80pc",
+      "100pc",
+      "120pc"
+    ],
+    colorImages: {
+      "12pc": "images/loja/canetas-brush-2.jpg",
+      "24pc": "images/loja/canetas-brush-3.jpg",
+      "36pc": "images/loja/canetas-brush-1.jpg",
+      "48pc": "images/loja/canetas-brush-3.jpg",
+      "60pc": "images/loja/canetas-brush-9.jpg",
+      "80pc": "images/loja/canetas-brush-4.jpg",
+      "100pc": "images/loja/canetas-brush-4.jpg",
+      "120pc": "images/loja/canetas-brush-4.jpg"
+    },
+    variantPrices: {
+      "12pc": 6.90,
+      "24pc": 9.90,
+      "36pc": 12.80,
+      "48pc": 17.80,
+      "60pc": 11.96,
+      "80pc": 13.80,
+      "100pc": 29.49,
+      "120pc": 34.90
+    },
+    modelBadges: {
+      "60pc": "Oferta 🔥",
+      "80pc": "Mais Vendida ⭐",
+      "120pc": "Completo 🎨"
+    },
+    badge: "🎨 Ponta Dupla • Brush + Fina",
+    freeShipping: true,
+    urgency: {
+      viewers: "3.420",
+      stock: "21"
+    },
+    description: "Kit de Canetas 2 em 1 Dual Pen — Brush Lettering (ponta pincel flexível para caligrafia e sombreado) e Ponta Fina (traços precisos para contornos, resumos e detalhes). Tinta à base de água, atóxica, sem cheiro forte, cores vibrantes e secagem rápida com estojo organizador prático. Perfeito para lettering, desenhos, bullet journal, escola e faculdade. Escolha entre 12pc, 24pc, 36pc, 48pc, 60pc, 80pc, 100pc ou 120pc."
+  },
+  {
     id: "prendedores-plastico-72-unidades",
     title: "72 Unidades de Prendedores de Plástico – Tamanho Padrão",
     category: "casa",
