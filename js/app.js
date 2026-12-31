@@ -3233,11 +3233,11 @@ const PRODUCT_CUSTOM_REVIEWS = {
     "Ótimo custo-benefício e entrega rápida pela Shopping Brasil. Recomendo muito!"
   ],
   "kit-canetas-brush-2-em-1-dual-pen": [
-    "Que canetinhas incríveis! As duas pontas (brush e fina) deslizam muito macio no papel e as cores são super vibrantes. Peguei o kit de 80pc!",
-    "Amei demais! Minha filha está usando todo dia para lettering e desenhos da escola. Chegou no estojo super bem organizado.",
-    "Pelo preço promocional é um achado! Tinta não atravessa a folha, seca rápido e não tem cheiro forte.",
-    "Comprei o de 60pc por R$ 11,96 e fiquei chocada com a qualidade! Vale muito mais do que o valor pago.",
-    "Entrega rápida pela Shopping Brasil! Todas as canetas vieram funcionando perfeitamente e sem nenhuma falhando."
+    "Chegou bem rápido, a qualidade das canetinhas é muito boa! Peguei o kit 60pc, meu irmão amou — cores vivas, variadas e muito bem pigmentadas.",
+    "Elas são maravilhosas, minha filha amou o kit 100pc! Qualidade do trabalho ótima e material excelente para desenhos e títulos.",
+    "Qualidade perfeita no kit 36pc, entrega rápida e preço muito bom! A ponta fina e a ponta brush são super úteis no dia a dia.",
+    "Comprei o de 80pc para lettering e caderno da escola — cores super vibrantes, não falham e chegam bem organizadas no estojo.",
+    "Ótimo custo-benefício! Tudo veio certinho e funcionando perfeitamente. Recomendo demais a Shopping Brasil!"
   ]
 };
 
@@ -3258,7 +3258,7 @@ const CUSTOM_REVIEW_PHOTO_1 = {
   "kit-12-pratos-vidro-borda-dourada": "images/loja/kit-12-pratos-dourado-2.jpg",
   "piscina-inflavel-retangular-150-a-305cm": "images/loja/piscina-ret-review-real.jpg",
   "prendedores-plastico-72-unidades": "images/loja/prendedores-mesa-review.jpg",
-  "kit-canetas-brush-2-em-1-dual-pen": "images/loja/canetas-brush-5.jpg"
+  "kit-canetas-brush-2-em-1-dual-pen": "images/loja/canetas-brush-1.jpg"
 };
 
 const CUSTOM_REVIEW_PHOTO_2 = {
@@ -3270,7 +3270,7 @@ const CUSTOM_REVIEW_PHOTO_2 = {
   "kit-12-pratos-vidro-borda-dourada": "images/loja/kit-12-pratos-dourado-4.jpg",
   "saco-de-lixo-lavanda-perfumado-34x38cm": "images/loja/saco-lixo-lavanda-3.jpg",
   "prendedores-plastico-72-unidades": "images/loja/prendedores-72un-3.jpg",
-  "kit-canetas-brush-2-em-1-dual-pen": "images/loja/canetas-brush-9.jpg"
+  "kit-canetas-brush-2-em-1-dual-pen": "images/loja/canetas-brush-4.jpg"
 };
 
 function getProductSpecificReviews(prod) {
