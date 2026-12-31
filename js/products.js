@@ -53,14 +53,14 @@ const PRODUCTS = [
       "images/loja/kit-escolar-azul.jpg",
       "images/loja/kit-escolar-uso.jpg"
     ],
-    optionLabel: "Cor do Apontador:",
+    optionLabel: "Escolha o Kit (Menina / Menino):",
     colors: [
-      "Kit Rosa",
-      "Kit Azul"
+      "Kit Menina (Apontador Rosa)",
+      "Kit Menino (Apontador Azul)"
     ],
     colorImages: {
-      "Kit Rosa": "images/loja/kit-escolar-rosa.jpg",
-      "Kit Azul": "images/loja/kit-escolar-azul.jpg"
+      "Kit Menina (Apontador Rosa)": "images/loja/kit-escolar-rosa.jpg",
+      "Kit Menino (Apontador Azul)": "images/loja/kit-escolar-azul.jpg"
     },
     badge: "📚 Volta às Aulas • Kit Completo",
     freeShipping: true,
@@ -68,7 +68,7 @@ const PRODUCTS = [
       viewers: "3.480",
       stock: "15"
     },
-    description: "Kit Material Escolar Completo Infantil pronto para a volta às aulas! Acompanha em caixa completa: Lápis de Cor Leo&Leo 12 cores, Caneta Hidrográfica Plus Leo&Leo 12 cores (lavável e não tóxica), 3 marca-textos vibrantes (verde, amarelo e rosa), 3 canetas esferográficas (preta, vermelha e azul), 3 lápis grafite pretos, 2 borrachas brancas macias, 1 cola escolar líquida e 1 apontador com depósito (escolha entre Kit Rosa ou Kit Azul). Tudo o que as crianças precisam para começar o ano letivo com qualidade e economia!"
+    description: "Kit Material Escolar Completo Infantil pronto para a volta às aulas! Escolha entre o Kit Menina (apontador rosa) ou o Kit Menino (apontador azul). Acompanha em caixa completa: Lápis de Cor Leo&Leo 12 cores, Caneta Hidrográfica Plus Leo&Leo 12 cores (lavável e não tóxica), 3 marca-textos vibrantes (verde, amarelo e rosa), 3 canetas esferográficas (preta, vermelha e azul), 3 lápis grafite pretos, 2 borrachas brancas macias, 1 cola escolar líquida e 1 apontador com depósito (rosa para menina ou azul para menino). Tudo o que as crianças precisam para começar o ano letivo com qualidade e economia!"
   },
   {
     id: "armario-organizador-canto-dobravel-90-6-niveis",

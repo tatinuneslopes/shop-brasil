@@ -3254,10 +3254,10 @@ const PRODUCT_CUSTOM_REVIEWS = {
     "Valeu cada centavo dos R$ 197,00! Chegou rápido, muito bem embalado e deixou o ambiente com cara de revista. Super recomendo!"
   ],
   "kit-material-escolar-completo-infantil": [
-    "Economizei um absurdo na lista escolar! Veio exatamente tudo da caixa — lápis de cor Leo&Leo, canetinhas, marca-texto, cola, borrachas e apontador. Meu filho amou!",
-    "Chegou super rápido e muito bem embalado! Peguei o Kit Rosa para minha filha e ela já começou a desenhar no mesmo dia.",
+    "Economizei um absurdo na lista escolar! Veio exatamente tudo da caixa — lápis de cor Leo&Leo, canetinhas, marca-texto, cola, borrachas e apontador. Meu filho amou o Kit Menino!",
+    "Chegou super rápido e muito bem embalado! Peguei o Kit Menina (apontador rosa) para minha filha e ela já começou a desenhar no mesmo dia.",
     "Qualidade excelente de todas as marcas que vêm no kit! As canetinhas são laváveis e os lápis têm ponta bem resistente.",
-    "Comprei o Kit Azul e superou minhas expectativas pelo preço de R$ 29,90. Muito mais barato do que comprar item por item na papelaria!",
+    "Comprei o Kit Menino (apontador azul) e superou minhas expectativas pelo preço de R$ 29,90. Muito mais barato do que comprar item por item na papelaria!",
     "Perfeito para começar o ano letivo sem correr em várias lojas. Recomendo demais a Shopping Brasil!"
   ]
 };
