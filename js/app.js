@@ -1,5 +1,5 @@
 // Shopping Brasil - TikTok Shop Core Application
-// In-App Webview Simulation, 11.11 Promo, Embedded Roulette & BravoPay Integration
+// In-App Webview Simulation, 11.11 Promo, Embedded Roulette & Mangofy Integration
 
 // Immediately wipe any legacy mock data (e.g., Carlos) so everything starts completely blank
 try {
@@ -2206,7 +2206,7 @@ function updateCheckoutTotals() {
   document.getElementById("pixDisplayAmount").textContent = `R$ ${finalTotal.toFixed(2).replace('.', ',')}`;
 }
 
-// Process Order Checkout with BravoPay Integration
+// Process Order Checkout with Mangofy Checkout API v1
 async function processOrderCheckout() {
   if (!userData.name || !userData.street) {
     showToast("Por favor, preencha seu endereço de entrega antes de continuar!");
@@ -2385,83 +2385,9 @@ async function processOrderCheckout() {
   }
 }
 
-// Banco Central do Brasil - Algoritmo Oficial de CRC-16 (CCITT-FALSE / 0x1021)
-function calculatePixCRC16(str) {
-  let crc = 0xFFFF;
-  const polynomial = 0x1021;
-  for (let i = 0; i < str.length; i++) {
-    const code = str.charCodeAt(i);
-    for (let j = 0; j < 8; j++) {
-      const bit = ((code >> (7 - j)) & 1) === 1;
-      const c15 = ((crc >> 15) & 1) === 1;
-      crc = (crc << 1) & 0xFFFF;
-      if (c15 ^ bit) crc ^= polynomial;
-    }
-  }
-  return crc.toString(16).toUpperCase().padStart(4, "0");
-}
-
-function formatPixEMVField(id, value) {
-  const len = String(value.length).padStart(2, "0");
-  return `${id}${len}${value}`;
-}
-
-function generateValidPixBRCode(key, name, city, amount, txid) {
-  const cleanKey = String(key || "pix@bravopay.com.br").trim();
-  const cleanName = String(name || "BRAVOPAY PAGAMENTOS LTDA").normalize("NFD").replace(/[\u0300-\u036f]/g, "").substring(0, 25).toUpperCase();
-  const cleanCity = String(city || "SAO PAULO").normalize("NFD").replace(/[\u0300-\u036f]/g, "").substring(0, 15).toUpperCase();
-  const cleanTxId = String(txid || "***").replace(/[^a-zA-Z0-9]/g, "").substring(0, 25) || "***";
-  const formattedAmount = (typeof amount === "number" && amount > 0) ? amount.toFixed(2) : "";
-
-  // 00 - Payload Format Indicator (01)
-  let payload = "000201";
-
-  // 26 - Merchant Account Information (Pix)
-  const gui = formatPixEMVField("00", "br.gov.bcb.pix");
-  const pixKeyField = formatPixEMVField("01", cleanKey);
-  payload += formatPixEMVField("26", gui + pixKeyField);
-
-  // 52 - Merchant Category Code
-  payload += formatPixEMVField("52", "0000");
-
-  // 53 - Currency Code (986 = Real Brasileiro BRL)
-  payload += formatPixEMVField("53", "986");
-
-  // 54 - Transaction Amount (Valor)
-  if (formattedAmount) {
-    payload += formatPixEMVField("54", formattedAmount);
-  }
-
-  // 58 - Country Code (BR)
-  payload += formatPixEMVField("58", "BR");
-
-  // 59 - Merchant Name (Plataforma de Pagamento)
-  payload += formatPixEMVField("59", cleanName);
-
-  // 60 - Merchant City (Cidade)
-  payload += formatPixEMVField("60", cleanCity);
-
-  // 62 - Additional Data Field Template (txid)
-  payload += formatPixEMVField("62", formatPixEMVField("05", cleanTxId));
-
-  // 63 - CRC16 (6304 + 4 caracteres hexadecimais calculados)
-  payload += "6304";
-  const crc = calculatePixCRC16(payload);
-
-  return payload + crc;
-}
-
-// Local Pix Fallback
-function generateLocalPixFallback(finalTotal, orderNum) {
-  const pixKey = (typeof STORE_CONFIG !== "undefined" && STORE_CONFIG.pixKey) ? STORE_CONFIG.pixKey : "pix@bravopay.com.br";
-  const merchantName = (typeof STORE_CONFIG !== "undefined" && STORE_CONFIG.merchantName) ? STORE_CONFIG.merchantName : "BRAVOPAY PAGAMENTOS LTDA";
-  const cleanOrderNum = String(orderNum || "").replace("#", "").substring(0, 20);
-
-  const validPixCode = generateValidPixBRCode(pixKey, merchantName, "SAO PAULO", finalTotal, cleanOrderNum);
-  
-  document.getElementById("pixCodeText").textContent = validPixCode;
-  document.getElementById("pixQrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&margin=10&data=${encodeURIComponent(validPixCode)}`;
-  document.getElementById("orderNumberDisplay").textContent = orderNum;
+// Local fallback disabled: all Pix payments must come directly from Mangofy API (/api/pix)
+function generateLocalPixFallback() {
+  showToast("⚠️ Não foi possível gerar o Pix na Mangofy agora. Tente novamente em instantes.");
 }
 
 // Start 24h Countdown Timer
