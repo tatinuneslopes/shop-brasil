@@ -3238,6 +3238,13 @@ const PRODUCT_CUSTOM_REVIEWS = {
     "Qualidade perfeita no kit 36pc, entrega rápida e preço muito bom! A ponta fina e a ponta brush são super úteis no dia a dia.",
     "Comprei o de 80pc para lettering e caderno da escola — cores super vibrantes, não falham e chegam bem organizadas no estojo.",
     "Ótimo custo-benefício! Tudo veio certinho e funcionando perfeitamente. Recomendo demais a Shopping Brasil!"
+  ],
+  "puff-dobravel-3-em-1-colchao-solteiro-bau": [
+    "Simplesmente perfeito para apartamento pequeno! Peguei o Cinza, virou cama de visita em segundos e ainda guarda cobertor e travesseiro no baú.",
+    "As rodinhas em silicone deslizam super macio sem riscar o chão! O estofado é muito confortável tanto fechado como aberto.",
+    "Comprei a cor Verde e ficou um espetáculo na sala! Acabamento impecável e tecido de excelente qualidade.",
+    "Chegou muito bem embalado e exatamente na cor Rosa que escolhi. Valeu demais cada centavo!",
+    "Prático, resistente e super bonito. Recomendo muito a Shopping Brasil!"
   ]
 };
 
@@ -3258,7 +3265,8 @@ const CUSTOM_REVIEW_PHOTO_1 = {
   "kit-12-pratos-vidro-borda-dourada": "images/loja/kit-12-pratos-dourado-2.jpg",
   "piscina-inflavel-retangular-150-a-305cm": "images/loja/piscina-ret-review-real.jpg",
   "prendedores-plastico-72-unidades": "images/loja/prendedores-mesa-review.jpg",
-  "kit-canetas-brush-2-em-1-dual-pen": "images/loja/canetas-brush-1.jpg"
+  "kit-canetas-brush-2-em-1-dual-pen": "images/loja/canetas-brush-1.jpg",
+  "puff-dobravel-3-em-1-colchao-solteiro-bau": "images/loja/puff-3em1-verde.jpg"
 };
 
 const CUSTOM_REVIEW_PHOTO_2 = {
@@ -3270,7 +3278,8 @@ const CUSTOM_REVIEW_PHOTO_2 = {
   "kit-12-pratos-vidro-borda-dourada": "images/loja/kit-12-pratos-dourado-4.jpg",
   "saco-de-lixo-lavanda-perfumado-34x38cm": "images/loja/saco-lixo-lavanda-3.jpg",
   "prendedores-plastico-72-unidades": "images/loja/prendedores-72un-3.jpg",
-  "kit-canetas-brush-2-em-1-dual-pen": "images/loja/canetas-brush-4.jpg"
+  "kit-canetas-brush-2-em-1-dual-pen": "images/loja/canetas-brush-4.jpg",
+  "puff-dobravel-3-em-1-colchao-solteiro-bau": "images/loja/puff-3em1-preto-rodinha.jpg"
 };
 
 function getProductSpecificReviews(prod) {

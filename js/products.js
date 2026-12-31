@@ -36,6 +36,70 @@ const PRODUCTS = [
   // NOVIDADES - QUEIMA DE ESTOQUE FIM DE ANO
   // ==========================================
   {
+    id: "puff-dobravel-3-em-1-colchao-solteiro-bau",
+    title: "Puff Dobrável 3 em 1 que Vira Colchão de Solteiro com Baú",
+    category: "casa",
+    categoryName: "Casa & Conforto",
+    price: 120.00,
+    oldPrice: 399.77,
+    discount: "-70%",
+    sold: "4.360",
+    rating: 4.9,
+    reviews: 1580,
+    image: "images/loja/puff-3em1-cinza.jpg",
+    images: [
+      "images/loja/puff-3em1-cinza.jpg",
+      "videos/puff-3em1.mp4",
+      "images/loja/puff-3em1-cores-info.jpg",
+      "images/loja/puff-3em1-preto-rodinha.jpg",
+      "images/loja/puff-3em1-verde.jpg",
+      "images/loja/puff-3em1-marrom.jpg",
+      "images/loja/puff-3em1-bege.jpg",
+      "images/loja/puff-3em1-rosa.jpg",
+      "images/loja/puff-3em1-azul.jpg"
+    ],
+    optionLabel: "Cor (7):",
+    colors: [
+      "Cinza",
+      "Preto",
+      "Verde",
+      "Marrom",
+      "Bege",
+      "Rosa",
+      "Azul"
+    ],
+    colorImages: {
+      "Cinza": "images/loja/puff-3em1-cinza.jpg",
+      "Preto": "images/loja/puff-3em1-preto-rodinha.jpg",
+      "Verde": "images/loja/puff-3em1-verde.jpg",
+      "Marrom": "images/loja/puff-3em1-marrom.jpg",
+      "Bege": "images/loja/puff-3em1-bege.jpg",
+      "Rosa": "images/loja/puff-3em1-rosa.jpg",
+      "Azul": "images/loja/puff-3em1-azul.jpg"
+    },
+    variantPrices: {
+      "Cinza": 120.00,
+      "Preto": 125.00,
+      "Marrom": 129.00,
+      "Bege": 130.00,
+      "Verde": 180.00,
+      "Rosa": 189.00,
+      "Azul": 190.00
+    },
+    modelBadges: {
+      "Cinza": "Mais Vendida ⭐",
+      "Rosa": "Destaque",
+      "Azul": "Exclusiva"
+    },
+    badge: "🛋️ 3 em 1 • Puff + Baú + Cama",
+    freeShipping: true,
+    urgency: {
+      viewers: "2.980",
+      stock: "10"
+    },
+    description: "Puff Dobrável 3 em 1 que Vira Colchão de Solteiro com Baú. Versátil e funcional, otimiza ambientes pequenos servindo como puff decorativo com baú interno espaçoso (62 x 62 x 42 cm), poltrona reclinável e cama auxiliar de solteiro (184 x 62 x 16 cm). Estrutura reforçada com rodinhas em gel que não riscam o piso e estofado macio confortável. Escolha entre 7 cores: Cinza, Preto, Verde, Marrom, Bege, Rosa e Azul."
+  },
+  {
     id: "kit-canetas-brush-2-em-1-dual-pen",
     title: "Kit de Canetas 2 em 1 – 12, 24, 36, 48, 60, 80, 100 ou 120 Cores. Brush Lettering e Ponta Fina Dual Pen. 🖊️🎨",
     category: "viagem",
