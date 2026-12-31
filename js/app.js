@@ -3203,6 +3203,34 @@ const PRODUCT_CUSTOM_REVIEWS = {
     "Muito fofa e espaçosa! A cor Rosa é um encanto e os zíperes deslizam super bem. Valeu cada centavo!",
     "Excelente qualidade da Multineos Original! Ideal tanto para a escola quanto para viagens curtas.",
     "Chegou bem embalada e rápido demais! Atendimento nota 10 da Shopping Brasil."
+  ],
+  "saco-de-lixo-lavanda-perfumado-34x38cm": [
+    "Cheirinho maravilhoso de lavanda! Deixou meu banheiro e a pia sempre cheirosos e realmente neutraliza o mau cheiro. Peguei o kit de 160 sacos!",
+    "Pelo preço de R$ 10,80 é um absurdo de bom! Os sacos são bem resistentes, não rasgam nem vazam e rendem muito.",
+    "Chegou super rápido e bem embalado! O vídeo mostra certinho como é prático de destacar do rolo e amarrar.",
+    "Já é a segunda vez que compro na Shopping Brasil! Os 4 rolos duram meses aqui em casa e a cor lilás fica super bonita na lixeira.",
+    "Super recomendo! Neutraliza odores de verdade e o tamanho 34x38cm serve certinho nas lixeiras de pia e banheiro."
+  ],
+  "piscina-intex-prism-frame-6503l": [
+    "Que piscina gigantesca e maravilhosa! Peguei o combo completo com capa, forro e bomba, a família inteira entrou e sobrou espaço!",
+    "A estrutura metálica da Intex é super firme e a lona tripla é muito grossa. Montamos em uns 35 minutos sem precisar de ferramentas!",
+    "Comprei a opção com capa e forro e chegou tudo certinho e muito bem embalado. A estampa interna azul fica linda demais cheia!",
+    "Vale cada centavo! A bomba filtrante deixa a água cristalina por dias e o dreno para mangueira facilita muito na hora de esvaziar.",
+    "Entrega rápida da Shopping Brasil e qualidade original Intex. As crianças não querem mais sair de dentro!"
+  ],
+  "piscina-inflavel-retangular-150-a-305cm": [
+    "Peguei a de 3,05m com a bomba elétrica e encheu em poucos minutos! PVC bem grosso e resistente, as crianças estão amando!",
+    "Chegou super rápido muito bem embalada no saco lacrado como mostra na foto. A válvula não vaza nada de ar!",
+    "Comprei o tamanho 2,10m sem bomba porque já tinha inflador em casa, coube certinho no quintal e tem altura ótima.",
+    "A maquininha preta é muito forte e prática, tem desligamento automático e facilita demais para encher e esvaziar.",
+    "Qualidade excelente para o verão em família! Entrega nota 10 pela Shopping Brasil."
+  ],
+  "prendedores-plastico-72-unidades": [
+    "Prendedores muito fortes e firmes! A mola de aço segura até jeans e lençol pesado sem soltar no vento.",
+    "Chegaram super rápido, exatamente como no vídeo das caixas! Valeu demais pegar o kit maior.",
+    "Qualidade excelente pelo preço promocional! O plástico preto é bem grosso e não quebra fácil no sol.",
+    "Amei que não mancha e não marca as roupas claras. Já vou pedir mais um kit para deixar de reserva!",
+    "Ótimo custo-benefício e entrega rápida pela Shopping Brasil. Recomendo muito!"
   ]
 };
 
@@ -3214,34 +3242,42 @@ const FEMALE_BRAZILIAN_REVIEWERS = [
   { name: "Patrícia Almeida", city: "Salvador - BA" }
 ];
 
+const CUSTOM_REVIEW_PHOTO_1 = {
+  "drone-cz11-pro-brushless": "images/loja/drone-cz11-maleta.png",
+  "triciclo-eletrico-drift-infantil": "images/loja/triciclo-drift-menina-comentario.jpg",
+  "hoverboard-eletrico-600w": "images/loja/hoverboard-menina-comentario-1.jpg",
+  "piscina-inflavel-azul-pvc-reforcada": "images/loja/piscina-inflavel-azul-1.jpg",
+  "kit-sutias-poliamida-sem-aro": "images/loja/sutia-poliamida-5.jpg",
+  "kit-12-pratos-vidro-borda-dourada": "images/loja/kit-12-pratos-dourado-2.jpg",
+  "piscina-inflavel-retangular-150-a-305cm": "images/loja/piscina-ret-review-real.jpg",
+  "prendedores-plastico-72-unidades": "images/loja/prendedores-mesa-review.jpg"
+};
+
+const CUSTOM_REVIEW_PHOTO_2 = {
+  "drone-cz11-pro-brushless": "",
+  "triciclo-eletrico-drift-infantil": "",
+  "hoverboard-eletrico-600w": "images/loja/hoverboard-caixa-comentario.png",
+  "piscina-inflavel-azul-pvc-reforcada": "images/loja/piscina-inflavel-azul-3m-video-frame.jpg",
+  "kit-sutias-poliamida-sem-aro": "images/loja/sutia-poliamida-9.jpg",
+  "kit-12-pratos-vidro-borda-dourada": "images/loja/kit-12-pratos-dourado-4.jpg",
+  "saco-de-lixo-lavanda-perfumado-34x38cm": "images/loja/saco-lixo-lavanda-3.jpg",
+  "prendedores-plastico-72-unidades": "images/loja/prendedores-72un-3.jpg"
+};
+
 function getProductSpecificReviews(prod) {
   if (!prod) {
     prod = currentProduct || (typeof PRODUCTS !== "undefined" && PRODUCTS.length > 0 ? PRODUCTS[0] : null);
   }
-  const prodImg = (prod && prod.id === "drone-cz11-pro-brushless")
-    ? "images/loja/drone-cz11-maleta.png"
-    : ((prod && prod.id === "triciclo-eletrico-drift-infantil")
-      ? "images/loja/triciclo-drift-menina-comentario.jpg"
-      : ((prod && prod.id === "hoverboard-eletrico-600w")
-        ? "images/loja/hoverboard-menina-comentario-1.jpg"
-        : ((prod && prod.id === "piscina-inflavel-azul-pvc-reforcada")
-          ? "images/loja/piscina-inflavel-azul-1.jpg"
-          : ((prod && prod.id === "kit-sutias-poliamida-sem-aro")
-            ? "images/loja/sutia-poliamida-5.jpg"
-            : ((prod && prod.id === "kit-12-pratos-vidro-borda-dourada")
-              ? "images/loja/kit-12-pratos-dourado-2.jpg"
-              : ((prod && prod.image) ? prod.image : ""))))));
-  const secondPhoto = (prod && (prod.id === "drone-cz11-pro-brushless" || prod.id === "triciclo-eletrico-drift-infantil"))
-    ? ""
-    : ((prod && prod.id === "hoverboard-eletrico-600w")
-      ? "images/loja/hoverboard-caixa-comentario.png"
-      : ((prod && prod.id === "piscina-inflavel-azul-pvc-reforcada")
-        ? "images/loja/piscina-inflavel-azul-3m-video-frame.jpg"
-        : ((prod && prod.id === "kit-sutias-poliamida-sem-aro")
-          ? "images/loja/sutia-poliamida-9.jpg"
-          : ((prod && prod.id === "kit-12-pratos-vidro-borda-dourada")
-            ? "images/loja/kit-12-pratos-dourado-4.jpg"
-            : ((prod && prod.images && prod.images.length > 1) ? prod.images[1] : "")))));
+  const prodId = prod ? prod.id : "";
+  const prodImg = Object.prototype.hasOwnProperty.call(CUSTOM_REVIEW_PHOTO_1, prodId)
+    ? CUSTOM_REVIEW_PHOTO_1[prodId]
+    : ((prod && prod.image) ? prod.image : "");
+  const fallbackSecond = (prod && prod.images && prod.images.length > 1 && !/\.(mp4|webm|ogg|mov)$/i.test(prod.images[1]))
+    ? prod.images[1]
+    : "";
+  const secondPhoto = Object.prototype.hasOwnProperty.call(CUSTOM_REVIEW_PHOTO_2, prodId)
+    ? CUSTOM_REVIEW_PHOTO_2[prodId]
+    : fallbackSecond;
   const prodIdx = (typeof PRODUCTS !== "undefined" && Array.isArray(PRODUCTS))
     ? Math.max(0, PRODUCTS.findIndex(p => p.id === (prod ? prod.id : "")))
     : 0;

@@ -36,6 +36,214 @@ const PRODUCTS = [
   // NOVIDADES - QUEIMA DE ESTOQUE FIM DE ANO
   // ==========================================
   {
+    id: "prendedores-plastico-72-unidades",
+    title: "72 Unidades de Prendedores de Plástico – Tamanho Padrão",
+    category: "casa",
+    categoryName: "Casa & Conforto",
+    price: 15.99,
+    oldPrice: 49.90,
+    discount: "-68%",
+    sold: "5.890",
+    rating: 4.9,
+    reviews: 1940,
+    image: "images/loja/prendedores-72un-1.jpg",
+    images: [
+      "images/loja/prendedores-72un-1.jpg",
+      "videos/prendedores-72un.mp4",
+      "images/loja/prendedores-72un-2.jpg",
+      "images/loja/prendedores-72un-3.jpg"
+    ],
+    optionLabel: "Quantidade:",
+    colors: [
+      "70 Prendedores",
+      "99 Prendedores",
+      "100 Prendedores",
+      "120 Prendedores"
+    ],
+    colorImages: {
+      "70 Prendedores": "images/loja/prendedores-72un-1.jpg",
+      "99 Prendedores": "images/loja/prendedores-72un-2.jpg",
+      "100 Prendedores": "images/loja/prendedores-72un-1.jpg",
+      "120 Prendedores": "images/loja/prendedores-72un-2.jpg"
+    },
+    variantPrices: {
+      "70 Prendedores": 15.99,
+      "99 Prendedores": 21.90,
+      "100 Prendedores": 24.90,
+      "120 Prendedores": 29.90
+    },
+    badge: "🔥 Promoção • Alta Durabilidade",
+    freeShipping: true,
+    urgency: {
+      viewers: "2.680",
+      stock: "29"
+    },
+    description: "Prendedores de Roupa de Plástico Tamanho Padrão com mola metálica reforçada resistente à ferrugem. Não marca e não mancha as roupas, excelente pressão para segurar peças pesadas mesmo em dias de vento. Escolha a quantidade ideal para a sua lavanderia: 70, 99, 100 ou 120 unidades com envio imediato Shopping Brasil."
+  },
+  {
+    id: "piscina-inflavel-retangular-150-a-305cm",
+    title: "Piscina Inflável Retangular 150 cm a 305 cm PVC Resistente para Quintal, Diversão em Família no Verão",
+    category: "casa",
+    categoryName: "Casa & Conforto",
+    price: 119.00,
+    oldPrice: 318.00,
+    discount: "-63%",
+    sold: "5.140",
+    rating: 4.9,
+    reviews: 1760,
+    image: "images/loja/piscina-ret-familia.jpg",
+    images: [
+      "images/loja/piscina-ret-familia.jpg",
+      "images/loja/piscina-ret-150m.jpg",
+      "images/loja/piscina-ret-180m.jpg",
+      "images/loja/piscina-ret-210m.jpg",
+      "images/loja/piscina-ret-260m.jpg",
+      "images/loja/piscina-ret-305m.jpg",
+      "images/loja/piscina-ret-bico.jpg",
+      "images/loja/piscina-ret-procedimento.jpg",
+      "images/loja/piscina-ret-bomba-1.jpg",
+      "images/loja/piscina-ret-bomba-2.jpg"
+    ],
+    optionLabel: "Tamanho / Bomba:",
+    colors: [
+      "1,50m (150*100*56CM) - Sem bomba",
+      "1,80m (180*130*56CM) - Sem bomba",
+      "2,10m (210*140*56CM) - Sem bomba",
+      "2,60m (260*160*56CM) - Sem bomba",
+      "3,05m (300*175*56CM) - Sem bomba",
+      "1,50m + Bomba Elétrica",
+      "1,80m + Bomba Elétrica",
+      "2,10m + Bomba Elétrica",
+      "2,60m + Bomba Elétrica",
+      "3,05m + Bomba Elétrica",
+      "Somente Bomba Elétrica"
+    ],
+    colorImages: {
+      "1,50m (150*100*56CM) - Sem bomba": "images/loja/piscina-ret-150m.jpg",
+      "1,80m (180*130*56CM) - Sem bomba": "images/loja/piscina-ret-180m.jpg",
+      "2,10m (210*140*56CM) - Sem bomba": "images/loja/piscina-ret-210m.jpg",
+      "2,60m (260*160*56CM) - Sem bomba": "images/loja/piscina-ret-260m.jpg",
+      "3,05m (300*175*56CM) - Sem bomba": "images/loja/piscina-ret-305m.jpg",
+      "1,50m + Bomba Elétrica": "images/loja/piscina-ret-150m.jpg",
+      "1,80m + Bomba Elétrica": "images/loja/piscina-ret-180m.jpg",
+      "2,10m + Bomba Elétrica": "images/loja/piscina-ret-210m.jpg",
+      "2,60m + Bomba Elétrica": "images/loja/piscina-ret-260m.jpg",
+      "3,05m + Bomba Elétrica": "images/loja/piscina-ret-305m.jpg",
+      "Somente Bomba Elétrica": "images/loja/piscina-ret-bomba-2.jpg"
+    },
+    variantPrices: {
+      "1,50m (150*100*56CM) - Sem bomba": 119.00,
+      "1,80m (180*130*56CM) - Sem bomba": 129.00,
+      "2,10m (210*140*56CM) - Sem bomba": 145.00,
+      "2,60m (260*160*56CM) - Sem bomba": 169.00,
+      "3,05m (300*175*56CM) - Sem bomba": 180.00,
+      "1,50m + Bomba Elétrica": 139.00,
+      "1,80m + Bomba Elétrica": 149.00,
+      "2,10m + Bomba Elétrica": 165.00,
+      "2,60m + Bomba Elétrica": 189.00,
+      "3,05m + Bomba Elétrica": 200.00,
+      "Somente Bomba Elétrica": 39.90
+    },
+    badge: "☀️ Verão Família • 1,5m a 3,05m",
+    freeShipping: true,
+    urgency: {
+      viewers: "3.180",
+      stock: "13"
+    },
+    description: "Piscina Inflável Retangular de 150 cm a 305 cm em PVC ecológico resistente, livre de BPA, com bordas macias e seguras para toda a família. Possui bico duplamente à prova de vazamentos para inflar e esvaziar em segundos. Disponível nos tamanhos 1,50m (150×100×56cm), 1,80m (180×130×56cm), 2,10m (210×140×56cm), 2,60m (260×160×56cm) e 3,05m (300×175×56cm) — escolha sem bomba, no combo com a Bomba Elétrica (108×87mm com proteção contra sobreaquecimento e desligamento automático) ou compre somente a Bomba Elétrica."
+  },
+  {
+    id: "piscina-intex-prism-frame-6503l",
+    title: "PISCINA PREMIUM GIGANTE ESTRUTURAL METÁLICA 6503L INTEX PRISM FRAME LONA TRIPLA SUPER-TOUGH",
+    category: "casa",
+    categoryName: "Casa & Conforto",
+    price: 99.00,
+    oldPrice: 2599.90,
+    discount: "-96%",
+    sold: "4.680",
+    rating: 4.9,
+    reviews: 1890,
+    image: "images/loja/piscina-intex-6503l-capa.jpg",
+    images: [
+      "images/loja/piscina-intex-6503l-capa.jpg",
+      "images/loja/piscina-intex-6503l-somente.jpg",
+      "images/loja/piscina-intex-6503l-capa-forro.jpg",
+      "images/loja/piscina-intex-6503l-combo-bomba.jpg",
+      "images/loja/piscina-intex-6503l-ficha.jpg"
+    ],
+    optionLabel: "Escolha seu Combo:",
+    colors: [
+      "QUERO SOMENTE A PISCINA",
+      "QUERO PISCINA, CAPA E FORRO",
+      "COMBO PISCINA, CAPA, FORRO E BOMBA 127V",
+      "COMBO PISCINA, CAPA, FORRO, BOMBA 220V E LONA"
+    ],
+    colorImages: {
+      "QUERO SOMENTE A PISCINA": "images/loja/piscina-intex-6503l-somente.jpg",
+      "QUERO PISCINA, CAPA E FORRO": "images/loja/piscina-intex-6503l-capa-forro.jpg",
+      "COMBO PISCINA, CAPA, FORRO E BOMBA 127V": "images/loja/piscina-intex-6503l-combo-bomba.jpg",
+      "COMBO PISCINA, CAPA, FORRO, BOMBA 220V E LONA": "images/loja/piscina-intex-6503l-combo-bomba.jpg"
+    },
+    variantPrices: {
+      "QUERO SOMENTE A PISCINA": 99.00,
+      "QUERO PISCINA, CAPA E FORRO": 120.00,
+      "COMBO PISCINA, CAPA, FORRO E BOMBA 127V": 145.00,
+      "COMBO PISCINA, CAPA, FORRO, BOMBA 220V E LONA": 197.90
+    },
+    badge: "🏊 Gigante 6.503L • Estrutura Metálica",
+    freeShipping: true,
+    urgency: {
+      viewers: "3.280",
+      stock: "11"
+    },
+    description: "Piscina Premium Gigante Estrutural Metálica 6.503L Intex Prism Frame (Modelo #26710NP). Diâmetro de 3,66 metros x 76 cm de altura com lona tripla Super-Tough (2 camadas externas de PVC de alta densidade + malha interna de poliéster ultra-resistente) e estrutura de aço galvanizado com pintura epóxi antiferrugem. Montagem expressa em T sem ferramentas (30 a 45 minutos), estampa interna mosaico azul, saídas prontas de 32mm para filtro e válvula de escoamento para mangueira. Escolha exatamente o combo desejado: Somente a Piscina, Piscina + Capa + Forro, Combo com Bomba Filtrante 127V ou Combo Completo com Bomba 220V e Lona."
+  },
+  {
+    id: "saco-de-lixo-lavanda-perfumado-34x38cm",
+    title: "Saco de Lixo Lavanda Perfumado 34x38cm 3kg para Pia e Banheiro Neutraliza Odores. Kit com 40, 80, 120 ou 160 Sacos. 💜",
+    category: "casa",
+    categoryName: "Casa & Conforto",
+    price: 10.80,
+    oldPrice: 20.00,
+    discount: "-46%",
+    sold: "6.420",
+    rating: 4.9,
+    reviews: 2340,
+    image: "images/loja/saco-lixo-lavanda-1.jpg",
+    images: [
+      "images/loja/saco-lixo-lavanda-1.jpg",
+      "videos/saco-lixo-lavanda.mp4",
+      "images/loja/saco-lixo-lavanda-2.jpg",
+      "images/loja/saco-lixo-lavanda-3.jpg",
+      "images/loja/saco-lixo-lavanda-4.jpg",
+      "images/loja/saco-lixo-lavanda-5.jpg",
+      "images/loja/saco-lixo-lavanda-6.jpg"
+    ],
+    optionLabel: "Quantidade:",
+    colors: [
+      "40 - SACOS",
+      "80 - SACOS",
+      "120 - SACOS",
+      "160 - SACOS (MELHOR CUSTO)"
+    ],
+    colorImages: {
+      "40 - SACOS": "images/loja/saco-lixo-lavanda-6.jpg",
+      "80 - SACOS": "images/loja/saco-lixo-lavanda-6.jpg",
+      "120 - SACOS": "images/loja/saco-lixo-lavanda-6.jpg",
+      "160 - SACOS (MELHOR CUSTO)": "images/loja/saco-lixo-lavanda-1.jpg"
+    },
+    modelBadges: {
+      "160 - SACOS (MELHOR CUSTO)": "Melhor Custo 💜"
+    },
+    badge: "💜 Perfumado • Neutraliza Odores",
+    freeShipping: true,
+    urgency: {
+      viewers: "2.940",
+      stock: "24"
+    },
+    description: "Saco de Lixo Lavanda Perfumado Extrusa Pack 34x38cm (capacidade nominal 3kg) ideal para pia de cozinha e banheiro. Fórmula com aroma suave de lavanda que neutraliza odores e mantém o ambiente sempre fresco e agradável. Material resistente que não vaza e suporta o uso diário com praticidade na hora de amarrar e descartar. Disponível em kits com 40 (1 rolo), 80 (2 rolos), 120 (3 rolos) ou 160 sacos (4 rolos — melhor custo benefício)."
+  },
+  {
     id: "ventilador-teto-led-120w-6-pas",
     title: "Ventilador de Teto LED 120W 6 Pás Bivolt com Controle Remoto, 3 Cores de Luz e Luminária Silenciosa",
     category: "casa",
