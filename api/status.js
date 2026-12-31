@@ -40,7 +40,8 @@ module.exports = async (req, res) => {
       });
 
       if (mangofyRes.ok) {
-        const tx = await mangofyRes.json();
+        const raw = await mangofyRes.json();
+        const tx = (raw && raw.data) ? raw.data : raw;
         const st = String((tx && tx.payment_status) || "").toLowerCase();
         if (st === "approved" || st === "paid" || st === "completed") {
           isPaid = true;
