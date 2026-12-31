@@ -2002,14 +2002,26 @@ function selectProductColor(colorName, pillEl) {
     const colorImg = currentProduct.colorImages[colorName];
     const carousel = document.getElementById("pdpGalleryCarousel");
     if (carousel) {
-      const allSlides = carousel.querySelectorAll(".pdp-gallery-slide img");
+      const allSlides = carousel.querySelectorAll(".pdp-gallery-slide");
       let foundIdx = -1;
-      allSlides.forEach((img, i) => {
+      allSlides.forEach((slide, i) => {
+        const img = slide.querySelector("img");
+        if (!img) return;
         const src = img.getAttribute("src") || "";
-        if (src.includes(colorImg) || colorImg.includes(src)) {
+        if (src === colorImg) {
           foundIdx = i;
         }
       });
+      if (foundIdx < 0) {
+        allSlides.forEach((slide, i) => {
+          const img = slide.querySelector("img");
+          if (!img) return;
+          const src = img.getAttribute("src") || "";
+          if (src && (src.includes(colorImg) || colorImg.includes(src))) {
+            foundIdx = i;
+          }
+        });
+      }
       if (foundIdx >= 0) {
         isProgrammaticScroll = true;
         clearTimeout(programmaticScrollTimeout);
