@@ -3245,6 +3245,13 @@ const PRODUCT_CUSTOM_REVIEWS = {
     "Comprei a cor Verde e ficou um espetáculo na sala! Acabamento impecável e tecido de excelente qualidade.",
     "Chegou muito bem embalado e exatamente na cor Rosa que escolhi. Valeu demais cada centavo!",
     "Prático, resistente e super bonito. Recomendo muito a Shopping Brasil!"
+  ],
+  "armario-organizador-canto-dobravel-90-6-niveis": [
+    "Esse armário transformou o cantinho da minha cozinha! Super espaçoso, chegou montadinho dobrado — abri em menos de 1 minuto sem nenhuma ferramenta!",
+    "Lindo demais pessoalmente! As portas duplas fumê com ímã fecham super firme e deixam a casa muito organizada e sem poeira.",
+    "As rodinhas 360° são uma maravilha para puxar na hora de passar pano. O material PP+ABS é bem grosso e resistente!",
+    "Coube perfeitamente no meu banheiro pequeno e guardei toalhas, cosméticos e produtos de higiene tudo separado nos 6 níveis.",
+    "Valeu cada centavo dos R$ 197,00! Chegou rápido, muito bem embalado e deixou o ambiente com cara de revista. Super recomendo!"
   ]
 };
 
@@ -3266,7 +3273,8 @@ const CUSTOM_REVIEW_PHOTO_1 = {
   "piscina-inflavel-retangular-150-a-305cm": "images/loja/piscina-ret-review-real.jpg",
   "prendedores-plastico-72-unidades": "images/loja/prendedores-mesa-review.jpg",
   "kit-canetas-brush-2-em-1-dual-pen": "images/loja/canetas-brush-1.jpg",
-  "puff-dobravel-3-em-1-colchao-solteiro-bau": "images/loja/puff-3em1-verde.jpg"
+  "puff-dobravel-3-em-1-colchao-solteiro-bau": "images/loja/puff-3em1-verde.jpg",
+  "armario-organizador-canto-dobravel-90-6-niveis": "images/loja/armario-canto-6.jpg"
 };
 
 const CUSTOM_REVIEW_PHOTO_2 = {
@@ -3279,7 +3287,8 @@ const CUSTOM_REVIEW_PHOTO_2 = {
   "saco-de-lixo-lavanda-perfumado-34x38cm": "images/loja/saco-lixo-lavanda-3.jpg",
   "prendedores-plastico-72-unidades": "images/loja/prendedores-72un-3.jpg",
   "kit-canetas-brush-2-em-1-dual-pen": "images/loja/canetas-brush-4.jpg",
-  "puff-dobravel-3-em-1-colchao-solteiro-bau": "images/loja/puff-3em1-preto-rodinha.jpg"
+  "puff-dobravel-3-em-1-colchao-solteiro-bau": "images/loja/puff-3em1-preto-rodinha.jpg",
+  "armario-organizador-canto-dobravel-90-6-niveis": "images/loja/armario-canto-9.jpg"
 };
 
 function getProductSpecificReviews(prod) {

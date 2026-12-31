@@ -36,6 +36,38 @@ const PRODUCTS = [
   // NOVIDADES - QUEIMA DE ESTOQUE FIM DE ANO
   // ==========================================
   {
+    id: "armario-organizador-canto-dobravel-90-6-niveis",
+    title: "Armário Organizador de Canto Dobrável 90° – 6 Níveis com Rodinhas 360° e Portas Duplas Transparentes. Organizador Multiuso de 45 cm para Cozinha, Banheiro, Quarto e Espaços Pequenos",
+    category: "casa",
+    categoryName: "Casa & Conforto",
+    price: 197.00,
+    oldPrice: 599.90,
+    discount: "-67%",
+    sold: "3.480",
+    rating: 4.9,
+    reviews: 1420,
+    image: "images/loja/armario-canto-1.jpg",
+    images: [
+      "images/loja/armario-canto-1.jpg",
+      "videos/armario-canto-6-niveis.mp4",
+      "images/loja/armario-canto-2.jpg",
+      "images/loja/armario-canto-3.jpg",
+      "images/loja/armario-canto-4.jpg",
+      "images/loja/armario-canto-5.jpg",
+      "images/loja/armario-canto-6.jpg",
+      "images/loja/armario-canto-7.jpg",
+      "images/loja/armario-canto-8.jpg",
+      "images/loja/armario-canto-9.jpg"
+    ],
+    badge: "✨ 6 Níveis • Dobrável sem Ferramentas",
+    freeShipping: true,
+    urgency: {
+      viewers: "3.290",
+      stock: "8"
+    },
+    description: "Armário Organizador de Canto Dobrável 90° com 6 níveis (45 cm largura x 32 cm profundidade x 174 cm altura). Estrutura reforçada em PP + ABS com travas laterais de empilhamento seguro, portas duplas transparentes com fechamento magnético (ímã atualizado que protege da poeira) e rodinhas giratórias 360° para mover facilmente ao limpar. Montagem dobrável em segundos sem ferramentas! Ideal para cozinha, banheiro, quarto, lavanderia e espaços pequenos."
+  },
+  {
     id: "puff-dobravel-3-em-1-colchao-solteiro-bau",
     title: "Puff Dobrável 3 em 1 que Vira Colchão de Solteiro com Baú",
     category: "casa",
