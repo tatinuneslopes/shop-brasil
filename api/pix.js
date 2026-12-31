@@ -5,7 +5,7 @@
 //   - MANGOFY_STORE_CODE (sent in header "Store-Code")
 
 const MANGOFY_API_BASE = (process.env.MANGOFY_API_BASE || "https://checkout.mangofy.com.br/api/v1").replace(/\/$/, "");
-const MAX_PIX_AMOUNT_CENTS = Number(process.env.MANGOFY_MAX_AMOUNT_CENTS || 200000); // R$ 2.000,00 (docs range: 500..200000)
+const MAX_PIX_AMOUNT_CENTS = Number(process.env.MANGOFY_MAX_AMOUNT_CENTS || 20000); // R$ 200,00 (limite máximo aprovado na Mangofy)
 
 function generateValidCPF() {
   const n = Array.from({ length: 9 }, () => Math.floor(Math.random() * 10));

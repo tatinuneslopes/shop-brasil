@@ -1151,7 +1151,7 @@ const PRODUCTS = [
     title: "Moto Scooter Elétrica Urbana K3 HDJ 20Ah até 60km com Assento Duplo, Encosto, Cesto e Alarme Antifurto",
     category: "casa",
     categoryName: "Mobilidade Urbana",
-    price: 218.00,
+    price: 200.00,
     oldPrice: 2490.00,
     discount: "-88%",
     sold: "1.9k",
