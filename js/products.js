@@ -36,6 +36,41 @@ const PRODUCTS = [
   // NOVIDADES - QUEIMA DE ESTOQUE FIM DE ANO
   // ==========================================
   {
+    id: "kit-material-escolar-completo-infantil",
+    title: "Kit Material Escolar Completo Infantil com Lápis de Cor, Canetinhas, Apontador, Cola, Marca-Texto e Mais. ✏️🎨📚",
+    category: "viagem",
+    categoryName: "Volta às Aulas & Arte",
+    price: 29.90,
+    oldPrice: 89.90,
+    discount: "-67%",
+    sold: "6.820",
+    rating: 4.9,
+    reviews: 2190,
+    image: "images/loja/kit-escolar-rosa.jpg",
+    images: [
+      "images/loja/kit-escolar-rosa.jpg",
+      "videos/kit-escolar-completo.mp4",
+      "images/loja/kit-escolar-azul.jpg",
+      "images/loja/kit-escolar-uso.jpg"
+    ],
+    optionLabel: "Cor do Apontador:",
+    colors: [
+      "Kit Rosa",
+      "Kit Azul"
+    ],
+    colorImages: {
+      "Kit Rosa": "images/loja/kit-escolar-rosa.jpg",
+      "Kit Azul": "images/loja/kit-escolar-azul.jpg"
+    },
+    badge: "📚 Volta às Aulas • Kit Completo",
+    freeShipping: true,
+    urgency: {
+      viewers: "3.480",
+      stock: "15"
+    },
+    description: "Kit Material Escolar Completo Infantil pronto para a volta às aulas! Acompanha em caixa completa: Lápis de Cor Leo&Leo 12 cores, Caneta Hidrográfica Plus Leo&Leo 12 cores (lavável e não tóxica), 3 marca-textos vibrantes (verde, amarelo e rosa), 3 canetas esferográficas (preta, vermelha e azul), 3 lápis grafite pretos, 2 borrachas brancas macias, 1 cola escolar líquida e 1 apontador com depósito (escolha entre Kit Rosa ou Kit Azul). Tudo o que as crianças precisam para começar o ano letivo com qualidade e economia!"
+  },
+  {
     id: "armario-organizador-canto-dobravel-90-6-niveis",
     title: "Armário Organizador de Canto Dobrável 90° – 6 Níveis com Rodinhas 360° e Portas Duplas Transparentes. Organizador Multiuso de 45 cm para Cozinha, Banheiro, Quarto e Espaços Pequenos",
     category: "casa",

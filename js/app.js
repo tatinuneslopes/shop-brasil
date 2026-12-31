@@ -3252,6 +3252,13 @@ const PRODUCT_CUSTOM_REVIEWS = {
     "As rodinhas 360° são uma maravilha para puxar na hora de passar pano. O material PP+ABS é bem grosso e resistente!",
     "Coube perfeitamente no meu banheiro pequeno e guardei toalhas, cosméticos e produtos de higiene tudo separado nos 6 níveis.",
     "Valeu cada centavo dos R$ 197,00! Chegou rápido, muito bem embalado e deixou o ambiente com cara de revista. Super recomendo!"
+  ],
+  "kit-material-escolar-completo-infantil": [
+    "Economizei um absurdo na lista escolar! Veio exatamente tudo da caixa — lápis de cor Leo&Leo, canetinhas, marca-texto, cola, borrachas e apontador. Meu filho amou!",
+    "Chegou super rápido e muito bem embalado! Peguei o Kit Rosa para minha filha e ela já começou a desenhar no mesmo dia.",
+    "Qualidade excelente de todas as marcas que vêm no kit! As canetinhas são laváveis e os lápis têm ponta bem resistente.",
+    "Comprei o Kit Azul e superou minhas expectativas pelo preço de R$ 29,90. Muito mais barato do que comprar item por item na papelaria!",
+    "Perfeito para começar o ano letivo sem correr em várias lojas. Recomendo demais a Shopping Brasil!"
   ]
 };
 
@@ -3274,7 +3281,8 @@ const CUSTOM_REVIEW_PHOTO_1 = {
   "prendedores-plastico-72-unidades": "images/loja/prendedores-mesa-review.jpg",
   "kit-canetas-brush-2-em-1-dual-pen": "images/loja/canetas-brush-1.jpg",
   "puff-dobravel-3-em-1-colchao-solteiro-bau": "images/loja/puff-3em1-verde.jpg",
-  "armario-organizador-canto-dobravel-90-6-niveis": "images/loja/armario-canto-6.jpg"
+  "armario-organizador-canto-dobravel-90-6-niveis": "images/loja/armario-canto-6.jpg",
+  "kit-material-escolar-completo-infantil": "images/loja/kit-escolar-uso.jpg"
 };
 
 const CUSTOM_REVIEW_PHOTO_2 = {
@@ -3288,7 +3296,8 @@ const CUSTOM_REVIEW_PHOTO_2 = {
   "prendedores-plastico-72-unidades": "images/loja/prendedores-72un-3.jpg",
   "kit-canetas-brush-2-em-1-dual-pen": "images/loja/canetas-brush-4.jpg",
   "puff-dobravel-3-em-1-colchao-solteiro-bau": "images/loja/puff-3em1-preto-rodinha.jpg",
-  "armario-organizador-canto-dobravel-90-6-niveis": "images/loja/armario-canto-9.jpg"
+  "armario-organizador-canto-dobravel-90-6-niveis": "images/loja/armario-canto-9.jpg",
+  "kit-material-escolar-completo-infantil": "images/loja/kit-escolar-azul.jpg"
 };
 
 function getProductSpecificReviews(prod) {
