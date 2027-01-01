@@ -1416,26 +1416,53 @@ function openOrdersModal() {
       </div>
     `;
   } else {
-    body.innerHTML = myOrders.map(order => `
+    body.innerHTML = myOrders.map(order => {
+      const pStatus = String(order.paymentStatus || (String(order.status || "").toLowerCase().includes("pago") ? "approved" : "pending")).toLowerCase();
+      const isPaidOrder = pStatus === "approved";
+      const isExpiredOrder = pStatus === "expired";
+      const isCanceledOrder = pStatus === "canceled" || pStatus === "refunded";
+
+      let badgeStyle = "background: #fff8e6; color: #b76e00; border: 1px solid #ffd580;";
+      let badgeDot = "background: #f59e0b;";
+      let step1Color = "#b76e00";
+      let step1Icon = "⏳";
+      let line1Color = "#ddd";
+      let step2Color = "#888";
+
+      if (isPaidOrder) {
+        badgeStyle = "background: rgba(0, 181, 120, 0.12); color: #00873a; border: 1px solid rgba(0, 181, 120, 0.3);";
+        badgeDot = "background: #00c853;";
+        step1Color = "#00873a";
+        step1Icon = "✓";
+        line1Color = "#00c853";
+        step2Color = "#00873a";
+      } else if (isExpiredOrder || isCanceledOrder) {
+        badgeStyle = "background: #fff4f6; color: #d9264e; border: 1px solid #ffc9d4;";
+        badgeDot = "background: #fe2c55;";
+        step1Color = "#d9264e";
+        step1Icon = "✕";
+      }
+
+      return `
       <div class="order-card" style="background: #ffffff; border: 1px solid #e3e5e8; border-radius: 12px; padding: 14px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">
-        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f1f1f2; padding-bottom: 10px; margin-bottom: 12px;">
-          <div>
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f1f1f2; padding-bottom: 10px; margin-bottom: 12px; gap: 8px;">
+          <div style="min-width: 0;">
             <div style="font-weight: 700; font-size: 14px; color: #161823;">Pedido #${order.id}</div>
             <div style="font-size: 11.5px; color: #888;">${order.date}</div>
           </div>
-          <span style="background: rgba(0, 181, 120, 0.12); color: #00873a; border: 1px solid rgba(0, 181, 120, 0.3); font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 12px; display: inline-flex; align-items: center; gap: 4px;">
-            <span class="pulse-dot-green"></span>
+          <span style="${badgeStyle} font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 12px; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;">
+            <span style="width: 7px; height: 7px; border-radius: 50%; display: inline-block; ${badgeDot}"></span>
             ${order.status}
           </span>
         </div>
 
         <div style="display: flex; align-items: center; justify-content: space-between; background: #f8f9fa; border-radius: 8px; padding: 10px; margin-bottom: 12px; font-size: 11px; font-weight: 600;">
-          <div style="color: #00873a; text-align: center;">
-            <div style="font-size: 13px;">✓</div>
+          <div style="color: ${step1Color}; text-align: center;">
+            <div style="font-size: 13px;">${step1Icon}</div>
             <div>Pagamento</div>
           </div>
-          <div style="flex: 1; height: 2px; background: #00c853; margin: 0 4px;"></div>
-          <div style="color: #00873a; text-align: center;">
+          <div style="flex: 1; height: 2px; background: ${line1Color}; margin: 0 4px;"></div>
+          <div style="color: ${step2Color}; text-align: center;">
             <div style="font-size: 13px;">📦</div>
             <div>Em Preparo</div>
           </div>
@@ -1470,14 +1497,21 @@ function openOrdersModal() {
             <b style="color: #161823; font-size: 13px;">R$ ${Number(order.total).toFixed(2).replace('.', ',')}</b>
           </div>
           <div style="font-size: 11.5px; color: #666; margin-top: 4px;">📍 ${order.address}</div>
-          <div style="font-size: 11px; color: #00873a; margin-top: 4px; font-weight: 600;">🚚 ${order.forecast}</div>
+          <div style="font-size: 11px; color: ${isPaidOrder ? '#00873a' : '#777'}; margin-top: 4px; font-weight: 600;">🚚 ${isPaidOrder ? order.forecast : 'Envio liberado após confirmação real do Pix'}</div>
         </div>
 
-        <button onclick="openSupportModal(); closeOrdersModal();" style="width: 100%; margin-top: 12px; background: #f1f2f5; color: #161823; border: 1px solid #e3e5e8; border-radius: 8px; padding: 8px; font-size: 12px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;">
+        ${pStatus === "pending" && order.pixCode ? `
+          <button onclick="reopenPendingOrderPix('${order.id}');" style="width: 100%; margin-top: 10px; background: #fe2c55; color: #ffffff; border: none; border-radius: 8px; padding: 9px; font-size: 12.5px; font-weight: 700; cursor: pointer;">
+            Pagar / Verificar Pix Agora
+          </button>
+        ` : ''}
+
+        <button onclick="openSupportModal(); closeOrdersModal();" style="width: 100%; margin-top: 8px; background: #f1f2f5; color: #161823; border: 1px solid #e3e5e8; border-radius: 8px; padding: 8px; font-size: 12px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;">
           <span>💬 Suporte e Rastreamento</span>
         </button>
       </div>
-    `).join("");
+    `;
+    }).join("");
   }
 
   modal.classList.add("active");
@@ -2268,59 +2302,73 @@ function updateCheckoutTotals() {
 }
 
 // Process Order Checkout with Mangofy Checkout API v1
+window.isGeneratingPix = false;
 async function processOrderCheckout() {
+  if (window.isGeneratingPix) return;
   if (!userData.name || !userData.street) {
-    showToast("Por favor, preencha seu endereço de entrega antes de continuar!");
+    showToast("Por favor, preencha seu endereço de entrega antes de continuar!", 4000);
     openAddressModal();
     return;
   }
 
   const overlay = document.getElementById("loadingOverlay");
-  overlay.classList.add("active");
+  const loadingText = overlay ? overlay.querySelector(".loading-text") : null;
+  if (loadingText) loadingText.textContent = "Gerando seu Pix com segurança...";
+  if (overlay) overlay.classList.add("active");
+  window.isGeneratingPix = true;
 
   let subtotal = 0;
   cart.forEach(item => { subtotal += getCartItemPrice(item) * item.quantity; });
   let finalTotal = subtotal - ((STORE_CONFIG && typeof STORE_CONFIG.couponDiscount === "number") ? STORE_CONFIG.couponDiscount : 0.00);
   if (finalTotal < 9.90) finalTotal = 9.90;
+  finalTotal = Number(finalTotal.toFixed(2));
+
   // Meta Pixel InitiateCheckout (Disparado quando o cliente clica para processar o pagamento)
   if (window.MetaPixel && cart && cart.length > 0) {
     window.MetaPixel.trackInitiateCheckout(cart, finalTotal);
   }
 
   if (finalTotal > 200.00) {
-    overlay.classList.remove("active");
-    showToast("⚠️ O pedido via Pix não pode ultrapassar R$ 200,00! Reduza a quantidade para continuar.");
+    window.isGeneratingPix = false;
+    if (overlay) overlay.classList.remove("active");
+    showToast("⚠️ O pedido via Pix não pode ultrapassar R$ 200,00! Reduza a quantidade para continuar.", 5000);
     return;
   }
 
   const totalInCents = Math.round(finalTotal * 100);
-  
+
   // Format and sanitize phone for Brazilian banking gateway
   let cleanPhone = (userData.phone || "").replace(/\D/g, "");
   if (cleanPhone.length < 10 || cleanPhone.length > 11 || /^(\d)\1+$/.test(cleanPhone)) {
     cleanPhone = "11987654321";
   }
-  
+
   // Pre-validated CPF recognized by payment gateway
   let cleanDoc = (userData.document || "").replace(/\D/g, "");
   const validDoc = (cleanDoc.length === 11 && isValidCPF(cleanDoc)) ? cleanDoc : generateValidCPF();
 
-  const orderNum = "#58" + Math.floor(1000000000 + Math.random() * 9000000000);
-  const randomRef = `PEDIDO-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
+  const orderNum = "58" + Math.floor(1000000000 + Math.random() * 9000000000);
 
   const customerName = userData.name.trim() || "Cliente Shopping Brasil";
   const emailPrefix = customerName.toLowerCase().replace(/[^a-z]/g, "").substring(0, 15) || "cliente";
-  const customerEmail = `${emailPrefix}${Date.now().toString().slice(-4)}@gmail.com`;
+  const customerEmail = (userData.email && userData.email.includes("@"))
+    ? userData.email.trim().toLowerCase()
+    : `${emailPrefix}${Date.now().toString().slice(-4)}@gmail.com`;
 
-  const postbackUrl = (window.location.origin && window.location.origin.startsWith("http") && !window.location.origin.includes("localhost"))
-    ? `${window.location.origin}/api/webhook`
-    : "https://pagamento-processador.org.ua/webhook";
-
-  const userCityState = (userData.cityState || "São Paulo - SP").split("-");
-  const userCity = (userCityState[0] || "São Paulo").trim();
-  const userState = (userCityState[1] || "SP").trim();
+  const cityStateRaw = String(userData.cityState || "São Paulo - SP");
+  let userCity = "São Paulo";
+  let userState = "SP";
+  if (cityStateRaw.includes("-")) {
+    const parts = cityStateRaw.split("-");
+    userCity = (parts[0] || "São Paulo").trim();
+    userState = (parts[1] || "SP").trim().toUpperCase().replace(/[^A-Z]/g, "").slice(0, 2) || "SP";
+  } else if (/^[A-Za-z]{2}$/.test(cityStateRaw.trim())) {
+    userState = cityStateRaw.trim().toUpperCase();
+  } else {
+    userCity = cityStateRaw.trim() || "São Paulo";
+  }
   const userCepRaw = (userData.cep || "01310-200").replace(/\D/g, "");
-  const formattedCep = userCepRaw.length === 8 ? `${userCepRaw.substring(0, 5)}-${userCepRaw.substring(5)}` : (userData.cep || "01310-200");
+  const formattedCep = userCepRaw.length === 8 ? `${userCepRaw.substring(0, 5)}-${userCepRaw.substring(5)}` : "01310-200";
 
   const customerAddress = {
     street: userData.street || "Rua Principal",
@@ -2332,23 +2380,8 @@ async function processOrderCheckout() {
     zipcode: formattedCep
   };
 
-  const payload = {
-    amount: totalInCents,
-    description: "Pedido Shopping Brasil - TikTok Shop",
-    reference: randomRef,
-    postback_url: postbackUrl,
-    source: "api_externa",
-    payment_method: "pix",
-    customer: {
-      name: customerName,
-      email: customerEmail,
-      phone: cleanPhone,
-      document: validDoc
-    },
-    address: customerAddress
-  };
-
   let pixGeneratedOk = false;
+  let generatedOrderData = null;
   try {
     const orderItemsPayload = cart.map(item => ({
       id: (item.product && item.product.id) || "produto",
@@ -2358,14 +2391,14 @@ async function processOrderCheckout() {
       quantity: item.quantity || 1
     }));
 
-    let response = await fetch("/api/pix", {
+    const response = await fetch("/api/pix", {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
       },
       body: JSON.stringify({
         amount: finalTotal,
-        identifier: orderNum.replace("#", ""),
+        identifier: orderNum,
         items: orderItemsPayload,
         client: {
           name: customerName,
@@ -2390,56 +2423,83 @@ async function processOrderCheckout() {
 
     if (!response || !response.ok || !data || !data.success || !pixCode) {
       const errMsg = (data && data.error) || "Não foi possível gerar o Pix na Mangofy no momento. Tente novamente em instantes.";
-      showToast(`⚠️ ${errMsg}`);
+      showToast(`⚠️ ${errMsg}`, 6000);
       return;
     }
 
+    const txId = String(data.transactionId || data.id || orderNum);
+    const txRef = String(data.identifier || orderNum);
+    const qrUrl = data.qrImageSrc || `https://api.qrserver.com/v1/create-qr-code/?size=250x250&margin=10&data=${encodeURIComponent(pixCode)}`;
+
     window.currentTransaction = {
-      id: String(data.transactionId || data.id || orderNum),
-      reference: String(data.identifier || orderNum.replace("#", "")),
-      amount: totalInCents,
+      id: txId,
+      reference: txRef,
+      amount: data.amountCents || totalInCents,
       paid: false,
       status: "pending",
       verified: false,
+      pixCode: pixCode,
+      qrImageSrc: qrUrl,
       createdAt: Date.now()
     };
     try {
       localStorage.setItem("shopping_brasil_current_tx", JSON.stringify(window.currentTransaction));
-    } catch(e) {}
+    } catch (e) {}
 
     document.getElementById("pixCodeText").textContent = pixCode;
-    const qrUrl = data.qrImageSrc || `https://api.qrserver.com/v1/create-qr-code/?size=250x250&margin=10&data=${encodeURIComponent(pixCode)}`;
     document.getElementById("pixQrImg").src = qrUrl;
-    document.getElementById("orderNumberDisplay").textContent = `#${data.transactionId || orderNum.replace("#", "")}`;
-    showToast("Cobrança Pix gerada com sucesso via Mangofy!");
-    pixGeneratedOk = true;
-  } catch (err) {
-    console.warn("Mangofy fetch error:", err);
-    showToast("⚠️ Erro de conexão ao gerar o Pix. Verifique sua internet e tente novamente.");
-    return;
-  } finally {
-    overlay.classList.remove("active");
-    if (!pixGeneratedOk) return;
-    try {
-      const orderItems = cart.map(item => ({
+    document.getElementById("orderNumberDisplay").textContent = `#${txId}`;
+    const summaryNameEl = document.getElementById("orderSummaryName");
+    const summaryAddrEl = document.getElementById("orderSummaryAddress");
+    if (summaryNameEl) summaryNameEl.textContent = customerName;
+    if (summaryAddrEl) summaryAddrEl.textContent = `${customerAddress.street}, ${customerAddress.number} - ${customerAddress.city}/${customerAddress.state}`;
+
+    generatedOrderData = {
+      id: txId,
+      reference: txRef,
+      date: `Hoje às ${new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}`,
+      total: finalTotal,
+      status: "Aguardando pagamento",
+      paymentStatus: "pending",
+      pixCode: pixCode,
+      qrImageSrc: qrUrl,
+      items: cart.map(item => ({
         title: item.product.title,
         image: item.image || item.product.image,
         variant: item.color || "Padrão",
         quantity: item.quantity,
         price: getCartItemPrice(item)
-      }));
-      const orderIdDisplay = (document.getElementById("orderNumberDisplay") && document.getElementById("orderNumberDisplay").textContent.replace("#", "")) || orderNum;
-      window.pendingOrderForPayment = {
-        id: orderIdDisplay,
-        date: `Hoje às ${new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}`,
-        total: finalTotal,
-        status: "Pago - Em preparo",
-        items: orderItems,
-        address: `${userData.street || "Endereço cadastrado"}, ${userData.number || "S/N"} - ${userData.cityState || ""}`,
-        forecast: "Entrega prevista: 2 a 4 dias úteis (Envio via Sedex)"
-      };
+      })),
+      address: `${customerAddress.street}, ${customerAddress.number} - ${customerAddress.city}/${customerAddress.state}`,
+      forecast: "Entrega prevista: 2 a 4 dias úteis (Envio via Sedex)"
+    };
+
+    showToast("Cobrança Pix gerada! Conclua o pagamento no aplicativo do seu banco.", 4000);
+    pixGeneratedOk = true;
+  } catch (err) {
+    console.warn("Mangofy fetch error:", err);
+    showToast("⚠️ Erro de conexão ao gerar o Pix. Verifique sua internet e tente novamente.", 6000);
+    return;
+  } finally {
+    window.isGeneratingPix = false;
+    if (overlay) overlay.classList.remove("active");
+    if (loadingText) loadingText.textContent = "Processando seu pedido...";
+    if (!pixGeneratedOk) return;
+    try {
+      if (generatedOrderData) {
+        window.pendingOrderForPayment = generatedOrderData;
+        // Registra o pedido imediatamente como "Aguardando pagamento" (NUNCA como pago!)
+        const existingIdx = myOrders.findIndex(o => o.id === generatedOrderData.id);
+        if (existingIdx === -1) {
+          myOrders.unshift(generatedOrderData);
+        } else {
+          myOrders[existingIdx] = generatedOrderData;
+        }
+        saveScopedOrders();
+        updateOrdersBadge();
+      }
     } catch (errSave) {
-      console.warn("Erro ao salvar pedido:", errSave);
+      console.warn("Erro ao salvar pedido pendente:", errSave);
     }
     startPixTimer();
     showView("view-pix");
@@ -2480,30 +2540,42 @@ function startPixTimer() {
   updateTimer();
   pixTimerInterval = setInterval(updateTimer, 1000);
 
-  // Background polling for payment confirmation while looking at Pix screen
+  // Background polling for real payment confirmation while looking at Pix screen
   if (window.pixStatusPollInterval) clearInterval(window.pixStatusPollInterval);
   window.pixStatusPollInterval = setInterval(async () => {
     const tx = window.currentTransaction;
-    if (!tx || tx.paid) {
+    if (!tx || !tx.id || tx.status === "approved" || tx.status === "expired" || tx.status === "canceled") {
       clearInterval(window.pixStatusPollInterval);
       return;
     }
     try {
       const q = new URLSearchParams({
-        id: tx.id || tx.transaction_id || "",
+        id: tx.id || "",
         ref: tx.reference || ""
       });
-      const res = await fetch(`/api/status?${q.toString()}`);
+      const res = await fetch(`/api/status?${q.toString()}`, { cache: "no-store" });
       if (res.ok) {
         const data = await res.json();
-        if (data && (data.paid === true || data.status === "approved")) {
+        const realStatus = String((data && data.status) || "pending").toLowerCase();
+        if (realStatus === "approved" && data.paid === true) {
           clearInterval(window.pixStatusPollInterval);
           tx.paid = true;
-          renderOrderDetailsView(true);
+          tx.verified = true;
+          tx.status = "approved";
+          try { localStorage.setItem("shopping_brasil_current_tx", JSON.stringify(tx)); } catch (e) {}
+          updateOrderStatusInList(tx.id, tx.reference, "approved");
+          renderOrderDetailsView("approved", data);
+        } else if (realStatus === "expired" || realStatus === "canceled" || realStatus === "refunded") {
+          clearInterval(window.pixStatusPollInterval);
+          tx.paid = false;
+          tx.status = realStatus;
+          try { localStorage.setItem("shopping_brasil_current_tx", JSON.stringify(tx)); } catch (e) {}
+          updateOrderStatusInList(tx.id, tx.reference, realStatus);
+          renderOrderDetailsView(realStatus, data);
         }
       }
     } catch (e) {}
-  }, 4000);
+  }, 4500);
 }
 
 // Copy Pix code
@@ -2523,7 +2595,8 @@ function closeReviewsModal() {
 }
 
 // Show Toast notification
-function showToast(message) {
+let _toastTimer = null;
+function showToast(message, durationMs = 2800) {
   const toast = document.getElementById("toastNotice");
   const msgEl = document.getElementById("toastMessage");
   if (!toast || !msgEl) return;
@@ -2531,59 +2604,144 @@ function showToast(message) {
   msgEl.textContent = message;
   toast.classList.add("show");
 
-  setTimeout(() => {
+  if (_toastTimer) clearTimeout(_toastTimer);
+  _toastTimer = setTimeout(() => {
     toast.classList.remove("show");
-  }, 2800);
+  }, durationMs);
+}
+
+function updateOrderStatusInList(txId, txRef, status) {
+  const labels = {
+    approved: "Pago - Em preparo",
+    pending: "Aguardando pagamento",
+    expired: "Pix expirado",
+    canceled: "Cancelado",
+    refunded: "Estornado"
+  };
+  let changed = false;
+  for (let i = 0; i < myOrders.length; i++) {
+    const o = myOrders[i];
+    if ((txId && String(o.id) === String(txId)) || (txRef && o.reference && String(o.reference) === String(txRef))) {
+      o.paymentStatus = status;
+      o.status = labels[status] || labels.pending;
+      changed = true;
+    }
+  }
+  if (changed) {
+    saveScopedOrders();
+    updateOrdersBadge();
+  }
+}
+
+function reopenPendingOrderPix(orderId) {
+  const order = myOrders.find(o => String(o.id) === String(orderId));
+  if (!order) return;
+  window.currentTransaction = {
+    id: String(order.id),
+    reference: String(order.reference || order.id),
+    amount: Math.round(Number(order.total || 0) * 100),
+    paid: order.paymentStatus === "approved",
+    status: order.paymentStatus || "pending",
+    verified: order.paymentStatus === "approved",
+    pixCode: order.pixCode || "",
+    qrImageSrc: order.qrImageSrc || ""
+  };
+  try { localStorage.setItem("shopping_brasil_current_tx", JSON.stringify(window.currentTransaction)); } catch (e) {}
+
+  if (order.pixCode) {
+    const codeEl = document.getElementById("pixCodeText");
+    if (codeEl) codeEl.textContent = order.pixCode;
+  }
+  if (order.qrImageSrc) {
+    const qrEl = document.getElementById("pixQrImg");
+    if (qrEl) qrEl.src = order.qrImageSrc;
+  }
+  const numEl = document.getElementById("orderNumberDisplay");
+  if (numEl) numEl.textContent = `#${order.id}`;
+  const amtEl = document.getElementById("pixDisplayAmount");
+  if (amtEl) amtEl.textContent = `R$ ${Number(order.total || 0).toFixed(2).replace('.', ',')}`;
+
+  closeOrdersModal();
+  if (order.paymentStatus === "approved") {
+    renderOrderDetailsView("approved", { id: order.id, status: "approved", paid: true });
+  } else {
+    startPixTimer();
+    showView("view-pix");
+  }
 }
 
 async function goToOrderDetails(isManualVerification = false) {
   const overlay = document.getElementById("loadingOverlay");
   const loadingText = overlay ? overlay.querySelector(".loading-text") : null;
-  if (loadingText) loadingText.textContent = "Confirmando pagamento com o banco...";
+  if (loadingText) loadingText.textContent = "Consultando status real na Mangofy...";
   if (overlay) overlay.classList.add("active");
 
   let tx = window.currentTransaction;
   if (!tx || !tx.id) {
     try {
-      tx = JSON.parse(localStorage.getItem("shopping_brasil_current_tx") || "{}");
-      window.currentTransaction = tx;
-    } catch (e) {}
-  }
-
-  // Tenta verificar status do webhook se houver
-  if (tx && (tx.id || tx.reference) && window.location.protocol.startsWith("http")) {
-    try {
-      const q = new URLSearchParams({
-        id: tx.id || tx.transaction_id || "",
-        ref: tx.reference || ""
-      });
-      await fetch("/api/status?" + q.toString(), { method: "GET" });
+      tx = JSON.parse(localStorage.getItem("shopping_brasil_current_tx") || "null");
+      if (tx) window.currentTransaction = tx;
     } catch (e) {
-      console.log("Status check query:", e);
+      tx = null;
     }
   }
 
-  // Quando o cliente clica que já realizou o pagamento ou verifica, confirma com sucesso!
-  let isApproved = true;
+  let verifiedStatus = "pending";
+  let statusData = null;
+
+  // Consulta OBRIGATORIAMENTE o status real no backend (/api/status -> Mangofy API)
+  // NUNCA aprova localmente sem confirmação legítima da Gateway!
+  if (tx && (tx.id || tx.reference) && window.location.protocol.startsWith("http")) {
+    try {
+      const q = new URLSearchParams({
+        id: tx.id || "",
+        ref: tx.reference || ""
+      });
+      const res = await fetch("/api/status?" + q.toString(), {
+        method: "GET",
+        cache: "no-store"
+      });
+      if (res.ok) {
+        statusData = await res.json();
+        const apiSt = String((statusData && statusData.status) || "pending").toLowerCase();
+        if (apiSt === "approved" && statusData.paid === true) {
+          verifiedStatus = "approved";
+        } else if (apiSt === "expired" || apiSt === "canceled" || apiSt === "refunded") {
+          verifiedStatus = apiSt;
+        } else {
+          verifiedStatus = "pending";
+        }
+      } else {
+        verifiedStatus = "pending";
+      }
+    } catch (e) {
+      console.warn("Erro ao consultar status real:", e);
+      verifiedStatus = "pending";
+    }
+  }
+
   if (tx) {
-    tx.paid = true;
-    tx.verified = true;
-    tx.status = "approved";
+    tx.paid = (verifiedStatus === "approved");
+    tx.verified = (verifiedStatus === "approved");
+    tx.status = verifiedStatus;
     try {
       localStorage.setItem("shopping_brasil_current_tx", JSON.stringify(tx));
     } catch (e) {}
+    updateOrderStatusInList(tx.id, tx.reference, verifiedStatus);
   }
 
-  setTimeout(() => {
-    if (overlay) overlay.classList.remove("active");
-    if (loadingText) loadingText.textContent = "Processando seu pedido...";
+  if (overlay) overlay.classList.remove("active");
+  if (loadingText) loadingText.textContent = "Processando seu pedido...";
 
-    renderOrderDetailsView(isApproved);
-  }, 1200);
+  renderOrderDetailsView(verifiedStatus, statusData);
 }
 
-function renderOrderDetailsView(isApproved) {
+function renderOrderDetailsView(statusOrApproved, statusData = null) {
   showView("view-order");
+
+  const status = (statusOrApproved === true)
+    ? "approved"
+    : (statusOrApproved === false ? "pending" : String(statusOrApproved || "pending").toLowerCase());
 
   const iconWrap = document.getElementById("orderStatusIconWrap");
   const icon = document.getElementById("orderStatusIcon");
@@ -2593,33 +2751,31 @@ function renderOrderDetailsView(isApproved) {
   const btnPayPix = document.getElementById("btnOrderPayPix");
   const btnCheckAgain = document.getElementById("btnOrderCheckAgain");
 
-  if (isApproved) {
-    // Meta Pixel Purchase (Apenas com pagamento aprovado confirmado)
-    const approvedOrder = window.pendingOrderForPayment || (window.currentTransaction ? { id: window.currentTransaction.id || window.currentTransaction.reference, total: (window.currentTransaction.amount ? window.currentTransaction.amount / 100 : 0) } : null);
-    if (approvedOrder && window.MetaPixel) {
-      const orderId = approvedOrder.id || (window.currentTransaction && (window.currentTransaction.id || window.currentTransaction.reference)) || ("PEDIDO_" + Date.now());
-      const orderItems = approvedOrder.items || (cart && cart.length > 0 ? cart : []);
-      const orderTotal = approvedOrder.total || (window.currentTransaction && window.currentTransaction.amount ? window.currentTransaction.amount / 100 : 0);
-      window.MetaPixel.trackPurchase(orderId, orderItems, orderTotal);
+  if (status === "approved") {
+    if (window.pixStatusPollInterval) clearInterval(window.pixStatusPollInterval);
+    if (pixTimerInterval) clearInterval(pixTimerInterval);
+
+    // Meta Pixel Purchase (Apenas com pagamento aprovado confirmado pela Mangofy!)
+    const tx = window.currentTransaction || {};
+    const orderId = (statusData && statusData.id) || tx.id || (window.pendingOrderForPayment && window.pendingOrderForPayment.id) || "";
+    const existingOrder = myOrders.find(o => String(o.id) === String(orderId));
+    if (existingOrder && !existingOrder.purchasePixelFired && window.MetaPixel) {
+      window.MetaPixel.trackPurchase(orderId, existingOrder.items || [], existingOrder.total || 0);
+      existingOrder.purchasePixelFired = true;
+      saveScopedOrders();
     }
 
     if (window.pendingOrderForPayment) {
-      window.pendingOrderForPayment.status = "Pago - Em preparo";
-      const exists = myOrders.some(o => o.id === window.pendingOrderForPayment.id);
-      if (!exists) {
-        myOrders.unshift(window.pendingOrderForPayment);
-        saveScopedOrders();
-        updateOrdersBadge();
-      }
+      updateOrderStatusInList(window.pendingOrderForPayment.id, window.pendingOrderForPayment.reference, "approved");
     }
-    // Esvazia o carrinho para permitir que o cliente realize uma nova compra normalmente
+
+    // Só esvazia o carrinho após pagamento confirmado de verdade!
     cart = [];
     saveScopedCart();
     updateCartBadges();
 
-    showToast("✓ Pagamento confirmado com sucesso! Seu pedido já está em preparo.");
+    showToast("Pagamento confirmado com sucesso!", 4500);
 
-    // Efeito de confete festivo
     try {
       if (typeof confetti === "function") {
         confetti({ particleCount: 80, spread: 70, origin: { y: 0.6 } });
@@ -2631,7 +2787,7 @@ function renderOrderDetailsView(isApproved) {
       icon.setAttribute("fill", "#00b578");
       icon.innerHTML = '<path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/>';
     }
-    if (title) title.textContent = "Pagamento Confirmado com Sucesso!";
+    if (title) title.textContent = "Pagamento confirmado com sucesso!";
     if (pill) {
       pill.style.background = "rgba(0, 200, 83, 0.12)";
       pill.style.color = "#00873a";
@@ -2640,38 +2796,97 @@ function renderOrderDetailsView(isApproved) {
     }
     if (desc) {
       desc.style.display = "block";
-      desc.textContent = "Identificamos o seu pagamento Pix com sucesso! Seu pedido já foi enviado para a expedição e você receberá as atualizações de rastreio.";
+      desc.textContent = "A Mangofy confirmou o recebimento do seu Pix! Seu pedido já está em preparo e você poderá acompanhá-lo em Pedidos.";
     }
     if (btnPayPix) {
-      btnPayPix.textContent = "Visualizar código Pix novamente";
+      btnPayPix.style.display = "block";
+      btnPayPix.textContent = "Ver meus pedidos";
       btnPayPix.style.background = "#161823";
+      btnPayPix.onclick = () => openOrdersModal();
+    }
+    if (btnCheckAgain) {
+      btnCheckAgain.style.display = "none";
+    }
+  } else if (status === "expired") {
+    showToast("⚠️ Este Pix expirou. Gere um novo código para pagar.", 5000);
+
+    if (iconWrap) iconWrap.style.background = "#f4f5f7";
+    if (icon) {
+      icon.setAttribute("fill", "#666");
+      icon.innerHTML = '<path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>';
+    }
+    if (title) title.textContent = "Pix Expirado";
+    if (pill) {
+      pill.style.background = "#f4f5f7";
+      pill.style.color = "#555";
+      pill.style.border = "1px solid #dcdde1";
+      pill.innerHTML = "⏱️ Pix expirado - Gere um novo pagamento";
+    }
+    if (desc) {
+      desc.style.display = "block";
+      desc.textContent = "O prazo deste código Pix venceu sem confirmação de pagamento. Volte à loja e gere um novo Pix para concluir sua compra.";
+    }
+    if (btnPayPix) {
+      btnPayPix.style.display = "none";
+    }
+    if (btnCheckAgain) {
+      btnCheckAgain.style.display = "none";
+    }
+  } else if (status === "canceled" || status === "refunded") {
+    const isRefund = status === "refunded";
+    showToast(isRefund ? "⚠️ Pagamento estornado." : "⚠️ Pagamento cancelado.", 5000);
+
+    if (iconWrap) iconWrap.style.background = "#fff4f6";
+    if (icon) {
+      icon.setAttribute("fill", "#d9264e");
+      icon.innerHTML = '<path d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10 10-4.47 10-10S17.53 2 12 2zm5 13.59L15.59 17 12 13.41 8.41 17 7 15.59 10.59 12 7 8.41 8.41 7 12 10.59 15.59 7 17 8.41 13.41 12 17 15.59z"/>';
+    }
+    if (title) title.textContent = isRefund ? "Pagamento Estornado" : "Pagamento Cancelado";
+    if (pill) {
+      pill.style.background = "#fff4f6";
+      pill.style.color = "#d9264e";
+      pill.style.border = "1px solid #ffc9d4";
+      pill.innerHTML = isRefund ? "↩️ Pagamento estornado" : "✕ Pagamento cancelado";
+    }
+    if (desc) {
+      desc.style.display = "block";
+      desc.textContent = isRefund
+        ? "Este pagamento foi estornado ou está em disputa na operadora."
+        : "Este pagamento Pix foi cancelado ou recusado pela operadora. Se desejar, refaça seu pedido.";
+    }
+    if (btnPayPix) {
+      btnPayPix.style.display = "none";
     }
     if (btnCheckAgain) {
       btnCheckAgain.style.display = "none";
     }
   } else {
-    // N\u00C3O CONFIRMADO / AINDA N\u00C3O PAGO
-    showToast("\u26A0\uFE0F Pagamento n\u00E3o identificado! Conclua o Pix no seu banco.");
+    // PENDING (NÃO CONFIRMADO / AINDA NÃO PAGO)
+    showToast("⚠️ Pagamento ainda não identificado! Conclua o Pix no seu banco.", 4500);
 
-    if (iconWrap) iconWrap.style.background = "#fff4f6";
+    if (iconWrap) iconWrap.style.background = "#fff8e6";
     if (icon) {
-      icon.setAttribute("fill", "#fe2c55");
+      icon.setAttribute("fill", "#d97706");
       icon.innerHTML = '<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>';
     }
     if (title) title.textContent = "Aguardando Pagamento do Pix";
     if (pill) {
-      pill.style.background = "#fff4f6";
-      pill.style.color = "#fe2c55";
-      pill.style.border = "1px solid #ffd1d9";
-      pill.innerHTML = "\u26A0\uFE0F Pagamento n\u00E3o confirmado - Aguardando Pix";
+      pill.style.background = "#fff8e6";
+      pill.style.color = "#b76e00";
+      pill.style.border = "1px solid #ffd580";
+      pill.innerHTML = "⏳ Pagamento ainda não identificado";
     }
     if (desc) {
       desc.style.display = "block";
-      desc.textContent = "Ainda n\u00E3o identificamos a compensa\u00E7\u00E3o do seu Pix no banco. Por favor, conclua o pagamento no aplicativo do seu banco para liberar o preparo e envio imediato do pedido.";
+      desc.textContent = (statusData && statusData.message)
+        ? statusData.message
+        : "Ainda não identificamos a compensação do seu Pix na Mangofy. Conclua o pagamento no aplicativo do seu banco e clique em verificar novamente.";
     }
     if (btnPayPix) {
+      btnPayPix.style.display = "block";
       btnPayPix.textContent = "Pagar com Pix Agora";
       btnPayPix.style.background = "var(--ttk-pink)";
+      btnPayPix.onclick = () => goToPixView();
     }
     if (btnCheckAgain) {
       btnCheckAgain.style.display = "block";

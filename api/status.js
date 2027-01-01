@@ -1,10 +1,34 @@
-// Vercel Serverless Function: Check transaction status via Webhook cache & Mangofy API v1
+// Vercel Serverless Function: Read-only transaction status checker
+// ALWAYS queries the official Mangofy API v1 (source of truth) and never allows
+// browser requests to mutate or force payment approval.
+
 const MANGOFY_API_BASE = (process.env.MANGOFY_API_BASE || "https://checkout.mangofy.com.br/api/v1").replace(/\/$/, "");
+
+global.confirmedTx = global.confirmedTx || {};
+
+const STATUS_MESSAGES = {
+  approved: "Pagamento confirmado com sucesso!",
+  pending: "Pagamento ainda não identificado. Conclua o Pix no aplicativo do seu banco.",
+  expired: "Este Pix expirou. Gere um novo código para continuar.",
+  canceled: "Pagamento cancelado ou recusado.",
+  refunded: "Pagamento estornado ou em disputa."
+};
+
+function normalizeStatus(raw) {
+  const s = String(raw || "").trim().toLowerCase();
+  if (s === "approved" || s === "paid" || s === "completed") return "approved";
+  if (s === "expired") return "expired";
+  if (s === "canceled" || s === "cancelled" || s === "canceled_antifraud" || s === "refused") return "canceled";
+  if (s === "refunded" || s === "partial_refunded" || s === "charge_back" || s === "charge_back_requested" || s === "in_dispute") {
+    return "refunded";
+  }
+  return "pending";
+}
 
 module.exports = async (req, res) => {
   res.setHeader("Access-Control-Allow-Credentials", "true");
   res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Methods", "GET,OPTIONS,POST");
+  res.setHeader("Access-Control-Allow-Methods", "GET,OPTIONS");
   res.setHeader(
     "Access-Control-Allow-Headers",
     "X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version"
@@ -14,51 +38,144 @@ module.exports = async (req, res) => {
     return res.status(200).end();
   }
 
-  const { id, ref } = req.query || {};
-  global.confirmedTx = global.confirmedTx || {};
-
-  let isPaid = false;
-  if (id && global.confirmedTx[String(id)]) {
-    isPaid = true;
+  // Bloqueia POST/PUT/PATCH para impedir que o navegador altere o status diretamente
+  if (req.method !== "GET") {
+    return res.status(405).json({
+      ok: false,
+      error: "Method not allowed. Use GET."
+    });
   }
-  if (ref && global.confirmedTx[String(ref)]) {
-    isPaid = true;
+
+  const id = String((req.query && req.query.id) || "").trim();
+  const ref = String((req.query && req.query.ref) || "").trim();
+
+  if (!id && !ref) {
+    return res.status(400).json({
+      paid: false,
+      status: "pending",
+      message: "Identificador da transação não informado.",
+      gateway: "Mangofy"
+    });
   }
 
   const apiKey = process.env.MANGOFY_API_KEY;
   const storeCode = process.env.MANGOFY_STORE_CODE;
 
-  if (!isPaid && apiKey && storeCode && id) {
+  // 1. Consulta direta (server-to-server) na API da Mangofy — fonte da verdade real
+  if (apiKey && storeCode && id) {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 8000);
     try {
       const mangofyRes = await fetch(`${MANGOFY_API_BASE}/payment/${encodeURIComponent(id)}`, {
+        method: "GET",
         headers: {
           "Authorization": apiKey,
           "Store-Code": storeCode,
           "Content-Type": "application/json",
           "Accept": "application/json"
-        }
+        },
+        signal: controller.signal
       });
 
       if (mangofyRes.ok) {
-        const raw = await mangofyRes.json();
+        const raw = await mangofyRes.json().catch(() => ({}));
         const tx = (raw && raw.data) ? raw.data : raw;
-        const st = String((tx && tx.payment_status) || "").toLowerCase();
-        if (st === "approved" || st === "paid" || st === "completed") {
-          isPaid = true;
-          global.confirmedTx[String(id)] = true;
-          if (tx.external_code) global.confirmedTx[String(tx.external_code)] = true;
+        const realExternalCode = String((tx && tx.external_code) || "").trim();
+
+        // Garante que o ref consultado corresponde ao pedido real (se informado)
+        if (ref && realExternalCode && ref !== realExternalCode) {
+          return res.status(400).json({
+            id: id || null,
+            ref: ref || null,
+            paid: false,
+            status: "pending",
+            message: "Identificador de pedido não corresponde à transação.",
+            gateway: "Mangofy"
+          });
         }
+
+        const normalizedStatus = normalizeStatus(tx && tx.payment_status);
+        const record = {
+          paymentCode: (tx && tx.payment_code) || id,
+          externalCode: realExternalCode || ref || null,
+          status: normalizedStatus,
+          amountCents: Number((tx && tx.payment_amount) || 0) || null,
+          approvedAt: (tx && tx.approved_at) || null,
+          verifiedAt: new Date().toISOString(),
+          verifiedByApi: true
+        };
+
+        global.confirmedTx[record.paymentCode] = record;
+        if (record.externalCode) {
+          global.confirmedTx[record.externalCode] = record;
+        }
+
+        return res.status(200).json({
+          id: record.paymentCode,
+          ref: record.externalCode,
+          paid: normalizedStatus === "approved",
+          status: normalizedStatus,
+          amountCents: record.amountCents,
+          approvedAt: record.approvedAt,
+          message: STATUS_MESSAGES[normalizedStatus] || STATUS_MESSAGES.pending,
+          source: "mangofy_api",
+          gateway: "Mangofy"
+        });
+      }
+
+      if (mangofyRes.status === 404) {
+        return res.status(200).json({
+          id: id || null,
+          ref: ref || null,
+          paid: false,
+          status: "pending",
+          message: "Transação ainda não encontrada na Mangofy.",
+          source: "mangofy_api",
+          gateway: "Mangofy"
+        });
       }
     } catch (e) {
-      console.warn("Erro ao consultar status na Mangofy:", e.message);
+      console.warn("[api/status] Erro ao consultar Mangofy API:", e.message);
+    } finally {
+      clearTimeout(timeoutId);
     }
   }
 
+  // 2. Fallback apenas para registro já VERIFICADO pelo webhook server-to-server
+  const cached = (id && global.confirmedTx[id]) || (ref && global.confirmedTx[ref]) || null;
+  if (cached && cached.verifiedByApi === true) {
+    if (ref && cached.externalCode && ref !== cached.externalCode) {
+      return res.status(400).json({
+        id: id || null,
+        ref: ref || null,
+        paid: false,
+        status: "pending",
+        message: "Identificador de pedido não corresponde à transação.",
+        gateway: "Mangofy"
+      });
+    }
+    const st = normalizeStatus(cached.status);
+    return res.status(200).json({
+      id: cached.paymentCode || id || null,
+      ref: cached.externalCode || ref || null,
+      paid: st === "approved",
+      status: st,
+      amountCents: cached.amountCents || null,
+      approvedAt: cached.approvedAt || null,
+      message: STATUS_MESSAGES[st] || STATUS_MESSAGES.pending,
+      source: "webhook_cache",
+      gateway: "Mangofy"
+    });
+  }
+
+  // Sem confirmação legítima da Mangofy → sempre retorna pending (nunca approved!)
   return res.status(200).json({
     id: id || null,
     ref: ref || null,
-    paid: isPaid,
-    status: isPaid ? "approved" : "pending",
+    paid: false,
+    status: "pending",
+    message: STATUS_MESSAGES.pending,
+    source: "unverified_fallback",
     gateway: "Mangofy"
   });
 };

@@ -1,16 +1,97 @@
 // Vercel Serverless Function: Mangofy Postback / Webhook Listener
-// Marks orders paid when payment_status === "approved" and returns 2xx quickly
+// Security guarantees:
+//   1. Accepts POST only (browser cannot spoof GET/PUT).
+//   2. Validates HMAC-SHA256 / secret header if MANGOFY_WEBHOOK_SECRET is configured.
+//   3. ALWAYS re-verifies payment status, external_code, and amount directly against
+//      Mangofy's server-to-server API (GET /api/v1/payment/{payment_code}) before approving.
+//   4. Idempotent: duplicate notifications for the same (payment_code, canonical_status)
+//      return HTTP 200 without double-processing.
+
+const crypto = require("crypto");
+
+const MANGOFY_API_BASE = (process.env.MANGOFY_API_BASE || "https://checkout.mangofy.com.br/api/v1").replace(/\/$/, "");
 
 global.confirmedTx = global.confirmedTx || {};
 global.processedWebhooks = global.processedWebhooks || {};
 
+function normalizeStatus(raw) {
+  const s = String(raw || "").trim().toLowerCase();
+  if (s === "approved" || s === "paid" || s === "completed") return "approved";
+  if (s === "expired") return "expired";
+  if (s === "canceled" || s === "cancelled" || s === "canceled_antifraud" || s === "refused") return "canceled";
+  if (s === "refunded" || s === "partial_refunded" || s === "charge_back" || s === "charge_back_requested" || s === "in_dispute") {
+    return "refunded";
+  }
+  return "pending";
+}
+
+function timingSafeMatch(a, b) {
+  if (!a || !b) return false;
+  const bufA = Buffer.from(String(a));
+  const bufB = Buffer.from(String(b));
+  if (bufA.length !== bufB.length) return false;
+  return crypto.timingSafeEqual(bufA, bufB);
+}
+
+function verifyOptionalWebhookSecret(req, rawBodyString) {
+  const secret = process.env.MANGOFY_WEBHOOK_SECRET;
+  if (!secret) return { checked: false, valid: true };
+
+  const sigHeader =
+    req.headers["x-mangofy-signature"] ||
+    req.headers["x-webhook-signature"] ||
+    req.headers["x-signature"] ||
+    "";
+  const secretHeader =
+    req.headers["x-webhook-secret"] ||
+    req.headers["x-mangofy-secret"] ||
+    "";
+
+  if (secretHeader && timingSafeMatch(secretHeader, secret)) {
+    return { checked: true, valid: true };
+  }
+
+  if (sigHeader) {
+    const expectedHex = crypto.createHmac("sha256", secret).update(rawBodyString).digest("hex");
+    const cleanSig = String(sigHeader).replace(/^sha256=/i, "").trim();
+    if (timingSafeMatch(cleanSig, expectedHex)) {
+      return { checked: true, valid: true };
+    }
+  }
+
+  return { checked: true, valid: false };
+}
+
+async function fetchMangofyTransaction(paymentCode, apiKey, storeCode) {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 7000);
+  try {
+    const res = await fetch(`${MANGOFY_API_BASE}/payment/${encodeURIComponent(paymentCode)}`, {
+      method: "GET",
+      headers: {
+        "Authorization": apiKey,
+        "Store-Code": storeCode,
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      signal: controller.signal
+    });
+    if (!res.ok) return { ok: false, status: res.status, tx: null };
+    const raw = await res.json().catch(() => ({}));
+    const tx = (raw && raw.data) ? raw.data : raw;
+    return { ok: true, status: res.status, tx };
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
+
 module.exports = async (req, res) => {
   res.setHeader("Access-Control-Allow-Credentials", "true");
   res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Methods", "GET,OPTIONS,POST");
+  res.setHeader("Access-Control-Allow-Methods", "POST,OPTIONS");
   res.setHeader(
     "Access-Control-Allow-Headers",
-    "X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version, Authorization, Store-Code"
+    "Content-Type, Accept, Authorization, Store-Code, X-Mangofy-Signature, X-Webhook-Signature, X-Webhook-Secret"
   );
 
   if (req.method === "OPTIONS") {
@@ -18,54 +99,124 @@ module.exports = async (req, res) => {
   }
 
   if (req.method !== "POST") {
-    return res.status(405).json({ error: "Method not allowed" });
+    return res.status(405).json({ ok: false, error: "Method not allowed. Use POST." });
+  }
+
+  const rawBodyString = typeof req.body === "string"
+    ? req.body
+    : JSON.stringify(req.body || {});
+
+  const sigCheck = verifyOptionalWebhookSecret(req, rawBodyString);
+  if (!sigCheck.valid) {
+    console.warn("[api/webhook] Rejected invalid webhook signature/secret");
+    return res.status(401).json({ ok: false, error: "Invalid webhook signature" });
+  }
+
+  let data = {};
+  try {
+    data = typeof req.body === "string" ? JSON.parse(req.body || "{}") : (req.body || {});
+  } catch (e) {
+    return res.status(400).json({ ok: false, error: "Invalid JSON payload" });
+  }
+
+  const paymentCode = String(data.payment_code || data.id || "").trim();
+  const webhookExternalCode = String(data.external_code || data.external_reference || "").trim();
+  const webhookStatus = normalizeStatus(data.payment_status || data.status);
+  const webhookAmountCents = Number(data.payment_amount || 0);
+
+  if (!paymentCode) {
+    return res.status(400).json({ ok: false, error: "Missing payment_code" });
+  }
+
+  // Idempotência: evita reprocessar a mesma transição (payment_code + status)
+  const idempotencyKey = `${paymentCode}:${webhookStatus}`;
+  if (global.processedWebhooks[idempotencyKey]) {
+    return res.status(200).json({
+      ok: true,
+      idempotent: true,
+      saved: false,
+      reason: "already_processed",
+      payment_code: paymentCode,
+      status: webhookStatus
+    });
+  }
+
+  const apiKey = process.env.MANGOFY_API_KEY;
+  const storeCode = process.env.MANGOFY_STORE_CODE;
+
+  if (!apiKey || !storeCode) {
+    console.error("[api/webhook] Missing MANGOFY_API_KEY / MANGOFY_STORE_CODE; cannot verify authenticity");
+    return res.status(503).json({ ok: false, error: "Gateway credentials not configured" });
   }
 
   try {
-    const data = typeof req.body === "string" ? JSON.parse(req.body || "{}") : (req.body || {});
-    const paymentCode = String(data.payment_code || data.id || "");
-    const externalCode = String(data.external_code || data.external_reference || "");
-    const status = String(data.payment_status || data.status || "").toLowerCase();
-    const updatedAt = String(data.updated_at || "");
-    const idempotencyKey = `${paymentCode || externalCode}:${status}:${updatedAt}`;
-
-    console.log("Mangofy Webhook Received:", {
-      payment_code: paymentCode,
-      external_code: externalCode,
-      payment_status: status
-    });
-
-    if (idempotencyKey && global.processedWebhooks[idempotencyKey]) {
-      return res.status(200).json({ ok: true, saved: false, reason: "already_processed" });
-    }
-    global.processedWebhooks[idempotencyKey] = Date.now();
-
-    if (status === "approved" || status === "paid" || status === "completed") {
-      if (paymentCode) global.confirmedTx[paymentCode] = true;
-      if (externalCode) global.confirmedTx[externalCode] = true;
-      return res.status(200).json({
-        ok: true,
-        saved: true,
-        status: "approved",
-        payment_code: paymentCode,
-        external_code: externalCode
+    // Verificação server-to-server obrigatória na API oficial da Mangofy
+    const check = await fetchMangofyTransaction(paymentCode, apiKey, storeCode);
+    if (!check.ok || !check.tx) {
+      console.warn("[api/webhook] Mangofy verification failed:", { paymentCode, httpStatus: check.status });
+      // Retorna 400/502 para que a Mangofy reenvie caso seja erro transitório
+      return res.status(check.status === 404 ? 400 : 502).json({
+        ok: false,
+        verified: false,
+        error: "Could not verify transaction with Mangofy API"
       });
     }
 
-    if (
-      status === "refunded" ||
-      status === "charge_back" ||
-      status === "in_dispute" ||
-      status === "canceled" ||
-      status === "canceled_antifraud"
-    ) {
-      if (paymentCode) delete global.confirmedTx[paymentCode];
-      if (externalCode) delete global.confirmedTx[externalCode];
+    const tx = check.tx;
+    const realStatus = normalizeStatus(tx.payment_status);
+    const realExternalCode = String(tx.external_code || "").trim();
+    const realAmountCents = Number(tx.payment_amount || 0);
+
+    // Conferência de correspondência de pedido e valor
+    if (webhookExternalCode && realExternalCode && webhookExternalCode !== realExternalCode) {
+      console.warn("[api/webhook] external_code mismatch:", { paymentCode, webhookExternalCode, realExternalCode });
+      return res.status(400).json({ ok: false, error: "external_code mismatch" });
     }
 
-    return res.status(200).json({ ok: true, saved: false, status: status || "ignored" });
+    if (webhookAmountCents > 0 && realAmountCents > 0 && webhookAmountCents !== realAmountCents) {
+      console.warn("[api/webhook] payment_amount mismatch:", { paymentCode, webhookAmountCents, realAmountCents });
+      return res.status(400).json({ ok: false, error: "payment_amount mismatch" });
+    }
+
+    const record = {
+      paymentCode,
+      externalCode: realExternalCode || webhookExternalCode || null,
+      status: realStatus,
+      amountCents: realAmountCents || webhookAmountCents || null,
+      approvedAt: tx.approved_at || null,
+      verifiedAt: new Date().toISOString(),
+      verifiedByApi: true
+    };
+
+    // Grava o estado REAL verificado pela API (nunca o status alegado no body sem conferência)
+    global.confirmedTx[paymentCode] = record;
+    if (record.externalCode) {
+      global.confirmedTx[record.externalCode] = record;
+    }
+
+    const realIdempotencyKey = `${paymentCode}:${realStatus}`;
+    global.processedWebhooks[realIdempotencyKey] = Date.now();
+
+    console.log("[api/webhook] Verified & processed:", {
+      paymentCode,
+      externalCode: record.externalCode,
+      webhookStatus,
+      realStatus,
+      amountCents: record.amountCents
+    });
+
+    return res.status(200).json({
+      ok: true,
+      saved: true,
+      verified: true,
+      signatureChecked: sigCheck.checked,
+      payment_code: paymentCode,
+      external_code: record.externalCode,
+      status: realStatus,
+      amountCents: record.amountCents
+    });
   } catch (err) {
-    console.error("Mangofy webhook error:", err);
-    return res.status(200).json({ ok: false, error: err.message });
+    console.error("[api/webhook] Error verifying webhook:", err.message);
+    return res.status(502).json({ ok: false, error: "Temporary error verifying transaction" });
   }
 };
