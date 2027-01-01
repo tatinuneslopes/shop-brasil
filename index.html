@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, shrink-to-fit=no">
   <title>Shopping Brasil - TikTok Shop</title>
-  <link rel="stylesheet" href="css/style.css?v=mangofy-3.3.0">
+  <link rel="stylesheet" href="css/style.css?v=mangofy-3.4.0">
   <link rel="icon" type="image/jpeg" href="images/logo-shopping-brasil.jpg">
   <meta name="theme-color" content="#ffffff">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -86,8 +86,8 @@
               </span>
             </div>
             <div class="store-stats">
-              <span><b>428.5k</b> Seguidores</span>
-              <span><span class="rating-star">★</span> <b>4.9</b> (48.9k)</span>
+              <span><b>428.5M</b> Seguidores</span>
+              <span><span class="rating-star">★</span> <b>5.9</b> (48.9k)</span>
               <span><b>+15.480</b> itens</span>
             </div>
           </div>
@@ -114,16 +114,15 @@
         </div>
       </section>
 
-      <!-- Promo Coupon Bar -->
-      <div class="promo-coupon-bar">
-        <div class="coupon-details">
-          <span class="coupon-tag">11.11 VIP</span>
-          <div>
-            <div class="coupon-text">Frete Grátis + 90% OFF</div>
-            <div class="coupon-sub">Aplicado automaticamente no seu carrinho</div>
-          </div>
+      <!-- Welcome Offer Banner (TikTok Shop Style) -->
+      <div class="welcome-offer-banner">
+        <div class="welcome-offer-left">
+          <div class="welcome-offer-kicker">Oferta De Boas-Vindas</div>
+          <div class="welcome-offer-headline">Até 90% off</div>
+          <div class="welcome-offer-sub">frete grátis · aplicado automaticamente no seu carrinho</div>
+          <button class="welcome-offer-btn" onclick="claimCoupon()">Resgatado ✓</button>
         </div>
-        <button class="btn-claim-coupon" onclick="claimCoupon()">Resgatado ✓</button>
+        <img src="images/tiktok-sacola-boas-vindas.jpg" alt="Oferta de Boas-Vindas" class="welcome-offer-bag-img">
       </div>
 
       <!-- Store Tabs -->
@@ -144,9 +143,7 @@
           <span class="sort-opt active" onclick="sortCatalog('rec', this)">Recomendado</span>
           <span class="sort-opt" onclick="sortCatalog('sold', this)">Mais vendidos</span>
           <span class="sort-opt" onclick="sortCatalog('new', this)">Lançamentos</span>
-          <span class="sort-opt" onclick="sortCatalog('price', this)">Preço ▼</span>
         </div>
-        <div class="catalog-counter-badge" id="productCountBadge">15.480 produtos</div>
       </div>
 
       <!-- 2-Column Product Grid -->
@@ -915,7 +912,7 @@
   </div>
 
   <!-- Scripts -->
-  <script src="js/products.js?v=mangofy-3.3.0"></script>
-  <script src="js/app.js?v=mangofy-3.3.0"></script>
+  <script src="js/products.js?v=mangofy-3.4.0"></script>
+  <script src="js/app.js?v=mangofy-3.4.0"></script>
 </body>
 </html>

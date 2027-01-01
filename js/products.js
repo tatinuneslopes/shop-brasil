@@ -6,8 +6,8 @@ const STORE_CONFIG = {
   name: "Shopping Brasil",
   badge: "Vendedor do TikTok Shop",
   verified: true,
-  followers: "428.5k",
-  rating: "4.9",
+  followers: "428.5M",
+  rating: "5.9",
   reviewsCount: "48.9k",
   totalProductsCount: 15480,
   logo: "images/logo-shopping-brasil.jpg",
@@ -19,6 +19,7 @@ const STORE_CONFIG = {
 
 const CATEGORIES = [
   { id: "all", name: "Todos", icon: "🔥" },
+  { id: "escolar", name: "Volta às Aulas 🎒", icon: "🎒" },
   { id: "games", name: "Games & Consoles 🎮", icon: "🎮" },
   { id: "natal", name: "Especial de Natal 🎄", icon: "🎄" },
   { id: "smartphones", name: "Smartphone e Acessórios", icon: "📱" },
@@ -86,7 +87,7 @@ const PRODUCTS = [
   {
     id: "caderno-grande-espiral-capa-dura-gamer",
     title: "Caderno Grande Espiral Capa Dura Escolar Universitário Gamer Masculino 1, 10, 15 e 20 Matérias",
-    category: "viagem",
+    category: "escolar",
     categoryName: "Volta às Aulas & Papelaria",
     price: 23.79,
     oldPrice: 87.98,
@@ -220,7 +221,7 @@ const PRODUCTS = [
   {
     id: "kit-escolar-mochila-completo-43-itens",
     title: "Material Escolar Completo Sem Com Mochila Escolar Masculino Estojo Escolar Masculino Feminino Volta As Aulas Kit Escolar",
-    category: "viagem",
+    category: "escolar",
     categoryName: "Volta às Aulas & Mochilas",
     price: 40.70,
     oldPrice: 157.99,
@@ -321,7 +322,7 @@ const PRODUCTS = [
   {
     id: "kit-material-escolar-completo-infantil",
     title: "Kit Material Escolar Completo Infantil com Lápis de Cor, Canetinhas, Apontador, Cola, Marca-Texto e Mais. ✏️🎨📚",
-    category: "viagem",
+    category: "escolar",
     categoryName: "Volta às Aulas & Arte",
     price: 29.90,
     oldPrice: 89.90,
@@ -452,7 +453,7 @@ const PRODUCTS = [
   {
     id: "kit-canetas-brush-2-em-1-dual-pen",
     title: "Kit de Canetas 2 em 1 – 12, 24, 36, 48, 60, 80, 100 ou 120 Cores. Brush Lettering e Ponta Fina Dual Pen. 🖊️🎨",
-    category: "viagem",
+    category: "escolar",
     categoryName: "Volta às Aulas & Arte",
     price: 6.90,
     oldPrice: 15.00,
@@ -727,8 +728,8 @@ const PRODUCTS = [
   {
     id: "ventilador-teto-led-120w-6-pas",
     title: "Ventilador de Teto LED 120W 6 Pás Bivolt com Controle Remoto, 3 Cores de Luz e Luminária Silenciosa",
-    category: "casa",
-    categoryName: "Casa & Conforto",
+    category: "eletro",
+    categoryName: "Eletrodomésticos",
     price: 29.90,
     oldPrice: 78.24,
     discount: "-62%",
@@ -816,8 +817,8 @@ const PRODUCTS = [
   {
     id: "kit-12-pratos-vidro-borda-dourada",
     title: "Kit 12 Pratos de Vidro com Borda Dourada — 6 Grandes de 26 cm e 6 Pequenos de 19 cm",
-    category: "natal",
-    categoryName: "Especial de Natal 🎄",
+    category: "casa",
+    categoryName: "Casa & Conforto",
     price: 49.90,
     oldPrice: 120.00,
     discount: "-58%",
@@ -901,8 +902,8 @@ const PRODUCTS = [
   {
     id: "tomi-mito-mochila-escolar-3-pecas-x219",
     title: "TOMI MITO Conjunto Mochila Escolar 3 Peças com Bolsa de Mão e Estojo, Espaçosa e Prática para Estudos e Uso Cotidiano X219",
-    category: "viagem",
-    categoryName: "Viagem",
+    category: "escolar",
+    categoryName: "Volta às Aulas & Mochilas",
     price: 49.90,
     oldPrice: 189.90,
     discount: "-74%",
@@ -946,8 +947,8 @@ const PRODUCTS = [
   {
     id: "kit-3-mochila-multineos-flor-fofo",
     title: "Kit 3 Mochila Grande Com Estojo Com Chaveiro Flor Fofo Feminina Escolar Viajar Multineos Original",
-    category: "viagem",
-    categoryName: "Viagem",
+    category: "escolar",
+    categoryName: "Volta às Aulas & Mochilas",
     price: 59.90,
     oldPrice: 199.90,
     discount: "-70%",
@@ -1066,8 +1067,8 @@ const PRODUCTS = [
   {
     id: "lk-camisa-conjunto-lisa-masculina-slim-fit-crepinho",
     title: "LK Camisa Conjunto Lisa Masculina Slim Fit Manga Curta Férias na Praia Bolso Botão Crepinho",
-    category: "natal",
-    categoryName: "Especial de Natal & Férias 🎄",
+    category: "viagem",
+    categoryName: "Viagem & Férias",
     price: 72.90,
     oldPrice: 176.45,
     discount: "-59%",
@@ -2563,8 +2564,8 @@ const PRODUCTS = [
     {
     id: "caixa-de-som-bluetooth-potente",
     title: "Caixa de Som Portátil Bluetooth JBL Xtreme Potente À Prova D'Água IPX7",
-    category: "smartphones",
-    categoryName: "Smartphone e Acessórios",
+    category: "eletronicos",
+    categoryName: "Eletrônicos",
     price: 89.90,
     oldPrice: 1999.00,
     discount: "-95%",
@@ -2598,8 +2599,8 @@ const PRODUCTS = [
   {
     id: "caixa-amplificada-hz2000",
     title: "Caixa de Som Amplificada Torre HZ-2000 Grande e Forte com Bluetooth e LED",
-    category: "smartphones",
-    categoryName: "Smartphone e Acessórios",
+    category: "eletronicos",
+    categoryName: "Eletrônicos",
     price: 89.90,
     oldPrice: 2499.00,
     discount: "-96%",
@@ -2618,8 +2619,8 @@ const PRODUCTS = [
   {
     id: "central-multimidia-carro",
     title: "Central Multimídia Automotiva 7\" Touchscreen com Apple CarPlay e Android Auto",
-    category: "smartphones",
-    categoryName: "Smartphone e Acessórios",
+    category: "eletronicos",
+    categoryName: "Eletrônicos",
     price: 86.90,
     oldPrice: 1499.00,
     discount: "-94%",
@@ -2668,8 +2669,8 @@ const PRODUCTS = [
   {
     id: "projetor-portatil-4k",
     title: "Projetor Portátil 4K Magcubic Smart com Foco Automático Wi-Fi e Bluetooth",
-    category: "casa",
-    categoryName: "Casa & Conforto",
+    category: "eletronicos",
+    categoryName: "Eletrônicos",
     price: 86.90,
     oldPrice: 1599.00,
     discount: "-95%",
@@ -2692,8 +2693,8 @@ const PRODUCTS = [
   {
     id: "camera-seguranca-wifi",
     title: "Câmera de Segurança Wi-Fi IP Lente Dupla 360° com Visão Noturna Colorida",
-    category: "smartphones",
-    categoryName: "Smartphone e Acessórios",
+    category: "eletronicos",
+    categoryName: "Eletrônicos",
     price: 79.90,
     oldPrice: 799.00,
     discount: "-90%",
@@ -2895,15 +2896,15 @@ const PRODUCTS = [
   },
   {
     id: "ar-condicionado-split-inverter",
-    title: "Ar Condicionado Aiwa Aws-ac-9f Inverter 9.000 Btus 220v Frio",
+    title: "Ar Condicionado Aiwa Aws-ac-9f Inverter 9.000 Btus 127V e 220V Frio",
     category: "eletro",
     categoryName: "Eletrodomésticos",
-    price: 89.90,
+    price: 199.00,
     oldPrice: 3250.00,
-    discount: "-97%",
-    sold: "2.7k",
+    discount: "-94%",
+    sold: "3.700k",
     rating: 4.9,
-    reviews: 1140,
+    reviews: 9140,
     image: "images/loja/ar-condicionado-aiwa-conjunto.png",
     images: [
       "images/loja/ar-condicionado-aiwa-conjunto.png",
@@ -2916,11 +2917,22 @@ const PRODUCTS = [
     colorImages: {
       "Branca": "images/loja/ar-condicionado-aiwa-conjunto.png"
     },
-    voltages: ["220V"],
-    soldOutVoltages: ["127V"],
+    voltages: ["127V", "220V"],
+    voltageDeltas: {
+      "127V": 0,
+      "220V": 0
+    },
+    voltageOldPrices: {
+      "127V": 3250.00,
+      "220V": 3250.00
+    },
     badge: "Aiwa Inverter 9.000",
     freeShipping: true,
-    description: "Ar Condicionado Aiwa Aws-ac-9f Inverter 9.000 Btus 220v Frio. Tecnologia Inverter com alta eficiência energética e baixo consumo, resfriamento rápido, operação ultra silenciosa e filtro de ar de alta densidade antibacteriano. Acompanha controle remoto inteligente multifuncional e unidade externa condensadora protegida. Cor única branca, disponível na voltagem 220V (127V esgotada)."
+    urgency: {
+      viewers: "5.480",
+      stock: "1.000"
+    },
+    description: "Ar Condicionado Aiwa Aws-ac-9f Inverter 9.000 Btus Frio — agora disponível nas voltagens 127V e 220V! Tecnologia Inverter com alta eficiência energética e baixo consumo, resfriamento rápido, operação ultra silenciosa e filtro de ar de alta densidade antibacteriano. Acompanha controle remoto inteligente multifuncional e unidade externa condensadora protegida. Cor branca."
   },
   {
     id: "fogao-cooktop-5-bocas",
@@ -3027,8 +3039,8 @@ const PRODUCTS = [
   {
     id: "smart-tv-75-polegadas-4k",
     title: "Smart TV 75 Polegadas QLED 4K HDR10+ Comando de Voz Alexa Integrado e Borda Infinita",
-    category: "eletro",
-    categoryName: "Eletrodomésticos",
+    category: "eletronicos",
+    categoryName: "Eletrônicos",
     price: 91.90,
     oldPrice: 3300.00,
     discount: "-97%",
@@ -3348,8 +3360,8 @@ const PRODUCTS = [
   {
     id: "capacete-ls2-alex-barros",
     title: "Capacete Moto LS2 Rapid FF353 Esportivo com Viseira Solar e Grafismo Especial",
-    category: "smartphones",
-    categoryName: "Smartphone e Acessórios",
+    category: "viagem",
+    categoryName: "Viagem & Moto",
     price: 88.90,
     oldPrice: 1899.00,
     discount: "-95%",

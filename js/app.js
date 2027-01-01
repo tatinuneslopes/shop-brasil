@@ -1567,6 +1567,11 @@ function renderCategoryChips() {
 
 // Curated product IDs per user instructions
 const CURATED_REC_IDS = [
+  "climatizador-ar-ventisol-35l-clin35pro",
+  "ar-condicionado-split-inverter",
+  "caderno-grande-espiral-capa-dura-gamer",
+  "arranhador-gatos-luxo-2-andares-casinha-sisal",
+  "kit-escolar-mochila-completo-43-itens",
   "ventilador-turbo-laranja",
   "ventilador-turbo-grandao",
   "air-fryer-electrolux",
@@ -1577,15 +1582,26 @@ const CURATED_REC_IDS = [
 ];
 
 const CURATED_NEW_IDS = [
-  "maquina-lava-loucas-inox",
-  "geladeira-frost-free-duplex",
-  "smart-tv-75-polegadas-4k",
-  "chuveiro-lorenzetti-7800w",
-  "iphone-18-pro-max",
-  "iphone-17-pro"
+  "climatizador-ar-ventisol-35l-clin35pro",
+  "caderno-grande-espiral-capa-dura-gamer",
+  "arranhador-gatos-luxo-2-andares-casinha-sisal",
+  "kit-escolar-mochila-completo-43-itens",
+  "kit-material-escolar-completo-infantil",
+  "armario-organizador-canto-dobravel-90-6-niveis",
+  "puff-dobravel-3-em-1-colchao-solteiro-bau",
+  "kit-canetas-brush-2-em-1-dual-pen",
+  "prendedores-plastico-72-unidades",
+  "piscina-inflavel-retangular-150-a-305cm",
+  "piscina-intex-prism-frame-6503l",
+  "saco-de-lixo-lavanda-perfumado-34x38cm"
 ];
 
 const CURATED_SOLD_IDS = [
+  "ar-condicionado-split-inverter",
+  "arranhador-gatos-luxo-2-andares-casinha-sisal",
+  "climatizador-ar-ventisol-35l-clin35pro",
+  "caderno-grande-espiral-capa-dura-gamer",
+  "kit-material-escolar-completo-infantil",
   "smart-tv-75-polegadas-4k",
   "iphone-15-pro-max",
   "samsung-galaxy-s26-ultra",
@@ -2686,14 +2702,33 @@ function claimCoupon() {
 
 function switchStoreTab(element, tabName) {
   document.querySelectorAll('.store-tab').forEach(t => t.classList.remove('active'));
-  element.classList.add('active');
+  if (element) element.classList.add('active');
 
   if (tabName === 'categories') {
-    window.scrollTo({ top: 120, behavior: 'smooth' });
-  } else if (tabName === 'products') {
+    const chips = document.getElementById("categoryChips");
+    if (chips) {
+      chips.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      chips.classList.remove('highlight-pulse');
+      void chips.offsetWidth;
+      chips.classList.add('highlight-pulse');
+      setTimeout(() => chips.classList.remove('highlight-pulse'), 1600);
+    }
+  } else if (tabName === 'products' || tabName === 'home') {
     currentCategory = "all";
+    currentSort = (tabName === 'home') ? "rec" : "all";
+    const searchInput = document.getElementById("searchInput");
+    if (searchInput) searchInput.value = "";
+    document.querySelectorAll(".sort-opt").forEach(el => el.classList.remove("active"));
+    const firstSort = document.querySelector(".sort-opt");
+    if (firstSort) firstSort.classList.add("active");
     renderCategoryChips();
     renderProducts();
+    if (tabName === 'products') {
+      const grid = document.getElementById("productsGrid");
+      if (grid) grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   }
 }
 
