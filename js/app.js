@@ -794,9 +794,11 @@ function getProductVariantPrice(prod, selectedOption = null, selectedVoltage = n
   const finalPrice = Math.round((currentPrice + voltDelta) * 100) / 100;
 
   const ratio = basePrice > 0 ? (finalPrice / basePrice) : 1;
-  const finalOldPrice = (selectedOption && prod.variantOldPrices && typeof prod.variantOldPrices[selectedOption] === "number")
-    ? prod.variantOldPrices[selectedOption]
-    : Math.round(baseOldPrice * ratio * 100) / 100;
+  const finalOldPrice = (selectedVoltage && prod.voltageOldPrices && typeof prod.voltageOldPrices[selectedVoltage] === "number")
+    ? prod.voltageOldPrices[selectedVoltage]
+    : ((selectedOption && prod.variantOldPrices && typeof prod.variantOldPrices[selectedOption] === "number")
+      ? prod.variantOldPrices[selectedOption]
+      : Math.round(baseOldPrice * ratio * 100) / 100);
 
   const discPercent = Math.min(99, Math.max(50, Math.round((1 - (finalPrice / finalOldPrice)) * 100)));
   const discountStr = `-${discPercent}%`;
@@ -3320,6 +3322,13 @@ const PRODUCT_CUSTOM_REVIEWS = {
     "A estampa Round Ko ao vivo é ainda mais bonita! Folhas de ótima qualidade e vem com quadro de horários dentro.",
     "Chegou rapidinho e muito bem embalado. Ótimo custo-benefício de R$ 23,79, já vou pedir mais um de 10 matérias!",
     "Perfeito para faculdade e escola. Recomendo demais a Shopping Brasil!"
+  ],
+  "climatizador-ar-ventisol-35l-clin35pro": [
+    "Salvou minha casa nesse calorão! Peguei o 127V por R$ 149,90 e gela muito mais colocando gelo no compartimento de cima.",
+    "Excelente climatizador! Comprei o 220V para minha loja e o tanque de 35L dura o dia inteiro sem precisar ficar enchendo.",
+    "Chegou rápido, bem embalado e com rodinhas bem resistentes. A oscilação automática espalha o vento fresco pela sala toda.",
+    "Muito mais econômico que ar-condicionado e bem silencioso! Recomendo demais a Ventisol CLIN35PRO na Shopping Brasil.",
+    "Desligamento automático da bomba quando acaba a água é ótimo. Já indiquei pra família inteira!"
   ]
 };
 
@@ -3346,7 +3355,8 @@ const CUSTOM_REVIEW_PHOTO_1 = {
   "kit-material-escolar-completo-infantil": "images/loja/kit-escolar-uso.jpg",
   "kit-escolar-mochila-completo-43-itens": "images/loja/kit-esc-detalhe-mochila.jpg",
   "arranhador-gatos-luxo-2-andares-casinha-sisal": "images/loja/arranhador-gato-pink-review.jpg",
-  "caderno-grande-espiral-capa-dura-gamer": "images/loja/caderno-gamer-todos.jpg"
+  "caderno-grande-espiral-capa-dura-gamer": "images/loja/caderno-gamer-todos.jpg",
+  "climatizador-ar-ventisol-35l-clin35pro": "images/loja/climatizador-ventisol-1.jpg"
 };
 
 const CUSTOM_REVIEW_PHOTO_2 = {
@@ -3364,7 +3374,8 @@ const CUSTOM_REVIEW_PHOTO_2 = {
   "kit-material-escolar-completo-infantil": "images/loja/kit-escolar-azul.jpg",
   "kit-escolar-mochila-completo-43-itens": "images/loja/kit-esc-43-sortida-fem.jpg",
   "arranhador-gatos-luxo-2-andares-casinha-sisal": "images/loja/arranhador-azul.jpg",
-  "caderno-grande-espiral-capa-dura-gamer": "images/loja/caderno-gamer-interno.jpg"
+  "caderno-grande-espiral-capa-dura-gamer": "images/loja/caderno-gamer-interno.jpg",
+  "climatizador-ar-ventisol-35l-clin35pro": "images/loja/climatizador-ventisol-3.jpg"
 };
 
 function getProductSpecificReviews(prod) {

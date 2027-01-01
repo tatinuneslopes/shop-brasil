@@ -36,6 +36,54 @@ const PRODUCTS = [
   // NOVIDADES - VOLTA ÀS AULAS & QUEIMA DE ESTOQUE
   // ==========================================
   {
+    id: "climatizador-ar-ventisol-35l-clin35pro",
+    title: "Climatizador de Ar Ventisol 35 Litros 150W Branco e Cinza CLIN35PRO Com Rodinhas",
+    category: "eletro",
+    categoryName: "Eletrodomésticos • Verão",
+    price: 149.90,
+    oldPrice: 910.99,
+    discount: "-84%",
+    sold: "14.280",
+    rating: 4.9,
+    reviews: 4120,
+    image: "images/loja/climatizador-ventisol-2.jpg",
+    images: [
+      "images/loja/climatizador-ventisol-2.jpg",
+      "images/loja/climatizador-ventisol-1.jpg",
+      "images/loja/climatizador-ventisol-3.jpg",
+      "images/loja/climatizador-ventisol-4.jpg",
+      "images/loja/climatizador-ventisol-5.jpg",
+      "images/loja/climatizador-ventisol-6.jpg"
+    ],
+    optionLabel: "Cor:",
+    colors: [
+      "Branco e Cinza"
+    ],
+    colorImages: {
+      "Branco e Cinza": "images/loja/climatizador-ventisol-2.jpg"
+    },
+    voltageLabel: "Voltagem (2):",
+    voltages: [
+      "127V",
+      "220V"
+    ],
+    voltageDeltas: {
+      "127V": 0,
+      "220V": 49.10
+    },
+    voltageOldPrices: {
+      "127V": 910.99,
+      "220V": 910.99
+    },
+    badge: "❄️ 35 Litros • 150W • 5 em 1",
+    freeShipping: true,
+    urgency: {
+      viewers: "8.940",
+      stock: "7"
+    },
+    description: "Climatizador de Ar Ventisol 35 Litros 150W Branco e Cinza CLIN35PRO com rodinhas! Perfeito para enfrentar o calor forte refrescando quartos, salas, lojas, escritórios e áreas cobertas com economia de energia.\n\nDESTAQUES DO PRODUTO:\n• 5 Funções em 1: ventila, climatiza, umidifica, filtra e circula o ar\n• Tanque gigante de 35 Litros para refrigeração contínua por longos períodos\n• Compartimento superior para colocar gelo e turbinar o frescor\n• Sistema evaporativo tipo colmeia que resfria e umidifica o ambiente\n• Oscilação automática das aletas verticais\n• Proteção inteligente da bomba (desliga automaticamente se a água acabar)\n• Rodinhas e alças laterais para fácil transporte\n• Disponível em 127V (R$ 149,90) e 220V (R$ 199,00) — escolha a voltagem certa antes de finalizar!"
+  },
+  {
     id: "caderno-grande-espiral-capa-dura-gamer",
     title: "Caderno Grande Espiral Capa Dura Escolar Universitário Gamer Masculino 1, 10, 15 e 20 Matérias",
     category: "viagem",
