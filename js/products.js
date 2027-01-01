@@ -36,6 +36,59 @@ const PRODUCTS = [
   // NOVIDADES - VOLTA ÀS AULAS & QUEIMA DE ESTOQUE
   // ==========================================
   {
+    id: "caderno-grande-espiral-capa-dura-gamer",
+    title: "Caderno Grande Espiral Capa Dura Escolar Universitário Gamer Masculino 1, 10, 15 e 20 Matérias",
+    category: "viagem",
+    categoryName: "Volta às Aulas & Papelaria",
+    price: 23.79,
+    oldPrice: 87.98,
+    discount: "-73%",
+    sold: "7.840",
+    rating: 4.9,
+    reviews: 2315,
+    image: "images/loja/caderno-gamer-todos.jpg",
+    images: [
+      "images/loja/caderno-gamer-todos.jpg",
+      "images/loja/caderno-gamer-f1.jpg",
+      "images/loja/caderno-gamer-round-ko.jpg",
+      "images/loja/caderno-gamer-911.jpg",
+      "images/loja/caderno-gamer-ninguem-escapa.jpg",
+      "images/loja/caderno-gamer-interno.jpg"
+    ],
+    visualVariantGrid: true,
+    optionLabel: "ESTAMPAS (4)",
+    colors: [
+      "Fórmula 1",
+      "Round Ko",
+      "Carro 911",
+      "Ninguém Escapa"
+    ],
+    colorImages: {
+      "Fórmula 1": "images/loja/caderno-gamer-f1.jpg",
+      "Round Ko": "images/loja/caderno-gamer-round-ko.jpg",
+      "Carro 911": "images/loja/caderno-gamer-911.jpg",
+      "Ninguém Escapa": "images/loja/caderno-gamer-ninguem-escapa.jpg"
+    },
+    voltageLabel: "MATÉRIAS",
+    voltages: [
+      "1 Matéria 80 Folhas",
+      "10 Matérias 160 Folhas",
+      "15 Matérias 240 Folhas",
+      "20 Matérias 320 Folhas"
+    ],
+    modelBadges: {
+      "Fórmula 1": "Mais Vendida",
+      "Ninguém Escapa": "Destaque"
+    },
+    badge: "🎮 Capa Dura Gamer • 1 a 20 Matérias",
+    freeShipping: true,
+    urgency: {
+      viewers: "4.620",
+      stock: "18"
+    },
+    description: "Caderno Grande Espiral Capa Dura Escolar Universitário Gamer Masculino de alta qualidade! Escolha sua estampa favorita (Fórmula 1, Round Ko, Carro 911 ou Ninguém Escapa) e a quantidade de matérias desejada (1 Matéria 80 Folhas, 10 Matérias 160 Folhas, 15 Matérias 240 Folhas ou 20 Matérias 320 Folhas).\n\nDESTAQUES:\n• Capa dura laminada com impressão em alta definição e acabamento brilhante\n• Espiral resistente reforçado\n• Página interna personalizada com espaço para dados pessoais, redes sociais e horário semanal de aulas\n• Ideal para escola, cursinho e faculdade"
+  },
+  {
     id: "arranhador-gatos-luxo-2-andares-casinha-sisal",
     title: "Arranhador Para Gatos De Luxo Com 2 Andares Casinha Toca e Sisal Brinquedos e Playground",
     category: "casa",

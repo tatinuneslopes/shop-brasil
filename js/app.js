@@ -3313,6 +3313,13 @@ const PRODUCT_CUSTOM_REVIEWS = {
     "O Azul é maravilhoso ao vivo! Fácil de montar, a casinha é bem espaçosa e meu gato adorou a peninha com sininho.",
     "Peguei o Verde aproveitando o menor preço e me surpreendi com a qualidade. Excelente custo-benefício pelo preço promocional!",
     "Produto igual às fotos! O Marrom combinou perfeitamente com minha sala e meus dois gatos dividem a toca e a rede o dia inteiro."
+  ],
+  "caderno-grande-espiral-capa-dura-gamer": [
+    "Comprei o Fórmula 1 de 20 matérias (320 folhas) por R$ 23,79 e a capa dura é sensacional! Impressão super nítida e espiral bem firme.",
+    "Peguei o Carro 911 e o Ninguém Escapa pro meu filho voltar às aulas — ele pirou nas estampas! Valeu muito mais barato que na papelaria.",
+    "A estampa Round Ko ao vivo é ainda mais bonita! Folhas de ótima qualidade e vem com quadro de horários dentro.",
+    "Chegou rapidinho e muito bem embalado. Ótimo custo-benefício de R$ 23,79, já vou pedir mais um de 10 matérias!",
+    "Perfeito para faculdade e escola. Recomendo demais a Shopping Brasil!"
   ]
 };
 
@@ -3338,7 +3345,8 @@ const CUSTOM_REVIEW_PHOTO_1 = {
   "armario-organizador-canto-dobravel-90-6-niveis": "images/loja/armario-canto-6.jpg",
   "kit-material-escolar-completo-infantil": "images/loja/kit-escolar-uso.jpg",
   "kit-escolar-mochila-completo-43-itens": "images/loja/kit-esc-detalhe-mochila.jpg",
-  "arranhador-gatos-luxo-2-andares-casinha-sisal": "images/loja/arranhador-gato-pink-review.jpg"
+  "arranhador-gatos-luxo-2-andares-casinha-sisal": "images/loja/arranhador-gato-pink-review.jpg",
+  "caderno-grande-espiral-capa-dura-gamer": "images/loja/caderno-gamer-todos.jpg"
 };
 
 const CUSTOM_REVIEW_PHOTO_2 = {
@@ -3355,7 +3363,8 @@ const CUSTOM_REVIEW_PHOTO_2 = {
   "armario-organizador-canto-dobravel-90-6-niveis": "images/loja/armario-canto-9.jpg",
   "kit-material-escolar-completo-infantil": "images/loja/kit-escolar-azul.jpg",
   "kit-escolar-mochila-completo-43-itens": "images/loja/kit-esc-43-sortida-fem.jpg",
-  "arranhador-gatos-luxo-2-andares-casinha-sisal": "images/loja/arranhador-azul.jpg"
+  "arranhador-gatos-luxo-2-andares-casinha-sisal": "images/loja/arranhador-azul.jpg",
+  "caderno-grande-espiral-capa-dura-gamer": "images/loja/caderno-gamer-interno.jpg"
 };
 
 function getProductSpecificReviews(prod) {
