@@ -37,6 +37,60 @@ const PRODUCTS = [
   // NOVIDADES - VOLTA ÀS AULAS & QUEIMA DE ESTOQUE
   // ==========================================
   {
+    id: "caderno-corinthians-neto-10-capa-dura-espiral",
+    title: "Caderno Corinthians Neto 10 Capa Dura Espiral Escolar 1, 10, 15 e 20 Matérias",
+    category: "escolar",
+    categoryName: "Volta às Aulas & Papelaria",
+    price: 39.00,
+    oldPrice: 89.90,
+    discount: "-57%",
+    sold: "59.840",
+    rating: 4.9,
+    reviews: 11420,
+    image: "images/loja/caderno-corinthians-capa.jpg",
+    images: [
+      "images/loja/caderno-corinthians-capa.jpg",
+      "images/loja/caderno-corinthians-verso.jpg",
+      "images/loja/caderno-corinthians-dados.jpg",
+      "images/loja/caderno-corinthians-folhas.jpg"
+    ],
+    optionLabel: "Matérias (4):",
+    colors: [
+      "1 Matéria (80 Folhas)",
+      "10 Matérias (160 Folhas)",
+      "15 Matérias (240 Folhas)",
+      "20 Matérias (320 Folhas)"
+    ],
+    colorImages: {
+      "1 Matéria (80 Folhas)": "images/loja/caderno-corinthians-capa.jpg",
+      "10 Matérias (160 Folhas)": "images/loja/caderno-corinthians-capa.jpg",
+      "15 Matérias (240 Folhas)": "images/loja/caderno-corinthians-capa.jpg",
+      "20 Matérias (320 Folhas)": "images/loja/caderno-corinthians-capa.jpg"
+    },
+    variantPrices: {
+      "1 Matéria (80 Folhas)": 39.00,
+      "10 Matérias (160 Folhas)": 45.00,
+      "15 Matérias (240 Folhas)": 55.00,
+      "20 Matérias (320 Folhas)": 90.00
+    },
+    variantOldPrices: {
+      "1 Matéria (80 Folhas)": 89.90,
+      "10 Matérias (160 Folhas)": 109.90,
+      "15 Matérias (240 Folhas)": 129.90,
+      "20 Matérias (320 Folhas)": 179.90
+    },
+    modelBadges: {
+      "10 Matérias (160 Folhas)": "Mais Vendido 🔥"
+    },
+    badge: "⚽ Oficial Corinthians • Craque Neto 10",
+    freeShipping: true,
+    urgency: {
+      viewers: "6.180",
+      stock: "22"
+    },
+    description: "Caderno Universitário Oficial Corinthians Craque Neto 10 — Capa Dura Espiral Credeal com acabamento premium! Produto oficial licenciado com escudo em destaque, assinatura do ídolo Neto 10 e contracapa exclusiva.\n\nESCOLHA A QUANTIDADE DE MATÉRIAS:\n• 1 Matéria (80 Folhas) — R$ 39,00\n• 10 Matérias (160 Folhas) — R$ 45,00 (Mais Vendido!)\n• 15 Matérias (240 Folhas) — R$ 55,00\n• 20 Matérias (320 Folhas) — R$ 90,00\n\nESPECIFICAÇÕES:\n• Formato universitário grande: 200mm x 275mm\n• Capa e contracapa revestidas em papel couchê 115g/m² de alta durabilidade\n• Espiral preto reforçado\n• Miolo em papel 56g/m² pautado com página de dados pessoais, horário semanal, controle de trabalhos, provas e anotações\n• Produto oficial licenciado com selo holográfico"
+  },
+  {
     id: "climatizador-ar-ventisol-35l-clin35pro",
     title: "Climatizador de Ar Ventisol 35 Litros 150W Branco e Cinza CLIN35PRO Com Rodinhas",
     category: "eletro",

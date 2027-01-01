@@ -1567,6 +1567,7 @@ function renderCategoryChips() {
 
 // Curated product IDs per user instructions
 const CURATED_REC_IDS = [
+  "caderno-corinthians-neto-10-capa-dura-espiral",
   "climatizador-ar-ventisol-35l-clin35pro",
   "ar-condicionado-split-inverter",
   "caderno-grande-espiral-capa-dura-gamer",
@@ -1582,6 +1583,7 @@ const CURATED_REC_IDS = [
 ];
 
 const CURATED_NEW_IDS = [
+  "caderno-corinthians-neto-10-capa-dura-espiral",
   "climatizador-ar-ventisol-35l-clin35pro",
   "caderno-grande-espiral-capa-dura-gamer",
   "arranhador-gatos-luxo-2-andares-casinha-sisal",
@@ -1597,6 +1599,7 @@ const CURATED_NEW_IDS = [
 ];
 
 const CURATED_SOLD_IDS = [
+  "caderno-corinthians-neto-10-capa-dura-espiral",
   "ar-condicionado-split-inverter",
   "arranhador-gatos-luxo-2-andares-casinha-sisal",
   "climatizador-ar-ventisol-35l-clin35pro",
@@ -3364,6 +3367,13 @@ const PRODUCT_CUSTOM_REVIEWS = {
     "Chegou rápido, bem embalado e com rodinhas bem resistentes. A oscilação automática espalha o vento fresco pela sala toda.",
     "Muito mais econômico que ar-condicionado e bem silencioso! Recomendo demais a Ventisol CLIN35PRO na Shopping Brasil.",
     "Desligamento automático da bomba quando acaba a água é ótimo. Já indiquei pra família inteira!"
+  ],
+  "caderno-corinthians-neto-10-capa-dura-espiral": [
+    "Caderno absurdo de lindo! Peguei o de 10 matérias por R$ 45,00 e veio com o selo oficial do Corinthians e capa dura grossa. Vai Corinthians!",
+    "Meu filho pirou na capa do Craque Neto 10! Qualidade Credeal impecável, espiral forte e folhas bem organizadas com quadro de horários.",
+    "Comprei o de 20 matérias pra faculdade e coube todas as disciplinas do semestre. Chegou super rápido e bem embalado!",
+    "Peguei o de 1 matéria por R$ 39,00 para anotações e o acabamento preto com escudo vermelho ao vivo é top demais.",
+    "O de 15 matérias por R$ 55,00 foi o melhor custo-benefício pra volta às aulas. Recomendo demais a Shopping Brasil!"
   ]
 };
 
@@ -3391,7 +3401,8 @@ const CUSTOM_REVIEW_PHOTO_1 = {
   "kit-escolar-mochila-completo-43-itens": "images/loja/kit-esc-detalhe-mochila.jpg",
   "arranhador-gatos-luxo-2-andares-casinha-sisal": "images/loja/arranhador-gato-pink-review.jpg",
   "caderno-grande-espiral-capa-dura-gamer": "images/loja/caderno-gamer-todos.jpg",
-  "climatizador-ar-ventisol-35l-clin35pro": "images/loja/climatizador-ventisol-1.jpg"
+  "climatizador-ar-ventisol-35l-clin35pro": "images/loja/climatizador-ventisol-1.jpg",
+  "caderno-corinthians-neto-10-capa-dura-espiral": "images/loja/caderno-corinthians-verso.jpg"
 };
 
 const CUSTOM_REVIEW_PHOTO_2 = {
@@ -3410,7 +3421,8 @@ const CUSTOM_REVIEW_PHOTO_2 = {
   "kit-escolar-mochila-completo-43-itens": "images/loja/kit-esc-43-sortida-fem.jpg",
   "arranhador-gatos-luxo-2-andares-casinha-sisal": "images/loja/arranhador-azul.jpg",
   "caderno-grande-espiral-capa-dura-gamer": "images/loja/caderno-gamer-interno.jpg",
-  "climatizador-ar-ventisol-35l-clin35pro": "images/loja/climatizador-ventisol-3.jpg"
+  "climatizador-ar-ventisol-35l-clin35pro": "images/loja/climatizador-ventisol-3.jpg",
+  "caderno-corinthians-neto-10-capa-dura-espiral": "images/loja/caderno-corinthians-dados.jpg"
 };
 
 function getProductSpecificReviews(prod) {
