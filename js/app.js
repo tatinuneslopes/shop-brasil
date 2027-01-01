@@ -3306,6 +3306,13 @@ const PRODUCT_CUSTOM_REVIEWS = {
     "A mochila Sortida Feminina rosa é linda demais! Minha filha ficou encantada com os lápis de cor, marca-texto e estojo combinando.",
     "Comprei só os 42 itens sem mochila porque já tinha bolsa em casa — por R$ 40,70 saiu muito mais barato que qualquer papelaria aqui da cidade!",
     "A Flow-C Cinza tem ótima costura e zíper forte, coube todo o material escolar sem apertar. Recomendo demais a Shopping Brasil!"
+  ],
+  "arranhador-gatos-luxo-2-andares-casinha-sisal": [
+    "Minha gatinha não sai mais da rede! Peguei o Pink por R$ 98,90 e o acabamento de pelúcia é muito fofinho. Valeu demais, salvou meu sofá!",
+    "Comprei o Preto por R$ 97,10 e a estrutura é super firme. Os postes de sisal são grossos e resistentes, chegou bem antes do prazo.",
+    "O Azul é maravilhoso ao vivo! Fácil de montar, a casinha é bem espaçosa e meu gato adorou a peninha com sininho.",
+    "Peguei o Verde aproveitando o menor preço e me surpreendi com a qualidade. Excelente custo-benefício pelo preço promocional!",
+    "Produto igual às fotos! O Marrom combinou perfeitamente com minha sala e meus dois gatos dividem a toca e a rede o dia inteiro."
   ]
 };
 
@@ -3330,7 +3337,8 @@ const CUSTOM_REVIEW_PHOTO_1 = {
   "puff-dobravel-3-em-1-colchao-solteiro-bau": "images/loja/puff-3em1-verde.jpg",
   "armario-organizador-canto-dobravel-90-6-niveis": "images/loja/armario-canto-6.jpg",
   "kit-material-escolar-completo-infantil": "images/loja/kit-escolar-uso.jpg",
-  "kit-escolar-mochila-completo-43-itens": "images/loja/kit-esc-detalhe-mochila.jpg"
+  "kit-escolar-mochila-completo-43-itens": "images/loja/kit-esc-detalhe-mochila.jpg",
+  "arranhador-gatos-luxo-2-andares-casinha-sisal": "images/loja/arranhador-gato-pink-review.jpg"
 };
 
 const CUSTOM_REVIEW_PHOTO_2 = {
@@ -3346,7 +3354,8 @@ const CUSTOM_REVIEW_PHOTO_2 = {
   "puff-dobravel-3-em-1-colchao-solteiro-bau": "images/loja/puff-3em1-preto-rodinha.jpg",
   "armario-organizador-canto-dobravel-90-6-niveis": "images/loja/armario-canto-9.jpg",
   "kit-material-escolar-completo-infantil": "images/loja/kit-escolar-azul.jpg",
-  "kit-escolar-mochila-completo-43-itens": "images/loja/kit-esc-43-sortida-fem.jpg"
+  "kit-escolar-mochila-completo-43-itens": "images/loja/kit-esc-43-sortida-fem.jpg",
+  "arranhador-gatos-luxo-2-andares-casinha-sisal": "images/loja/arranhador-azul.jpg"
 };
 
 function getProductSpecificReviews(prod) {

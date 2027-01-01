@@ -36,6 +36,87 @@ const PRODUCTS = [
   // NOVIDADES - VOLTA ÀS AULAS & QUEIMA DE ESTOQUE
   // ==========================================
   {
+    id: "arranhador-gatos-luxo-2-andares-casinha-sisal",
+    title: "Arranhador Para Gatos De Luxo Com 2 Andares Casinha Toca e Sisal Brinquedos e Playground",
+    category: "casa",
+    categoryName: "Casa & Conforto • Pets",
+    price: 97.10,
+    oldPrice: 229.99,
+    discount: "-58%",
+    sold: "59.500",
+    rating: 4.9,
+    reviews: 12840,
+    image: "images/loja/arranhador-preto.jpg",
+    images: [
+      "images/loja/arranhador-preto.jpg",
+      "images/loja/arranhador-azul.jpg",
+      "images/loja/arranhador-verde.jpg",
+      "images/loja/arranhador-cinza.jpg",
+      "images/loja/arranhador-pink.jpg",
+      "images/loja/arranhador-marrom.jpg",
+      "images/loja/arranhador-offwhite.jpg",
+      "images/loja/arranhador-vermelho.jpg",
+      "images/loja/arranhador-marrom-frente.jpg",
+      "images/loja/arranhador-info-azul.jpg",
+      "images/loja/arranhador-info-vermelho.jpg",
+      "images/loja/arranhador-gato-pink-review.jpg"
+    ],
+    visualVariantGrid: true,
+    optionLabel: "Cor (8):",
+    colors: [
+      "Preto",
+      "Azul",
+      "Verde",
+      "Cinza",
+      "Pink",
+      "Marrom",
+      "Off-White",
+      "Vermelho"
+    ],
+    colorImages: {
+      "Preto": "images/loja/arranhador-preto.jpg",
+      "Azul": "images/loja/arranhador-azul.jpg",
+      "Verde": "images/loja/arranhador-verde.jpg",
+      "Cinza": "images/loja/arranhador-cinza.jpg",
+      "Pink": "images/loja/arranhador-pink.jpg",
+      "Marrom": "images/loja/arranhador-marrom.jpg",
+      "Off-White": "images/loja/arranhador-offwhite.jpg",
+      "Vermelho": "images/loja/arranhador-vermelho.jpg"
+    },
+    variantPrices: {
+      "Preto": 97.10,
+      "Azul": 95.50,
+      "Verde": 92.90,
+      "Cinza": 94.50,
+      "Pink": 98.90,
+      "Marrom": 93.90,
+      "Off-White": 96.50,
+      "Vermelho": 96.90
+    },
+    variantOldPrices: {
+      "Preto": 229.99,
+      "Azul": 229.99,
+      "Verde": 229.99,
+      "Cinza": 229.99,
+      "Pink": 229.99,
+      "Marrom": 229.99,
+      "Off-White": 229.99,
+      "Vermelho": 229.99
+    },
+    modelBadges: {
+      "Preto": "Mais Vendida",
+      "Verde": "Menor Preço",
+      "Pink": "Destaque 💖"
+    },
+    badge: "🐾 Luxo 2 Andares • Sisal + Rede",
+    freeShipping: true,
+    urgency: {
+      viewers: "5.240",
+      stock: "14"
+    },
+    description: "Arranhador Para Gatos De Luxo Com 2 Andares, Casinha Toca, Rede de Pelúcia, Postes em Sisal Premium e Brinquedo com Peninha e Sininho! O playground completo que protege seus móveis e garante diversão, descanso e bem-estar para seu gatinho.\n\nDESTAQUES:\n• Estrutura reforçada de 2 andares com base ampla e estável\n• Casinha toca fechada revestida em pelúcia macia com janela lateral\n• Rede suspensa confortável para sonecas\n• 3 postes verticais revestidos em corda de sisal natural premium + poste extra superior\n• Brinquedo com mola, sininho e peninha para estimular o instinto caçador\n• Disponível em 8 cores lindas: Preto, Azul, Verde, Cinza, Pink, Marrom, Off-White e Vermelho!"
+  },
+  {
     id: "kit-escolar-mochila-completo-43-itens",
     title: "Material Escolar Completo Sem Com Mochila Escolar Masculino Estojo Escolar Masculino Feminino Volta As Aulas Kit Escolar",
     category: "viagem",
