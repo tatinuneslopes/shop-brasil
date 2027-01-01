@@ -214,8 +214,7 @@ const PRODUCTS = [
       "images/loja/arranhador-vermelho.jpg",
       "images/loja/arranhador-marrom-frente.jpg",
       "images/loja/arranhador-info-azul.jpg",
-      "images/loja/arranhador-info-vermelho.jpg",
-      "images/loja/arranhador-gato-pink-review.jpg"
+      "images/loja/arranhador-info-vermelho.jpg"
     ],
     visualVariantGrid: true,
     optionLabel: "Cor (8):",
