@@ -4,6 +4,8 @@
 //   - MANGOFY_API_KEY    (sent in header "Authorization", no Bearer prefix)
 //   - MANGOFY_STORE_CODE (sent in header "Store-Code")
 
+const { applyApiSecurityHeaders, checkRateLimit, getClientIp } = require("./_security");
+
 const MANGOFY_API_BASE = (process.env.MANGOFY_API_BASE || "https://checkout.mangofy.com.br/api/v1").replace(/\/$/, "");
 const MAX_PIX_AMOUNT_CENTS = Number(process.env.MANGOFY_MAX_AMOUNT_CENTS || 20000); // R$ 200,00 (limite máximo aprovado na Mangofy)
 const REQUEST_TIMEOUT_MS = 18000;
@@ -144,13 +146,15 @@ async function callMangofyCreatePayment(url, headers, payload) {
 }
 
 module.exports = async (req, res) => {
-  res.setHeader("Access-Control-Allow-Credentials", "true");
-  res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Methods", "POST,OPTIONS");
-  res.setHeader(
-    "Access-Control-Allow-Headers",
-    "X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version"
-  );
+  const sec = applyApiSecurityHeaders(req, res, "POST,OPTIONS");
+  if (!sec.allowed) {
+    console.warn("[api/pix] Blocked unauthorized origin:", sec);
+    return res.status(403).json({
+      success: false,
+      gateway: "Mangofy",
+      error: "Origem não autorizada para acessar esta API."
+    });
+  }
 
   if (req.method === "OPTIONS") {
     return res.status(200).end();
@@ -158,6 +162,16 @@ module.exports = async (req, res) => {
 
   if (req.method !== "POST") {
     return res.status(405).json({ success: false, error: "Method not allowed. Use POST." });
+  }
+
+  const rl = checkRateLimit("pix", getClientIp(req), 12, 60 * 1000);
+  if (!rl.ok) {
+    res.setHeader("Retry-After", String(rl.retryAfterSec));
+    return res.status(429).json({
+      success: false,
+      gateway: "Mangofy",
+      error: "Muitas tentativas seguidas. Aguarde alguns segundos e tente novamente."
+    });
   }
 
   const apiKey = process.env.MANGOFY_API_KEY;

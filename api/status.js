@@ -2,6 +2,8 @@
 // ALWAYS queries the official Mangofy API v1 (source of truth) and never allows
 // browser requests to mutate or force payment approval.
 
+const { applyApiSecurityHeaders, checkRateLimit, getClientIp } = require("./_security");
+
 const MANGOFY_API_BASE = (process.env.MANGOFY_API_BASE || "https://checkout.mangofy.com.br/api/v1").replace(/\/$/, "");
 
 global.confirmedTx = global.confirmedTx || {};
@@ -26,13 +28,15 @@ function normalizeStatus(raw) {
 }
 
 module.exports = async (req, res) => {
-  res.setHeader("Access-Control-Allow-Credentials", "true");
-  res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Methods", "GET,OPTIONS");
-  res.setHeader(
-    "Access-Control-Allow-Headers",
-    "X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version"
-  );
+  const sec = applyApiSecurityHeaders(req, res, "GET,OPTIONS");
+  if (!sec.allowed) {
+    console.warn("[api/status] Blocked unauthorized origin:", sec);
+    return res.status(403).json({
+      paid: false,
+      status: "pending",
+      error: "Origem não autorizada para consultar status."
+    });
+  }
 
   if (req.method === "OPTIONS") {
     return res.status(200).end();
@@ -43,6 +47,16 @@ module.exports = async (req, res) => {
     return res.status(405).json({
       ok: false,
       error: "Method not allowed. Use GET."
+    });
+  }
+
+  const rl = checkRateLimit("status", getClientIp(req), 60, 60 * 1000);
+  if (!rl.ok) {
+    res.setHeader("Retry-After", String(rl.retryAfterSec));
+    return res.status(429).json({
+      paid: false,
+      status: "pending",
+      error: "Limite de consultas atingido. Aguarde alguns segundos."
     });
   }
 
