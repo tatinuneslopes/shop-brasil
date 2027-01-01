@@ -33,8 +33,109 @@ const CATEGORIES = [
 
 const PRODUCTS = [
   // ==========================================
-  // NOVIDADES - QUEIMA DE ESTOQUE FIM DE ANO
+  // NOVIDADES - VOLTA ÀS AULAS & QUEIMA DE ESTOQUE
   // ==========================================
+  {
+    id: "kit-escolar-mochila-completo-43-itens",
+    title: "Material Escolar Completo Sem Com Mochila Escolar Masculino Estojo Escolar Masculino Feminino Volta As Aulas Kit Escolar",
+    category: "viagem",
+    categoryName: "Volta às Aulas & Mochilas",
+    price: 40.70,
+    oldPrice: 157.99,
+    discount: "-74%",
+    sold: "2.890",
+    rating: 4.9,
+    reviews: 942,
+    image: "images/loja/kit-esc-capa-unk.jpg",
+    images: [
+      "images/loja/kit-esc-capa-unk.jpg",
+      "images/loja/kit-esc-42-masc-sem-mochila.jpg",
+      "images/loja/kit-esc-43-sortida-masc.jpg",
+      "images/loja/kit-esc-43-unk-preta.jpg",
+      "images/loja/kit-esc-43-flowc-azul.jpg",
+      "images/loja/kit-esc-43-flowc-verde.jpg",
+      "images/loja/kit-esc-42-fem-sem-mochila.jpg",
+      "images/loja/kit-esc-43-sortida-fem.jpg",
+      "images/loja/kit-esc-43-flowc-cinza.jpg",
+      "images/loja/kit-esc-43-flowc-vermelha.jpg",
+      "images/loja/kit-esc-43-republic-preta.jpg",
+      "images/loja/kit-esc-combo-casal.jpg",
+      "images/loja/kit-esc-detalhe-mochila.jpg",
+      "images/loja/kit-esc-detalhe-marcadores.jpg",
+      "images/loja/kit-esc-detalhe-canetas.jpg",
+      "images/loja/kit-esc-detalhe-cadernos.jpg",
+      "images/loja/kit-esc-lista-itens.jpg",
+      "images/loja/kit-esc-detalhe-tesoura-cola.jpg",
+      "images/loja/kit-esc-detalhe-lapis.jpg",
+      "images/loja/kit-esc-detalhe-grampeador.jpg"
+    ],
+    visualVariantGrid: true,
+    optionLabel: "itens | cor da mochila (11)",
+    colors: [
+      "42 Itens Masculino SEM MOCHILA",
+      "43u +MOCHILA Sortida Masculina",
+      "43u +MOCHILA UNK Preta Masculina",
+      "43u +MOCHILA Flow-C Azul Masc",
+      "43u +MOCHILA Flow-C Verde Masc",
+      "42 Itens Feminino SEM MOCHILA",
+      "43u +MOCHILA Sortida Feminina",
+      "43u +MOCHILA Flow-C Cinza",
+      "43u +MOCHILA Flow-C Vermelha",
+      "43u + MOCHILA Republic Masculina",
+      "Combo Filho e Filha (Rosa + Preta)"
+    ],
+    colorImages: {
+      "42 Itens Masculino SEM MOCHILA": "images/loja/kit-esc-42-masc-sem-mochila.jpg",
+      "43u +MOCHILA Sortida Masculina": "images/loja/kit-esc-43-sortida-masc.jpg",
+      "43u +MOCHILA UNK Preta Masculina": "images/loja/kit-esc-43-unk-preta.jpg",
+      "43u +MOCHILA Flow-C Azul Masc": "images/loja/kit-esc-43-flowc-azul.jpg",
+      "43u +MOCHILA Flow-C Verde Masc": "images/loja/kit-esc-43-flowc-verde.jpg",
+      "42 Itens Feminino SEM MOCHILA": "images/loja/kit-esc-42-fem-sem-mochila.jpg",
+      "43u +MOCHILA Sortida Feminina": "images/loja/kit-esc-43-sortida-fem.jpg",
+      "43u +MOCHILA Flow-C Cinza": "images/loja/kit-esc-43-flowc-cinza.jpg",
+      "43u +MOCHILA Flow-C Vermelha": "images/loja/kit-esc-43-flowc-vermelha.jpg",
+      "43u + MOCHILA Republic Masculina": "images/loja/kit-esc-43-republic-preta.jpg",
+      "Combo Filho e Filha (Rosa + Preta)": "images/loja/kit-esc-combo-casal.jpg"
+    },
+    variantPrices: {
+      "42 Itens Masculino SEM MOCHILA": 40.70,
+      "43u +MOCHILA Sortida Masculina": 88.70,
+      "43u +MOCHILA UNK Preta Masculina": 78.70,
+      "43u +MOCHILA Flow-C Azul Masc": 78.70,
+      "43u +MOCHILA Flow-C Verde Masc": 78.70,
+      "42 Itens Feminino SEM MOCHILA": 40.70,
+      "43u +MOCHILA Sortida Feminina": 88.70,
+      "43u +MOCHILA Flow-C Cinza": 78.70,
+      "43u +MOCHILA Flow-C Vermelha": 78.70,
+      "43u + MOCHILA Republic Masculina": 88.70,
+      "Combo Filho e Filha (Rosa + Preta)": 199.90
+    },
+    variantOldPrices: {
+      "42 Itens Masculino SEM MOCHILA": 157.99,
+      "43u +MOCHILA Sortida Masculina": 177.99,
+      "43u +MOCHILA UNK Preta Masculina": 199.90,
+      "43u +MOCHILA Flow-C Azul Masc": 199.90,
+      "43u +MOCHILA Flow-C Verde Masc": 199.99,
+      "42 Itens Feminino SEM MOCHILA": 157.99,
+      "43u +MOCHILA Sortida Feminina": 177.99,
+      "43u +MOCHILA Flow-C Cinza": 199.99,
+      "43u +MOCHILA Flow-C Vermelha": 199.90,
+      "43u + MOCHILA Republic Masculina": 177.99,
+      "Combo Filho e Filha (Rosa + Preta)": 355.98
+    },
+    modelBadges: {
+      "43u +MOCHILA Sortida Masculina": "Destaque",
+      "43u +MOCHILA Sortida Feminina": "Mais Vendida",
+      "Combo Filho e Filha (Rosa + Preta)": "Filho + Filha 🔥"
+    },
+    badge: "🎒 Volta às Aulas • 42 ou 43 Itens",
+    freeShipping: true,
+    urgency: {
+      viewers: "90.480",
+      stock: "12"
+    },
+    description: "Material Escolar Completo Volta às Aulas com ou sem mochila reforçada! Escolha a opção ideal: só os 42 itens de papelaria (masculino ou feminino), kits completos com 43 itens + mochila (Sortida Masculina, UNK Preta, Flow-C Azul, Flow-C Verde, Sortida Feminina Rosa, Flow-C Cinza, Flow-C Vermelha ou Republic Masculina), ou o Combo Filho e Filha (kit completo Rosa + kit completo Preto por R$ 199,90).\n\nO QUE VEM NO KIT COMPLETO:\n• 1 Mochila Reforçada (nos kits de 43 itens) com costura reforçada, zíper forte e alças ajustáveis\n• 1 Estojo espaçoso\n• 1 Caderno 10 Matérias (estampas sortidas)\n• 12 Lápis de Cor + 2 Lápis de Escrever com borracha\n• 6 Canetas Fine Line coloridas + 3 Canetas (Azul, Preta e Vermelha)\n• 1 Lapiseira 0.7mm + 1 Marca Texto Neon + 1 Caneta Corretiva\n• 1 Borracha + 1 Apontador com depósito + 1 Tesoura + 1 Cola Bastão 10g\n• 4 Blocos de Notas Adesivas + 100 Marcadores de Página com Régua\n• 1 Régua de Alumínio + 1 Grampeador com Barra de Grampo + 1 Pote de Clips + 1 Porta Cartão"
+  },
   {
     id: "kit-material-escolar-completo-infantil",
     title: "Kit Material Escolar Completo Infantil com Lápis de Cor, Canetinhas, Apontador, Cola, Marca-Texto e Mais. ✏️🎨📚",
@@ -901,6 +1002,7 @@ const PRODUCTS = [
       "60 cm": 29.90
     },
     badge: "Kit Completo com LED",
+    soldOut: true,
     freeShipping: true,
     description: "🎄 Árvore de Natal Nevada Completa com iluminação em LED, laços, bolas, enfeites decorativos e suporte reforçado! Uma árvore linda, iluminada e completa para deixar seu Natal ainda mais especial! ✨\n\nO QUE VEM NO KIT COMPLETO:\n• Árvore Pinheiro Nevado de Alta Qualidade com Suporte Robusto\n• 48 Bolas de Natal 5cm (24 Bolas Vermelhas e 24 Bolas Douradas nos acabamentos Fosco, Brilhante e Lisa)\n• 1 Estrela Dourada Reluzente para Ponteira\n• 12 Laços Vermelhos Aveludados com acabamento dourado (5cm)\n• Fio de Fada LED 10 Metros (100 LEDs, Branco Quente de Alto Brilho)\n• Mix 42 Enfeites Vermelho (Caixinhas de Presente, Tambores, Papais Noéis, Bengalas, Pinhas e Sinos)\n• Mix 42 Enfeites Dourado (Caixinhas de Presente, Tambores, Papais Noéis, Bengalas, Pinhas e Sinos)\n\nEscolha o tamanho ideal para a sua casa ou escritório, disponível do tamanho compacto de 60cm até a imponente árvore de 2,10 metros!"
   },
@@ -952,6 +1054,7 @@ const PRODUCTS = [
     },
     voltages: ["110V", "220V"],
     badge: "8 Funções de Luz",
+    soldOut: true,
     freeShipping: true,
     description: "✨ Cordão de Luz Natalino Pisca-Pisca com 100 LEDs, 9 metros de comprimento, 8 funções de iluminação e fio transparente. Ideal para decorar árvores de Natal, fachadas, janelas e ambientes, deixando sua decoração muito mais bonita, iluminada e especial! 🎄\n\nESPECIFICAÇÕES TÉCNICAS:\n• Quantidade de LEDs: 100 LEDs de alto brilho\n• Comprimento: 9 metros de extensão linear\n• Funções: Controlador com 8 modos de iluminação (fixo, pisca rápido, fade, onda, etc.)\n• Fio: Transparente cristal de alta durabilidade e discrição\n• Voltagens disponíveis: 110V e 220V\n• Cores disponíveis: Colorido, Branco Quente/Dourado, Branco Frio, Azul, Vermelho, Verde, Rosa, Roxo e Amarelo."
   },
@@ -979,6 +1082,7 @@ const PRODUCTS = [
       "Guirlanda 30cm + Fio de Fada LED 2m (Baterias Inclusas)"
     ],
     badge: "LED + Baterias Inclusas",
+    soldOut: true,
     freeShipping: true,
     description: "Guirlanda Natalina 30cm com Fio de Fada LED 2 Metros Decoração de Porta e Parede. Deixe a entrada da sua casa radiante e acolhedora neste Natal!\n\nDETALHES DO PRODUTO:\n• Diâmetro: 30 cm x 30 cm de tamanho perfeito para portas principais, janelas e varandas\n• Acompanha Laço Vermelho de Veludo Luxo no topo\n• Folhagem verde densa de alta qualidade e durabilidade\n• Acompanha Fio de Fada LED com 2 Metros de luz quente flexível\n• Funciona com 3 baterias inclusas no compartimento prático com botão liga/desliga\n• Sem fios pendurados na tomada: 100% autônomo, seguro e fácil de pendurar."
   },
@@ -1038,6 +1142,7 @@ const PRODUCTS = [
       "1 Unidade (2 Metros) - Verde Escuro": 19.90
     },
     badge: "Mais Vendido 20m",
+    soldOut: true,
     freeShipping: true,
     description: "Kit 1/3/5/10 Festão Verde Escuro e Nevado 2 Metros x 7 cm Decoração de Natal. Ideal para contornar escadas, portas, janelas, árvores de Natal e tetos!\n\nOPÇÕES DISPONÍVEIS:\n• Modelos: Verde Escuro Tradicional ou Verde Nevado (pontas brancas como neve)\n• Quantidades:\n  - 1 Unidade: 2 Metros\n  - Kit com 3 Unidades: 6 Metros\n  - Kit com 5 Unidades: 10 Metros\n  - Kit com 10 Unidades: 20 Metros (Opção Mais Vendida e Recomendada!)\n\nLargura: 7 cm de espessura com folhagem cheia e maleável para fácil moldagem e fixação."
   },
@@ -1093,6 +1198,7 @@ const PRODUCTS = [
       "3 cm - Só Vermelha (30 unidades)": 24.90
     },
     badge: "Kit 30 Bolas",
+    soldOut: true,
     freeShipping: true,
     description: "🎄 Kit 30 Bolas de Natal 4 e 3 cm Mistas Vermelhas e Douradas - Enfeites para Árvore com Acabamentos Lisos, Fosco e Glitter!\n\nDeixe sua árvore de Natal exuberante, elegante e cheia de vida com o kit perfeito de bolas natalinas! Cada kit traz uma harmoniosa combinação de acabamentos que capturam a luz e criam uma atmosfera mágica.\n\nESPECIFICAÇÕES:\n• Quantidade: 30 Bolas de Natal por kit\n• Tamanhos disponíveis: 3 cm ou 4 cm de diâmetro\n• Opções de Cor:\n  - Mistas: 15 Vermelhas + 15 Douradas\n  - Só Douradas: 30 Bolas Douradas\n  - Só Vermelhas: 30 Bolas Vermelhas\n• Acabamentos inclusos: Lisa com brilho espelhado, Fosca aveludada e Glitter reluzente\n• Acompanha cordão dourado para pendurar facilmente em qualquer galho ou arranjo."
   },
@@ -1143,6 +1249,7 @@ const PRODUCTS = [
       "3 cm - Dourada (24 peças)": 22.90
     },
     badge: "Tubo 24 Peças",
+    soldOut: true,
     freeShipping: true,
     description: "🎅 Conjunto de Bolas de Natal 24 Peças 3cm/4cm/6cm Lisa Fosca Glitter no Tubo Acrílico.\n\nElegância e praticidade na hora de decorar! As bolas vêm acomodadas em um lindo tubo acrílico transparente para proteger e facilitar o armazenamento para os próximos anos.\n\nDESTAQUES:\n• Quantidade: 24 Bolas de Natal por tubo\n• Tamanhos disponíveis: 3 cm, 4 cm ou 6 cm\n• Cores disponíveis: Vermelho vibrante ou Dourado clássico\n• Triplo acabamento: Lisa com brilho intenso, Fosca acetinada e Glitter cintilante\n• Já acompanha cordões dourados para pendurar."
   },
@@ -1171,6 +1278,7 @@ const PRODUCTS = [
       "Kit com 6 Bengalas (17 cm)": "images/loja/bengalas-natalinas-17cm-kit6-1.jpg"
     },
     badge: "Kit com 6 Bengalas",
+    soldOut: true,
     freeShipping: true,
     description: "🍬 Kit com 6 Bengalas Natalinas Decorativas de 17cm estilo Candy Cane tradicional americano.\n\nUm dos símbolos mais amados do Natal! As bengalinhas trazem um toque lúdico, alegre e doce para a sua árvore, guirlandas, arranjos de mesa e embalagens de presentes.\n\nCARACTERÍSTICAS:\n• Quantidade: 6 bengalas decorativas de 17 cm\n• Padrão clássico: Listras em espiral branco e vermelho metalizado brilhante\n• Material leve, resistente e inquebrável\n• Acompanha cordão dourado fixo na ponta para pendurar imediatamente."
   },
@@ -1216,6 +1324,7 @@ const PRODUCTS = [
       "Pequeno (15 x 12 cm)": 15.90
     },
     badge: "Veludo Nobre Luxo",
+    soldOut: true,
     freeShipping: true,
     description: "🎀 Laço de Natal Veludo Vermelho Luxo Almofadado. Acabamento artesanal impecável em veludo nobre com preenchimento almofadado, conferindo volume, estrutura firme e elegância ímpar à sua decoração.\n\nESCOLHA O TAMANHO IDEAL:\n• Pequeno: 15 cm altura x 12 cm largura (perfeito para galhos da árvore e guirlandas menores)\n• Médio: 22 cm altura x 18 cm largura (excelente para destaque na árvore e guirlandas de 30 a 50cm)\n• Grande: 33 cm altura x 26 cm largura (imponente para ponteira da árvore, porta principal e lareira)\n\n• Toque suave aveludado, cor vermelho vivo vibrante que não desbota."
   },
@@ -1249,6 +1358,7 @@ const PRODUCTS = [
       "Vermelho": "images/loja/papai-noel-17cm-vermelho.jpg"
     },
     badge: "17cm Luxo",
+    soldOut: true,
     freeShipping: true,
     description: "🎅 Papai Noel Decorativo 17cm Para Decoração de Natal. Boneco articulado e detalhado de alta qualidade, ideal para decorar mesas, aparadores, estantes, peitoris e aos pés da árvore de Natal.\n\nCORES DISPONÍVEIS:\n• Marrom: Estilo rústico nórdico/alpino vintage, com gorro de tricô aconchegante, sobretudo de pelagem macia e detalhes em juta rústica com pinhas.\n• Vermelho: Estilo tradicional festivo com roupagem aveludada vermelha viva, acabamento em pelúcia felpuda branca e cordão dourado com raminho natalino.\n\n• Altura: 17 cm\n• Base estável que fica de pé sozinho sobre qualquer superfície plana."
   },
@@ -1283,6 +1393,7 @@ const PRODUCTS = [
       "Papai Noel Escalador com Música (25 cm)": "images/loja/papai-noel-escalador-musical-1.jpg"
     },
     badge: "Sobe e Desce com Música 🎵",
+    soldOut: true,
     freeShipping: true,
     description: "🎄 Boneco Papai Noel Enfeite Natal Sobe e Desce com Música Brinquedos Eletrônicos.\n\nO enfeite que é sensação no mundo inteiro e faz a alegria das crianças e de toda a família! O Papai Noel escala e desce a corrente de contas douradas de forma contínua enquanto toca alegres canções natalinas.\n\nRECURSOS & DETALHES:\n• Movimento automático contínuo: sobe e desce sozinho pela corrente\n• Efeito sonoro: Toca clássicos natalinos com som nítido e envolvente\n• Alimentação: 3 pilhas AA (não inclusas) – praticidade total sem fios pela casa\n• Dimensões do boneco: 25 cm de altura x 13 cm de largura x 15 cm de profundidade\n• Confeccionado em pelúcia de toque macio e carcaça ABS resistente\n• Ideal para árvores de Natal, escadas, janelas, cortinas e tetos."
   },

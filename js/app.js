@@ -794,7 +794,9 @@ function getProductVariantPrice(prod, selectedOption = null, selectedVoltage = n
   const finalPrice = Math.round((currentPrice + voltDelta) * 100) / 100;
 
   const ratio = basePrice > 0 ? (finalPrice / basePrice) : 1;
-  const finalOldPrice = Math.round(baseOldPrice * ratio * 100) / 100;
+  const finalOldPrice = (selectedOption && prod.variantOldPrices && typeof prod.variantOldPrices[selectedOption] === "number")
+    ? prod.variantOldPrices[selectedOption]
+    : Math.round(baseOldPrice * ratio * 100) / 100;
 
   const discPercent = Math.min(99, Math.max(50, Math.round((1 - (finalPrice / finalOldPrice)) * 100)));
   const discountStr = `-${discPercent}%`;
@@ -1694,9 +1696,10 @@ function renderProducts(filterQuery = "") {
     const soldFormatted = prod.sold ? (typeof prod.sold === 'number' ? prod.sold.toLocaleString('pt-BR') : prod.sold) : '10.000';
 
     return `
-      <div class="product-card" onclick="openProductDetail('${prod.id}')">
+      <div class="product-card ${prod.soldOut ? 'is-sold-out' : ''}" onclick="openProductDetail('${prod.id}')">
         <div class="product-thumb-wrap">
           <img src="${prod.image}" alt="${prod.title}" loading="lazy" onerror="this.src='images/produto2-iphone.jpg'">
+          ${prod.soldOut ? '<div class="sold-out-green-overlay"><span class="sold-out-green-badge">ESGOTADO</span></div>' : ''}
         </div>
         <div class="product-details">
           <div class="product-title"><span class="badge-oficial">Oficial</span> ${prod.title}</div>
@@ -1720,7 +1723,7 @@ function renderProducts(filterQuery = "") {
                   <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1.003 1.003 0 0 0 20 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
                 </svg>
               </button>
-              <button class="btn-split-buy" onclick="handleCardDirectBuyClick('${prod.id}', event)" ${prod.soldOut ? 'disabled style="background: #ccc; cursor: not-allowed;"' : ''}>
+              <button class="btn-split-buy ${prod.soldOut ? 'is-sold-out-btn' : ''}" onclick="handleCardDirectBuyClick('${prod.id}', event)" ${prod.soldOut ? 'disabled' : ''}>
                 ${prod.soldOut ? 'Esgotado' : 'Comprar'}
               </button>
             </div>
@@ -1783,18 +1786,20 @@ function openProductDetail(productId) {
   if (prod.soldOut) {
     if (discountBadge) {
       discountBadge.textContent = "ESGOTADO";
-      discountBadge.style.background = "#e82828";
+      discountBadge.style.background = "#00a859";
+      discountBadge.style.color = "#ffffff";
     }
     if (buyBtn) {
       buyBtn.disabled = true;
-      buyBtn.style.background = "#888";
+      buyBtn.style.background = "#00a859";
       buyBtn.style.cursor = "not-allowed";
-      buyBtn.innerHTML = "<div>Produto Esgotado</div><span>Indisponível no momento</span>";
+      buyBtn.innerHTML = "<div>ESGOTADO</div><span>Vendido totalmente</span>";
     }
     if (cartBtn) {
       cartBtn.disabled = true;
-      cartBtn.style.background = "#f1f1f2";
-      cartBtn.style.color = "#999";
+      cartBtn.style.background = "#e9f9f0";
+      cartBtn.style.color = "#00a859";
+      cartBtn.style.borderColor = "#00a859";
       cartBtn.style.cursor = "not-allowed";
       cartBtn.textContent = "Esgotado";
     }
@@ -1802,6 +1807,7 @@ function openProductDetail(productId) {
     if (discountBadge) {
       discountBadge.textContent = prod.discount;
       discountBadge.style.background = "var(--ttk-pink)";
+      discountBadge.style.color = "#ffffff";
     }
     if (buyBtn) {
       buyBtn.disabled = false;
@@ -1877,12 +1883,32 @@ function openProductDetail(productId) {
     if (selectedColorText) selectedColorText.textContent = currentSelectedColor || "Esgotado";
 
     let colorChipsHtml = "";
+    const useVisualGrid = Boolean(prod.visualVariantGrid && prod.colorImages);
+    colorChipsContainer.classList.toggle("variant-visual-grid", useVisualGrid);
+
     if (hasAvailableColors) {
-      colorChipsHtml += prod.colors.map((colorName, idx) => `
-        <div class="color-option-pill ${idx === 0 ? 'active' : ''}" onclick="selectProductColor('${colorName}', this)">
-          <span>${colorName}</span>
-        </div>
-      `).join("");
+      if (useVisualGrid) {
+        colorChipsHtml += prod.colors.map((colorName, idx) => {
+          const safeColor = colorName.replace(/'/g, "\\'");
+          const thumb = prod.colorImages[colorName] || prod.image;
+          const badge = (prod.modelBadges && prod.modelBadges[colorName]) ? prod.modelBadges[colorName] : "";
+          return `
+            <div class="variant-visual-card ${idx === 0 ? 'active' : ''}" data-color="${colorName.replace(/"/g, '&quot;')}" onclick="selectProductColor('${safeColor}', this)">
+              <div class="variant-visual-card-img-wrap">
+                <img src="${thumb}" alt="${colorName.replace(/"/g, '&quot;')}" loading="lazy" onerror="this.src='${prod.image}'">
+                ${badge ? `<span class="variant-visual-card-badge">${badge}</span>` : ''}
+              </div>
+              <div class="variant-visual-card-label">${colorName}</div>
+            </div>
+          `;
+        }).join("");
+      } else {
+        colorChipsHtml += prod.colors.map((colorName, idx) => `
+          <div class="color-option-pill ${idx === 0 ? 'active' : ''}" onclick="selectProductColor('${colorName}', this)">
+            <span>${colorName}</span>
+          </div>
+        `).join("");
+      }
     }
 
     if (hasSoldOutColors) {
@@ -1994,7 +2020,7 @@ function selectProductColor(colorName, pillEl) {
   currentSelectedColor = colorName;
   const nameEl = document.getElementById("pdpSelectedColorName");
   if (nameEl) nameEl.textContent = colorName;
-  document.querySelectorAll("#pdpColorChipsList .color-option-pill").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll("#pdpColorChipsList .color-option-pill, #pdpColorChipsList .variant-visual-card").forEach(p => p.classList.remove("active"));
   if (pillEl) pillEl.classList.add("active");
   updatePdpPriceDisplay();
 
@@ -2090,9 +2116,11 @@ function handleGalleryScroll(carouselEl) {
       currentSelectedColor = targetColor;
       const nameEl = document.getElementById("pdpSelectedColorName");
       if (nameEl) nameEl.textContent = targetColor;
-      const pills = document.querySelectorAll(".color-option-pill");
+      const pills = document.querySelectorAll("#pdpColorChipsList .color-option-pill, #pdpColorChipsList .variant-visual-card");
       pills.forEach(p => {
-        const pillText = p.querySelector("span") ? p.querySelector("span").textContent.trim() : p.textContent.trim();
+        const pillText = p.dataset.color
+          ? p.dataset.color.trim()
+          : (p.querySelector("span") ? p.querySelector("span").textContent.trim() : p.textContent.trim());
         if (pillText === targetColor) p.classList.add("active");
         else p.classList.remove("active");
       });
@@ -3271,6 +3299,13 @@ const PRODUCT_CUSTOM_REVIEWS = {
     "Qualidade excelente de todas as marcas que vêm no kit! As canetinhas são laváveis e os lápis têm ponta bem resistente.",
     "Comprei o Kit Menino (apontador azul) e superou minhas expectativas pelo preço de R$ 29,90. Muito mais barato do que comprar item por item na papelaria!",
     "Perfeito para começar o ano letivo sem correr em várias lojas. Recomendo demais a Shopping Brasil!"
+  ],
+  "kit-escolar-mochila-completo-43-itens": [
+    "Comprei o Combo Filho e Filha (Rosa + Preta) por R$ 199,90 e resolvi a lista escolar dos meus dois filhos de uma vez! Tudo completo, mochilas super reforçadas e chegou rapidinho.",
+    "Peguei a 43u +MOCHILA UNK Preta Masculina por R$ 78,70 e valeu demais! Caderno 10 matérias, canetas Fine Line, grampeador, régua de alumínio, tudo bem embalado.",
+    "A mochila Sortida Feminina rosa é linda demais! Minha filha ficou encantada com os lápis de cor, marca-texto e estojo combinando.",
+    "Comprei só os 42 itens sem mochila porque já tinha bolsa em casa — por R$ 40,70 saiu muito mais barato que qualquer papelaria aqui da cidade!",
+    "A Flow-C Cinza tem ótima costura e zíper forte, coube todo o material escolar sem apertar. Recomendo demais a Shopping Brasil!"
   ]
 };
 
@@ -3294,7 +3329,8 @@ const CUSTOM_REVIEW_PHOTO_1 = {
   "kit-canetas-brush-2-em-1-dual-pen": "images/loja/canetas-brush-1.jpg",
   "puff-dobravel-3-em-1-colchao-solteiro-bau": "images/loja/puff-3em1-verde.jpg",
   "armario-organizador-canto-dobravel-90-6-niveis": "images/loja/armario-canto-6.jpg",
-  "kit-material-escolar-completo-infantil": "images/loja/kit-escolar-uso.jpg"
+  "kit-material-escolar-completo-infantil": "images/loja/kit-escolar-uso.jpg",
+  "kit-escolar-mochila-completo-43-itens": "images/loja/kit-esc-detalhe-mochila.jpg"
 };
 
 const CUSTOM_REVIEW_PHOTO_2 = {
@@ -3309,7 +3345,8 @@ const CUSTOM_REVIEW_PHOTO_2 = {
   "kit-canetas-brush-2-em-1-dual-pen": "images/loja/canetas-brush-4.jpg",
   "puff-dobravel-3-em-1-colchao-solteiro-bau": "images/loja/puff-3em1-preto-rodinha.jpg",
   "armario-organizador-canto-dobravel-90-6-niveis": "images/loja/armario-canto-9.jpg",
-  "kit-material-escolar-completo-infantil": "images/loja/kit-escolar-azul.jpg"
+  "kit-material-escolar-completo-infantil": "images/loja/kit-escolar-azul.jpg",
+  "kit-escolar-mochila-completo-43-itens": "images/loja/kit-esc-43-sortida-fem.jpg"
 };
 
 function getProductSpecificReviews(prod) {
