@@ -37,6 +37,65 @@ const PRODUCTS = [
   // NOVIDADES - VOLTA ÀS AULAS & QUEIMA DE ESTOQUE
   // ==========================================
   {
+    id: "celular-android-14-69-12gb-512gb-8000mah",
+    title: "Celular Android 14 tela 6.9 polegadas 12GB RAM 512GB ROM câmera IA 28MP bateria 8000mAh 5G duplo SIM slot cartão até 1TB",
+    category: "smartphones",
+    categoryName: "Smartphone e Acessórios",
+    price: 189.00,
+    oldPrice: 4396.00,
+    discount: "-96%",
+    sold: "2.480",
+    rating: 4.9,
+    reviews: 1294,
+    image: "images/loja/android14-laranja.jpg",
+    images: [
+      "images/loja/android14-laranja.jpg",
+      "images/loja/android14-prata.jpg",
+      "images/loja/android14-azul.jpg",
+      "images/loja/android14-cores.jpg",
+      "images/loja/android14-camera.jpg",
+      "images/loja/android14-bateria.jpg",
+      "images/loja/android14-tela.jpg",
+      "images/loja/android14-memoria.jpg",
+      "images/loja/android14-slot.jpg",
+      "images/loja/android14-ilha.jpg",
+      "images/loja/android14-sistema.jpg"
+    ],
+    visualVariantGrid: true,
+    optionLabel: "Cor (3):",
+    colors: [
+      "LARANJA",
+      "PRATA",
+      "AZUL"
+    ],
+    colorImages: {
+      "LARANJA": "images/loja/android14-laranja.jpg",
+      "PRATA": "images/loja/android14-prata.jpg",
+      "AZUL": "images/loja/android14-azul.jpg"
+    },
+    variantPrices: {
+      "LARANJA": 189.00,
+      "PRATA": 189.00,
+      "AZUL": 189.00
+    },
+    variantOldPrices: {
+      "LARANJA": 4396.00,
+      "PRATA": 4396.00,
+      "AZUL": 4396.00
+    },
+    modelBadges: {
+      "LARANJA": "Mais Vendida 🔥",
+      "AZUL": "Destaque"
+    },
+    badge: "📱 12GB + 512GB • Bateria 8000mAh",
+    freeShipping: true,
+    urgency: {
+      viewers: "6.840",
+      stock: "19"
+    },
+    description: "Celular Android 14 com tela gigante de 6.9 polegadas 120Hz, 12GB de RAM e 512GB de armazenamento interno, câmera profissional com IA de 28MP (frontal 8MP), bateria de longa duração 8000mAh com carregamento rápido Type-C, conectividade 5G, Dual SIM e Triple Slot inteligente com entrada para cartão de memória até 1TB!\n\nKIT COMPLETO DE BRINDE INCLUSO NA CAIXA:\n• 1 Aparelho Smartphone 12GB + 512GB (escolha entre LARANJA, PRATA ou AZUL)\n• 1 Capa transparente protetora\n• 1 Película + kit de limpeza\n• 1 Carregador + cabo USB-C\n• 1 Fone de ouvido\n• 1 Chave SIM\n\nDESTAQUES:\n• Ilha Dinâmica com notificações em movimento\n• Tela de alta definição 120Hz com brilho alto\n• Bateria de 8000mAh (até 45h de chamadas)\n• Dual SIM + expansão até 1TB"
+  },
+  {
     id: "caderno-corinthians-neto-10-capa-dura-espiral",
     title: "Caderno Corinthians Neto 10 Capa Dura Espiral Escolar 1, 10, 15 e 20 Matérias",
     category: "escolar",

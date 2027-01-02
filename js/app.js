@@ -1617,6 +1617,7 @@ const CURATED_REC_IDS = [
 ];
 
 const CURATED_NEW_IDS = [
+  "celular-android-14-69-12gb-512gb-8000mah",
   "caderno-corinthians-neto-10-capa-dura-espiral",
   "climatizador-ar-ventisol-35l-clin35pro",
   "caderno-grande-espiral-capa-dura-gamer",
@@ -1697,17 +1698,31 @@ function renderProducts(filterQuery = "") {
   }
 
   // 3. Tab and Sorting logic per user instructions
-  // Padrão ("rec" / "all"): Climatizador em 1º no topo de "Todos", seguido de TODOS os
-  // produtos disponíveis em ordem decrescente de preço (maiores -> menores), e os
-  // esgotados (Natal) sempre no final da lista.
+  // Padrão ("rec" / "all"): no topo de "Todos", o novo Android 14 + sequência de
+  // celulares principais + Climatizador, seguidos de TODOS os produtos disponíveis
+  // em ordem decrescente de preço (maiores -> menores), e os esgotados (Natal) por último.
+  const PINNED_TOP_ALL_IDS = [
+    "celular-android-14-69-12gb-512gb-8000mah",
+    "iphone-18-pro-max",
+    "iphone-17-pro",
+    "iphone-16-rosa",
+    "iphone-15-pro-max",
+    "xiaomi-18-pro-max",
+    "samsung-galaxy-s26-ultra",
+    "climatizador-ar-ventisol-35l-clin35pro"
+  ];
+
   const sortByHighTicketDesc = (a, b) => {
     const aSoldOut = Boolean(a.soldOut);
     const bSoldOut = Boolean(b.soldOut);
     if (aSoldOut !== bSoldOut) return aSoldOut ? 1 : -1;
 
     if (currentCategory === "all" && !filterQuery.trim() && !aSoldOut) {
-      if (a.id === "climatizador-ar-ventisol-35l-clin35pro") return -1;
-      if (b.id === "climatizador-ar-ventisol-35l-clin35pro") return 1;
+      const aPin = PINNED_TOP_ALL_IDS.indexOf(a.id);
+      const bPin = PINNED_TOP_ALL_IDS.indexOf(b.id);
+      if (aPin !== -1 && bPin !== -1) return aPin - bPin;
+      if (aPin !== -1) return -1;
+      if (bPin !== -1) return 1;
     }
 
     const priceDiff = Number(b.price || 0) - Number(a.price || 0);
@@ -3598,6 +3613,13 @@ const PRODUCT_CUSTOM_REVIEWS = {
     "Comprei o de 20 matérias pra faculdade e coube todas as disciplinas do semestre. Chegou super rápido e bem embalado!",
     "Peguei o de 1 matéria por R$ 39,00 para anotações e o acabamento preto com escudo vermelho ao vivo é top demais.",
     "O de 15 matérias por R$ 55,00 foi o melhor custo-benefício pra volta às aulas. Recomendo demais a Shopping Brasil!"
+  ],
+  "celular-android-14-69-12gb-512gb-8000mah": [
+    "Peguei o LARANJA por R$ 189,00 e que celular lindo! Tela 6.9 gigante, bateria 8000mAh dura o dia todo e já veio com capa, película, fone e carregador na caixa.",
+    "Comprei o PRATA e fiquei impressionada com o acabamento e o tamanho da tela. Muito fluido com 12GB de RAM e bastante espaço de 512GB!",
+    "O AZUL é maravilhoso ao vivo! Coloquei dois chips e cartão de memória juntos sem precisar tirar nenhum. Chegou bem antes do prazo.",
+    "Excelente custo-benefício! A Ilha Dinâmica fica bem legal e a câmera com IA tira fotos super nítidas. Recomendo demais a Shopping Brasil!",
+    "Comprei pra minha mãe e ela amou — carregador rápido Type-C e bateria gigante. Valeu cada centavo!"
   ]
 };
 
@@ -3626,7 +3648,8 @@ const CUSTOM_REVIEW_PHOTO_1 = {
   "arranhador-gatos-luxo-2-andares-casinha-sisal": "images/loja/arranhador-gato-pink-review.jpg",
   "caderno-grande-espiral-capa-dura-gamer": "images/loja/caderno-gamer-todos.jpg",
   "climatizador-ar-ventisol-35l-clin35pro": "images/loja/climatizador-ventisol-1.jpg",
-  "caderno-corinthians-neto-10-capa-dura-espiral": "images/loja/caderno-corinthians-verso.jpg"
+  "caderno-corinthians-neto-10-capa-dura-espiral": "images/loja/caderno-corinthians-verso.jpg",
+  "celular-android-14-69-12gb-512gb-8000mah": "images/loja/android14-prata.jpg"
 };
 
 const CUSTOM_REVIEW_PHOTO_2 = {
@@ -3646,7 +3669,8 @@ const CUSTOM_REVIEW_PHOTO_2 = {
   "arranhador-gatos-luxo-2-andares-casinha-sisal": "images/loja/arranhador-azul.jpg",
   "caderno-grande-espiral-capa-dura-gamer": "images/loja/caderno-gamer-interno.jpg",
   "climatizador-ar-ventisol-35l-clin35pro": "images/loja/climatizador-ventisol-3.jpg",
-  "caderno-corinthians-neto-10-capa-dura-espiral": "images/loja/caderno-corinthians-dados.jpg"
+  "caderno-corinthians-neto-10-capa-dura-espiral": "images/loja/caderno-corinthians-dados.jpg",
+  "celular-android-14-69-12gb-512gb-8000mah": "images/loja/android14-azul.jpg"
 };
 
 function getProductSpecificReviews(prod) {
