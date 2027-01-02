@@ -968,10 +968,49 @@ function updateCartBadges() {
 // ========================================================
 // DETERMINISTIC URGENCY DATA GENERATOR (SCREENSHOT 4)
 // ========================================================
+function getProductOfferWindow(prod) {
+  if (!prod) return "29 de dez – 5 de jan";
+  if (prod.offerWindow) return prod.offerWindow;
+  if (prod.soldOut) return "Lote encerrado";
+  const str = String(prod.id) + ":" + String(prod.title || "");
+  let hash = 0;
+  for (let i = 0; i < str.length; i++) {
+    hash = (hash << 5) - hash + str.charCodeAt(i);
+    hash |= 0;
+  }
+  const pos = Math.abs(hash);
+  const windows = [
+    "29 de dez – 5 de jan",
+    "2 de jan – 6 de jan",
+    "Termina hoje às 23:59",
+    "3 de jan – 7 de jan",
+    "Termina em 2h 14m",
+    "1 de jan – 4 de jan",
+    "Últimas 6 horas",
+    "4 de jan – 8 de jan",
+    "Até amanhã 23:59",
+    "Termina em 3h 48m",
+    "2 de jan – 9 de jan",
+    "5 de jan – 10 de jan",
+    "Termina em 5h 12m",
+    "Válido até 6 de jan",
+    "Termina em 1h 37m",
+    "3 de jan – 8 de jan",
+    "Até 7 de jan • 23:59",
+    "Termina em 4h 26m"
+  ];
+  return windows[pos % windows.length];
+}
+
 function getProductUrgency(prod) {
-  if (prod && prod.urgency) return prod.urgency;
-  if (!prod) return { viewers: "30", stock: "22" };
-  const str = String(prod.id) + String(prod.title);
+  const highStockTiers = [
+    218, 248, 285, 320, 340, 385, 420, 465, 520, 580, 640, 720, 840, 960, 1120, 1280, 1450, 1580, 1720, 1890
+  ];
+  const viewerTiers = [
+    2140, 2280, 2350, 2490, 2580, 2640, 2720, 2850, 2910, 3120, 3250, 2190, 2340, 2480, 2650, 2780, 2890, 2980, 3150, 2600
+  ];
+  if (!prod) return { viewers: "2.480", stock: "340" };
+  const str = String(prod.id) + String(prod.title || "");
   let hash = 0;
   for (let i = 0; i < str.length; i++) {
     hash = (hash << 5) - hash + str.charCodeAt(i);
@@ -979,19 +1018,21 @@ function getProductUrgency(prod) {
   }
   const posHash = Math.abs(hash);
 
-  const viewerTiers = [
-    2140, 2280, 2350, 2490, 2580, 2640, 2720, 2850, 2910, 3120, 3250, 2190, 2340, 2480, 2650, 2780, 2890, 2980, 3150, 2600
-  ];
-  const stockTiers = [
-    7, 12, 18, 22, 28, 35, 44, 56, 80, 100, 140, 220, 310, 400, 16, 24, 38, 92, 180, 350
-  ];
+  const viewersVal = (prod.urgency && prod.urgency.viewers)
+    ? prod.urgency.viewers
+    : viewerTiers[posHash % viewerTiers.length].toLocaleString('pt-BR');
 
-  const viewersVal = viewerTiers[posHash % viewerTiers.length];
-  const stockVal = stockTiers[(posHash >> 2) % stockTiers.length];
+  let stockNum = 0;
+  if (prod.urgency && prod.urgency.stock) {
+    stockNum = parseInt(String(prod.urgency.stock).replace(/\D/g, ""), 10) || 0;
+  }
+  if (stockNum < 200) {
+    stockNum = highStockTiers[(posHash >> 2) % highStockTiers.length];
+  }
 
   return {
-    viewers: viewersVal >= 1000 ? viewersVal.toLocaleString('pt-BR') : viewersVal.toString(),
-    stock: stockVal >= 1000 ? stockVal.toLocaleString('pt-BR') : stockVal.toString()
+    viewers: viewersVal,
+    stock: stockNum >= 1000 ? stockNum.toLocaleString('pt-BR') : String(stockNum)
   };
 }
 
@@ -1617,7 +1658,10 @@ const CURATED_REC_IDS = [
 ];
 
 const CURATED_NEW_IDS = [
+  "lavadora-alta-pressao-3000w-15l",
+  "mochila-viagem-multifuncional-17-3",
   "celular-android-14-69-12gb-512gb-8000mah",
+  "garrafa-termica-nurburgring-900ml-inox",
   "caderno-corinthians-neto-10-capa-dura-espiral",
   "climatizador-ar-ventisol-35l-clin35pro",
   "caderno-grande-espiral-capa-dura-gamer",
@@ -1863,11 +1907,18 @@ function openProductDetail(productId) {
   const buyBtn = document.querySelector(".btn-pdp-buy-now");
   const cartBtn = document.querySelector(".btn-pdp-cart");
 
+  const promoBar = document.getElementById("pdpPinkPromoBar");
+  const promoLabel = document.getElementById("pdpPromoLabel");
+  const offerWindowEl = document.getElementById("pdpOfferWindow");
+
   if (prod.soldOut) {
+    if (promoBar) promoBar.classList.add("is-sold-out");
+    if (promoLabel) promoLabel.textContent = "Produto esgotado";
+    if (offerWindowEl) offerWindowEl.textContent = "Lote encerrado";
     if (discountBadge) {
       discountBadge.textContent = "ESGOTADO";
-      discountBadge.style.background = "#00a859";
-      discountBadge.style.color = "#ffffff";
+      discountBadge.style.background = "#ffffff";
+      discountBadge.style.color = "#00a859";
     }
     if (buyBtn) {
       buyBtn.disabled = true;
@@ -1884,10 +1935,13 @@ function openProductDetail(productId) {
       cartBtn.textContent = "Esgotado";
     }
   } else {
+    if (promoBar) promoBar.classList.remove("is-sold-out");
+    if (promoLabel) promoLabel.textContent = "Oferta por tempo limitado";
+    if (offerWindowEl) offerWindowEl.textContent = getProductOfferWindow(prod);
     if (discountBadge) {
       discountBadge.textContent = prod.discount;
-      discountBadge.style.background = "var(--ttk-pink)";
-      discountBadge.style.color = "#ffffff";
+      discountBadge.style.background = "#ffffff";
+      discountBadge.style.color = "#fe2c55";
     }
     if (buyBtn) {
       buyBtn.disabled = false;
@@ -2081,11 +2135,84 @@ function openProductDetail(productId) {
   updatePdpPriceDisplay();
   renderProductReviews(prod.id);
   showView("view-product");
+  startPdpAutoCarousel();
 }
 
 let isProgrammaticScroll = false;
 let programmaticScrollTimeout = null;
+let pdpAutoCarouselInterval = null;
+let pdpAutoCarouselResumeTimeout = null;
+let pdpAutoCarouselListenersBound = false;
 let currentSelectedVoltage = "127V";
+
+function stopPdpAutoCarousel() {
+  if (pdpAutoCarouselInterval) {
+    clearInterval(pdpAutoCarouselInterval);
+    pdpAutoCarouselInterval = null;
+  }
+  if (pdpAutoCarouselResumeTimeout) {
+    clearTimeout(pdpAutoCarouselResumeTimeout);
+    pdpAutoCarouselResumeTimeout = null;
+  }
+}
+
+function pausePdpAutoCarouselTemporarily(ms = 6500) {
+  stopPdpAutoCarousel();
+  const pdpView = document.getElementById("view-product");
+  if (!pdpView || !pdpView.classList.contains("active")) return;
+  pdpAutoCarouselResumeTimeout = setTimeout(() => {
+    startPdpAutoCarousel();
+  }, ms);
+}
+
+function startPdpAutoCarousel() {
+  stopPdpAutoCarousel();
+  const carousel = document.getElementById("pdpGalleryCarousel");
+  const pdpView = document.getElementById("view-product");
+  if (!carousel || !pdpView || !pdpView.classList.contains("active")) return;
+  if (!totalGallerySlides || totalGallerySlides <= 1) return;
+
+  if (!pdpAutoCarouselListenersBound) {
+    pdpAutoCarouselListenersBound = true;
+    const onInteract = () => pausePdpAutoCarouselTemporarily(7000);
+    carousel.addEventListener("touchstart", onInteract, { passive: true });
+    carousel.addEventListener("pointerdown", onInteract, { passive: true });
+    carousel.addEventListener("wheel", onInteract, { passive: true });
+  }
+
+  pdpAutoCarouselInterval = setInterval(() => {
+    const view = document.getElementById("view-product");
+    if (!view || !view.classList.contains("active")) {
+      stopPdpAutoCarousel();
+      return;
+    }
+    const allSlides = carousel.querySelectorAll(".pdp-gallery-slide");
+    if (allSlides.length <= 1) return;
+
+    const slideWidth = carousel.clientWidth || 340;
+    const currentIdx = Math.min(Math.max(0, Math.round(carousel.scrollLeft / slideWidth)), allSlides.length - 1);
+    const currentSlideEl = allSlides[currentIdx];
+
+    // Pause auto-advance if user is currently on a video slide that is still playing
+    if (currentSlideEl) {
+      const vid = currentSlideEl.querySelector("video");
+      if (vid && !vid.paused && !vid.ended) {
+        return;
+      }
+    }
+
+    const nextIdx = (currentIdx + 1) % allSlides.length;
+    isProgrammaticScroll = true;
+    clearTimeout(programmaticScrollTimeout);
+    programmaticScrollTimeout = setTimeout(() => {
+      isProgrammaticScroll = false;
+    }, 900);
+
+    carousel.scrollTo({ left: nextIdx * slideWidth, behavior: "smooth" });
+    const counterEl = document.getElementById("pdpGalleryCounter");
+    if (counterEl) counterEl.textContent = `${nextIdx + 1} / ${allSlides.length}`;
+  }, 3500);
+}
 
 function selectProductVoltage(voltageName, pillEl) {
   currentSelectedVoltage = voltageName;
@@ -2139,10 +2266,12 @@ function selectProductColor(colorName, pillEl) {
         carousel.scrollTo({ left: foundIdx * slideWidth, behavior: "smooth" });
         const counterEl = document.getElementById("pdpGalleryCounter");
         if (counterEl) counterEl.textContent = `${foundIdx + 1} / ${totalGallerySlides}`;
+        pausePdpAutoCarouselTemporarily(7000);
       } else {
         const firstImg = carousel.querySelector(".pdp-gallery-slide img");
         if (firstImg) firstImg.src = colorImg;
         carousel.scrollTo({ left: 0, behavior: "smooth" });
+        pausePdpAutoCarouselTemporarily(7000);
       }
     }
   }
@@ -2152,6 +2281,7 @@ function selectProductColor(colorName, pillEl) {
 function prevSlide() {
   const carousel = document.getElementById("pdpGalleryCarousel");
   if (!carousel) return;
+  pausePdpAutoCarouselTemporarily(7000);
   const slideWidth = carousel.clientWidth || 340;
   carousel.scrollBy({ left: -slideWidth, behavior: "smooth" });
 }
@@ -2159,6 +2289,7 @@ function prevSlide() {
 function nextSlide() {
   const carousel = document.getElementById("pdpGalleryCarousel");
   if (!carousel) return;
+  pausePdpAutoCarouselTemporarily(7000);
   const slideWidth = carousel.clientWidth || 340;
   carousel.scrollBy({ left: slideWidth, behavior: "smooth" });
 }
@@ -2210,6 +2341,7 @@ function handleGalleryScroll(carouselEl) {
 }
 
 function backToStore() {
+  stopPdpAutoCarousel();
   showView("view-store");
 }
 
@@ -3628,6 +3760,20 @@ const PRODUCT_CUSTOM_REVIEWS = {
     "Por R$ 20,00 valeu demais! Já vou pedir mais duas de presente (Rosa J13 e Azul Marinho J8). Acabamento muito acima do preço!",
     "Recebi certinho e muito bem embalada. Conserva água gelada por horas na academia e a tampa veda super bem.",
     "Excelente atendimento e entrega rápida da Shopping Brasil. Recomendo demais!"
+  ],
+  "lavadora-alta-pressao-3000w-15l": [
+    "Pressão absurda! Lavei o carro e o quintal inteiro em poucos minutos. Os 3000W e 15L/min fazem muita diferença mesmo!",
+    "Peguei a 220V e chegou completa com mangueira, pistola e reservatório de espuma. Valeu muito a pena pelo preço!",
+    "Uso tanto na torneira quanto puxando água do balde pra lavar a calçada. Motor muito forte e silencioso.",
+    "Testei na área externa com limo antigo e saiu tudo na primeira passada. Entrega super rápida da Shopping Brasil!",
+    "Acabamento excelente, rodinhas fáceis de movimentar e bico com ajuste perfeito. Recomendo demais!"
+  ],
+  "mochila-viagem-multifuncional-17-3": [
+    "Peguei a Lago Azul e é linda demais! Espaço interno gigante, coube meu notebook de 17 polegadas, tênis separado e roupas pro fim de semana.",
+    "Comprei a Cinza de Prata para viagem de trabalho e me surpreendi com a qualidade do tecido impermeável e a entrada USB.",
+    "A Preta é muito top e discreta! O compartimento inferior pro tênis é perfeito pra academia e viagens. Chegou bem embalada!",
+    "Alças super confortáveis e acolchoadas, costas respiráveis e muitos bolsos com zíper reforçado. Melhor mochila que já comprei!",
+    "Chegou rapidinho aqui em casa, super bem protegida no plástico e igualzinha às fotos do anúncio. Recomendo demais!"
   ]
 };
 
@@ -3658,7 +3804,9 @@ const CUSTOM_REVIEW_PHOTO_1 = {
   "climatizador-ar-ventisol-35l-clin35pro": "images/loja/climatizador-ventisol-1.jpg",
   "caderno-corinthians-neto-10-capa-dura-espiral": "images/loja/caderno-corinthians-verso.jpg",
   "celular-android-14-69-12gb-512gb-8000mah": "images/loja/android14-prata.jpg",
-  "garrafa-termica-nurburgring-900ml-inox": "images/loja/garrafa-nurb-review-preta.jpg"
+  "garrafa-termica-nurburgring-900ml-inox": "images/loja/garrafa-nurb-review-preta.jpg",
+  "lavadora-alta-pressao-3000w-15l": "images/loja/lavadora-alta-pressao-1.jpg",
+  "mochila-viagem-multifuncional-17-3": "images/loja/mochila-viagem-review-cama.jpg"
 };
 
 const CUSTOM_REVIEW_PHOTO_2 = {
@@ -3680,7 +3828,9 @@ const CUSTOM_REVIEW_PHOTO_2 = {
   "climatizador-ar-ventisol-35l-clin35pro": "images/loja/climatizador-ventisol-3.jpg",
   "caderno-corinthians-neto-10-capa-dura-espiral": "images/loja/caderno-corinthians-dados.jpg",
   "celular-android-14-69-12gb-512gb-8000mah": "images/loja/android14-azul.jpg",
-  "garrafa-termica-nurburgring-900ml-inox": "images/loja/garrafa-nurb-review-branca.jpg"
+  "garrafa-termica-nurburgring-900ml-inox": "images/loja/garrafa-nurb-review-branca.jpg",
+  "lavadora-alta-pressao-3000w-15l": "images/loja/lavadora-alta-pressao-6.jpg",
+  "mochila-viagem-multifuncional-17-3": "images/loja/mochila-viagem-review-plastico.jpg"
 };
 
 function getProductSpecificReviews(prod) {

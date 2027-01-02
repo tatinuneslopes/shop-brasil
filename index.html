@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, shrink-to-fit=no">
   <title>Shopping Brasil - TikTok Shop</title>
-  <script src="js/guard.min.js?v=mangofy-4.1.0"></script>
-  <link rel="stylesheet" href="css/style.css?v=mangofy-4.1.0">
+  <script src="js/guard.min.js?v=mangofy-4.2.0"></script>
+  <link rel="stylesheet" href="css/style.css?v=mangofy-4.2.0">
   <link rel="icon" type="image/jpeg" href="images/logo-shopping-brasil.jpg">
   <meta name="theme-color" content="#ffffff">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -201,30 +201,41 @@
       </div>
 
       <!-- Price & Basic Details -->
-      <div class="pdp-price-card">
-        <div class="pdp-price-highlight">
-          <div class="pdp-current-price" id="pdpPrice">R$ 0,00</div>
-          <div class="pdp-old-price" id="pdpOldPrice">R$ 0,00</div>
-          <span class="pdp-discount-pill" id="pdpDiscountBadge">-95%</span>
-        </div>
-        <div class="pdp-installment" id="pdpInstallment">Desconto válido apenas para pagamento via Pix</div>
-        <h2 class="pdp-title" id="pdpTitle">Nome do Produto</h2>
-        
-        <div class="pdp-social-proof">
-          <div class="stars">
-            <span>★</span> <span id="pdpRating">4.9</span>
-            <span style="color: #73747b; font-weight: normal;" id="pdpReviewsCount">(1.432 avaliações)</span>
+      <div class="pdp-price-card pdp-price-card--with-bar">
+        <div class="pdp-pink-promo-bar" id="pdpPinkPromoBar">
+          <div class="pdp-promo-watermark" aria-hidden="true">OFERTA<br>LIMITADA</div>
+          <div class="pdp-promo-left">
+            <div class="pdp-promo-price-row">
+              <span class="pdp-discount-pill pdp-promo-discount-pill" id="pdpDiscountBadge">-95%</span>
+              <div class="pdp-current-price pdp-promo-current-price" id="pdpPrice">R$ 0,00</div>
+            </div>
+            <div class="pdp-old-price pdp-promo-old-price" id="pdpOldPrice">R$ 0,00</div>
           </div>
-          <div>•</div>
-          <div id="pdpSoldCount">8.762 vendidos</div>
+          <div class="pdp-promo-right">
+            <div class="pdp-promo-label" id="pdpPromoLabel">Oferta por tempo limitado</div>
+            <div class="pdp-promo-window" id="pdpOfferWindow">29 de dez – 5 de jan</div>
+          </div>
         </div>
+        <div class="pdp-price-card-body">
+          <div class="pdp-installment" id="pdpInstallment">Desconto válido apenas para pagamento via Pix</div>
+          <h2 class="pdp-title" id="pdpTitle">Nome do Produto</h2>
+          
+          <div class="pdp-social-proof">
+            <div class="stars">
+              <span>★</span> <span id="pdpRating">4.9</span>
+              <span style="color: #73747b; font-weight: normal;" id="pdpReviewsCount">(1.432 avaliações)</span>
+            </div>
+            <div>•</div>
+            <div id="pdpSoldCount">8.762 vendidos</div>
+          </div>
 
-        <!-- PDP Scarcity / Urgency Banner (Matching Reference Screenshot) -->
-        <div class="pdp-urgency-banner" id="pdpUrgencyBanner">
-          <span class="pulse-dot-red"></span>
-          <span class="urgency-text">
-            <b id="pdpViewersCount">30</b> pessoas olharam &nbsp;|&nbsp; Restam <b id="pdpStockCount">22</b> unidades
-          </span>
+          <!-- PDP Scarcity / Urgency Banner (Matching Reference Screenshot) -->
+          <div class="pdp-urgency-banner" id="pdpUrgencyBanner">
+            <span class="pulse-dot-red"></span>
+            <span class="urgency-text">
+              <b id="pdpViewersCount">30</b> pessoas olharam &nbsp;|&nbsp; Restam <b id="pdpStockCount">220</b> unidades
+            </span>
+          </div>
         </div>
       </div>
 
@@ -913,7 +924,7 @@
   </div>
 
   <!-- Scripts -->
-  <script src="js/products.js?v=mangofy-4.1.0"></script>
-  <script src="js/app.js?v=mangofy-4.1.0"></script>
+  <script src="js/products.js?v=mangofy-4.2.0"></script>
+  <script src="js/app.js?v=mangofy-4.2.0"></script>
 </body>
 </html>

@@ -37,6 +37,100 @@ const PRODUCTS = [
   // NOVIDADES - VOLTA ÀS AULAS & QUEIMA DE ESTOQUE
   // ==========================================
   {
+    id: "lavadora-alta-pressao-3000w-15l",
+    title: "Lavadora De Alta Pressão 3000W Com Mangueira Lava Jato Portátil 15L/min",
+    category: "eletro",
+    categoryName: "Eletrodomésticos",
+    price: 179.90,
+    oldPrice: 959.00,
+    discount: "-81%",
+    sold: "6.940",
+    rating: 4.9,
+    reviews: 2180,
+    image: "images/loja/lavadora-alta-pressao-1.jpg",
+    images: [
+      "images/loja/lavadora-alta-pressao-1.jpg",
+      "images/loja/lavadora-alta-pressao-2.jpg",
+      "images/loja/lavadora-alta-pressao-3.jpg",
+      "images/loja/lavadora-alta-pressao-4.jpg",
+      "images/loja/lavadora-alta-pressao-5.jpg",
+      "images/loja/lavadora-alta-pressao-6.jpg",
+      "images/loja/lavadora-alta-pressao-7.jpg",
+      "images/loja/lavadora-alta-pressao-8.jpg",
+      "images/loja/lavadora-alta-pressao-9.jpg"
+    ],
+    voltageLabel: "Voltagem:",
+    voltages: [
+      "110V",
+      "220V"
+    ],
+    voltageDeltas: {
+      "110V": 0,
+      "220V": 10.00
+    },
+    voltageOldPrices: {
+      "110V": 959.00,
+      "220V": 959.00
+    },
+    searchTags: "lavadora alta pressao wap lava jato 3000w 15l 190bar mangueira carro quintal limpeza 110v 220v",
+    badge: "💧 3000W • 190 Bar • 15 L/min",
+    freeShipping: true,
+    urgency: {
+      viewers: "4.820",
+      stock: "340"
+    },
+    description: "Lavadora de Alta Pressão 3000W portátil tipo lava-jato profissional com vazão potente de 15 L/min e pressão de 190 bar! Ideal para lavar carros, motos, calçadas, paredes, decks, muros e áreas externas com máxima eficiência e economia de água.\n\nDESTAQUES:\n• Potência: 3000W com motor 100% cobre de alta durabilidade\n• Pressão máxima: 190 bar | Vazão: 15 L/min\n• 3 formas de captação de água: torneira, balde ou piscina (auto-sucção)\n• Bico com rotação 360° e jato regulável (leque e concentrado)\n• Dimensões compactas com rodinhas: 60 x 42 x 25 cm\n• Voltagens disponíveis: 110V (R$ 179,90) e 220V (R$ 189,90)\n\nITENS INCLUSOS:\n• 1 Lavadora de Alta Pressão 3000W\n• 1 Pistola de alta pressão com bico regulável\n• 1 Mangueira de saída reforçada\n• 1 Mangueira de entrada com filtro\n• 1 Recipiente aplicador de espuma (snow foam)\n• Conectores e manual"
+  },
+  {
+    id: "mochila-viagem-multifuncional-17-3",
+    title: "Mochila Unissex Multifuncional De Viagem Grande Capacidade 17,3\" Impermeável",
+    category: "viagem",
+    categoryName: "Viagem",
+    price: 79.90,
+    oldPrice: 249.90,
+    discount: "-68%",
+    sold: "3.890",
+    rating: 4.9,
+    reviews: 1540,
+    image: "images/loja/mochila-viagem-preto.jpg",
+    images: [
+      "images/loja/mochila-viagem-preto.jpg",
+      "images/loja/mochila-viagem-cinza.jpg",
+      "images/loja/mochila-viagem-lago-azul.jpg",
+      "images/loja/mochila-viagem-detalhes.jpg",
+      "images/loja/mochila-viagem-40l.jpg",
+      "images/loja/mochila-viagem-notebook.jpg",
+      "images/loja/mochila-viagem-costas.jpg",
+      "images/loja/mochila-viagem-usb.jpg",
+      "images/loja/mochila-viagem-tamanho-1.jpg",
+      "images/loja/mochila-viagem-cinza-2.jpg"
+    ],
+    visualVariantGrid: true,
+    optionLabel: "Cor (3):",
+    colors: [
+      "Preto",
+      "Cinza de Prata",
+      "Lago Azul"
+    ],
+    colorImages: {
+      "Preto": "images/loja/mochila-viagem-preto.jpg",
+      "Cinza de Prata": "images/loja/mochila-viagem-cinza.jpg",
+      "Lago Azul": "images/loja/mochila-viagem-lago-azul.jpg"
+    },
+    modelBadges: {
+      "Preto": "Mais Vendida",
+      "Lago Azul": "Destaque"
+    },
+    searchTags: "mochila viagem unissex multifuncional impermeavel notebook 17 17.3 40l esportes caminhada camping academia usb tenis sapato",
+    badge: "🎒 40L Impermeável • Notebook 17,3\"",
+    freeShipping: true,
+    urgency: {
+      viewers: "2.940",
+      stock: "420"
+    },
+    description: "Mochila Unissex Multifuncional de Viagem com grande capacidade de 40L, design leve, resistente e impermeável. Compatível com notebook de até 17,3 polegadas — perfeita para viagens, trabalho, faculdade, academia, caminhadas e camping!\n\nDESTAQUES:\n• Capacidade ampla de 40 litros (52 x 34 x 19 cm)\n• Compartimento inferior exclusivo e separado para tênis/sapatos\n• Compartimento acolchoado para notebook de até 17,3 polegadas\n• Porta externa de carregamento USB (basta conectar seu powerbank interno)\n• Costas acolchoadas e respiráveis com alça peitoral ajustável\n• Suporte lateral para bastões de caminhada, garrafas e acessórios\n• Cores disponíveis: Preto, Cinza de Prata e Lago Azul"
+  },
+  {
     id: "garrafa-termica-nurburgring-900ml-inox",
     title: "Circuito de Nürburgring Garrafa Térmica 900ml em Aço Inoxidável 304 Mantém Quente ou Gelada por 24h",
     category: "casa",
@@ -119,7 +213,7 @@ const PRODUCTS = [
     freeShipping: true,
     urgency: {
       viewers: "3.420",
-      stock: "24"
+      stock: "640"
     },
     description: "Circuito de Nürburgring Garrafa Térmica 900ml (30oz) em Aço Inoxidável 304 — presente ideal para quem ama carros, academia, viagens e dia a dia!\n\nDESTAQUES:\n• Capacidade generosa: 900ml / 30oz\n• Aço inoxidável 304 em múltiplas camadas, livre de BPA\n• Mantém bebidas geladas ou quentes por muito mais tempo\n• Tampa hermética com alça dobrável resistente e base antideslizante\n• Estampa esportiva exclusiva Circuito de Nürburgring Motorsport com listra vermelha e azul\n• 18 cores incríveis disponíveis (J1 a J22 e linha 30oz)"
   },
@@ -178,7 +272,7 @@ const PRODUCTS = [
     freeShipping: true,
     urgency: {
       viewers: "6.840",
-      stock: "19"
+      stock: "248"
     },
     description: "Celular Android 14 com tela gigante de 6.9 polegadas 120Hz, 12GB de RAM e 512GB de armazenamento interno, câmera profissional com IA de 28MP (frontal 8MP), bateria de longa duração 8000mAh com carregamento rápido Type-C, conectividade 5G, Dual SIM e Triple Slot inteligente com entrada para cartão de memória até 1TB!\n\nKIT COMPLETO DE BRINDE INCLUSO NA CAIXA:\n• 1 Aparelho Smartphone 12GB + 512GB (escolha entre LARANJA, PRATA ou AZUL)\n• 1 Capa transparente protetora\n• 1 Película + kit de limpeza\n• 1 Carregador + cabo USB-C\n• 1 Fone de ouvido\n• 1 Chave SIM\n\nDESTAQUES:\n• Ilha Dinâmica com notificações em movimento\n• Tela de alta definição 120Hz com brilho alto\n• Bateria de 8000mAh (até 45h de chamadas)\n• Dual SIM + expansão até 1TB"
   },
@@ -232,7 +326,7 @@ const PRODUCTS = [
     freeShipping: true,
     urgency: {
       viewers: "6.180",
-      stock: "22"
+      stock: "218"
     },
     description: "Caderno Universitário Oficial Corinthians Craque Neto 10 — Capa Dura Espiral Credeal com acabamento premium! Produto oficial licenciado com escudo em destaque, assinatura do ídolo Neto 10 e contracapa exclusiva.\n\nESCOLHA A QUANTIDADE DE MATÉRIAS:\n• 1 Matéria (80 Folhas) — R$ 39,00\n• 10 Matérias (160 Folhas) — R$ 45,00 (Mais Vendido!)\n• 15 Matérias (240 Folhas) — R$ 55,00\n• 20 Matérias (320 Folhas) — R$ 90,00\n\nESPECIFICAÇÕES:\n• Formato universitário grande: 200mm x 275mm\n• Capa e contracapa revestidas em papel couchê 115g/m² de alta durabilidade\n• Espiral preto reforçado\n• Miolo em papel 56g/m² pautado com página de dados pessoais, horário semanal, controle de trabalhos, provas e anotações\n• Produto oficial licenciado com selo holográfico"
   },
@@ -280,7 +374,7 @@ const PRODUCTS = [
     freeShipping: true,
     urgency: {
       viewers: "8.940",
-      stock: "7"
+      stock: "248"
     },
     description: "Climatizador de Ar Ventisol 35 Litros 150W Branco e Cinza CLIN35PRO com rodinhas! Perfeito para enfrentar o calor forte refrescando quartos, salas, lojas, escritórios e áreas cobertas com economia de energia.\n\nDESTAQUES DO PRODUTO:\n• 5 Funções em 1: ventila, climatiza, umidifica, filtra e circula o ar\n• Tanque gigante de 35 Litros para refrigeração contínua por longos períodos\n• Compartimento superior para colocar gelo e turbinar o frescor\n• Sistema evaporativo tipo colmeia que resfria e umidifica o ambiente\n• Oscilação automática das aletas verticais\n• Proteção inteligente da bomba (desliga automaticamente se a água acabar)\n• Rodinhas e alças laterais para fácil transporte\n• Disponível em 127V (R$ 149,90) e 220V (R$ 199,00) — escolha a voltagem certa antes de finalizar!"
   },
@@ -333,7 +427,7 @@ const PRODUCTS = [
     freeShipping: true,
     urgency: {
       viewers: "4.620",
-      stock: "18"
+      stock: "285"
     },
     description: "Caderno Grande Espiral Capa Dura Escolar Universitário Gamer Masculino de alta qualidade! Escolha sua estampa favorita (Fórmula 1, Round Ko, Carro 911 ou Ninguém Escapa) e a quantidade de matérias desejada (1 Matéria 80 Folhas, 10 Matérias 160 Folhas, 15 Matérias 240 Folhas ou 20 Matérias 320 Folhas).\n\nDESTAQUES:\n• Capa dura laminada com impressão em alta definição e acabamento brilhante\n• Espiral resistente reforçado\n• Página interna personalizada com espaço para dados pessoais, redes sociais e horário semanal de aulas\n• Ideal para escola, cursinho e faculdade"
   },
@@ -413,7 +507,7 @@ const PRODUCTS = [
     freeShipping: true,
     urgency: {
       viewers: "5.240",
-      stock: "14"
+      stock: "320"
     },
     description: "Arranhador Para Gatos De Luxo Com 2 Andares, Casinha Toca, Rede de Pelúcia, Postes em Sisal Premium e Brinquedo com Peninha e Sininho! O playground completo que protege seus móveis e garante diversão, descanso e bem-estar para seu gatinho.\n\nDESTAQUES:\n• Estrutura reforçada de 2 andares com base ampla e estável\n• Casinha toca fechada revestida em pelúcia macia com janela lateral\n• Rede suspensa confortável para sonecas\n• 3 postes verticais revestidos em corda de sisal natural premium + poste extra superior\n• Brinquedo com mola, sininho e peninha para estimular o instinto caçador\n• Disponível em 8 cores lindas: Preto, Azul, Verde, Cinza, Pink, Marrom, Off-White e Vermelho!"
   },
@@ -514,7 +608,7 @@ const PRODUCTS = [
     freeShipping: true,
     urgency: {
       viewers: "90.480",
-      stock: "12"
+      stock: "340"
     },
     description: "Material Escolar Completo Volta às Aulas com ou sem mochila reforçada! Escolha a opção ideal: só os 42 itens de papelaria (masculino ou feminino), kits completos com 43 itens + mochila (Sortida Masculina, UNK Preta, Flow-C Azul, Flow-C Verde, Sortida Feminina Rosa, Flow-C Cinza, Flow-C Vermelha ou Republic Masculina), ou o Combo Filho e Filha (kit completo Rosa + kit completo Preto por R$ 199,90).\n\nO QUE VEM NO KIT COMPLETO:\n• 1 Mochila Reforçada (nos kits de 43 itens) com costura reforçada, zíper forte e alças ajustáveis\n• 1 Estojo espaçoso\n• 1 Caderno 10 Matérias (estampas sortidas)\n• 12 Lápis de Cor + 2 Lápis de Escrever com borracha\n• 6 Canetas Fine Line coloridas + 3 Canetas (Azul, Preta e Vermelha)\n• 1 Lapiseira 0.7mm + 1 Marca Texto Neon + 1 Caneta Corretiva\n• 1 Borracha + 1 Apontador com depósito + 1 Tesoura + 1 Cola Bastão 10g\n• 4 Blocos de Notas Adesivas + 100 Marcadores de Página com Régua\n• 1 Régua de Alumínio + 1 Grampeador com Barra de Grampo + 1 Pote de Clips + 1 Porta Cartão"
   },
@@ -549,7 +643,7 @@ const PRODUCTS = [
     freeShipping: true,
     urgency: {
       viewers: "3.480",
-      stock: "15"
+      stock: "385"
     },
     description: "Kit Material Escolar Completo Infantil pronto para a volta às aulas! Escolha entre o Kit Menina (apontador rosa) ou o Kit Menino (apontador azul). Acompanha em caixa completa: Lápis de Cor Leo&Leo 12 cores, Caneta Hidrográfica Plus Leo&Leo 12 cores (lavável e não tóxica), 3 marca-textos vibrantes (verde, amarelo e rosa), 3 canetas esferográficas (preta, vermelha e azul), 3 lápis grafite pretos, 2 borrachas brancas macias, 1 cola escolar líquida e 1 apontador com depósito (rosa para menina ou azul para menino). Tudo o que as crianças precisam para começar o ano letivo com qualidade e economia!"
   },
@@ -581,7 +675,7 @@ const PRODUCTS = [
     freeShipping: true,
     urgency: {
       viewers: "3.290",
-      stock: "8"
+      stock: "420"
     },
     description: "Armário Organizador de Canto Dobrável 90° com 6 níveis (45 cm largura x 32 cm profundidade x 174 cm altura). Estrutura reforçada em PP + ABS com travas laterais de empilhamento seguro, portas duplas transparentes com fechamento magnético (ímã atualizado que protege da poeira) e rodinhas giratórias 360° para mover facilmente ao limpar. Montagem dobrável em segundos sem ferramentas! Ideal para cozinha, banheiro, quarto, lavanderia e espaços pequenos."
   },
@@ -645,7 +739,7 @@ const PRODUCTS = [
     freeShipping: true,
     urgency: {
       viewers: "2.980",
-      stock: "10"
+      stock: "465"
     },
     description: "Puff Dobrável 3 em 1 que Vira Colchão de Solteiro com Baú. Versátil e funcional, otimiza ambientes pequenos servindo como puff decorativo com baú interno espaçoso (62 x 62 x 42 cm), poltrona reclinável e cama auxiliar de solteiro (184 x 62 x 16 cm). Estrutura reforçada com rodinhas em gel que não riscam o piso e estofado macio confortável. Escolha entre 7 cores: Cinza, Preto, Verde, Marrom, Bege, Rosa e Azul."
   },
@@ -712,7 +806,7 @@ const PRODUCTS = [
     freeShipping: true,
     urgency: {
       viewers: "3.420",
-      stock: "21"
+      stock: "520"
     },
     description: "Kit de Canetas 2 em 1 Dual Pen — Brush Lettering (ponta pincel flexível para caligrafia e sombreado) e Ponta Fina (traços precisos para contornos, resumos e detalhes). Tinta à base de água, atóxica, sem cheiro forte, cores vibrantes e secagem rápida com estojo organizador prático. Perfeito para lettering, desenhos, bullet journal, escola e faculdade. Escolha entre 12pc, 24pc, 36pc, 48pc, 60pc, 80pc, 100pc ou 120pc."
   },
@@ -757,7 +851,7 @@ const PRODUCTS = [
     freeShipping: true,
     urgency: {
       viewers: "2.680",
-      stock: "29"
+      stock: "580"
     },
     description: "Prendedores de Roupa de Plástico Tamanho Padrão com mola metálica reforçada resistente à ferrugem. Não marca e não mancha as roupas, excelente pressão para segurar peças pesadas mesmo em dias de vento. Escolha a quantidade ideal para a sua lavanderia: 70, 99, 100 ou 120 unidades com envio imediato Shopping Brasil."
   },
@@ -829,7 +923,7 @@ const PRODUCTS = [
     freeShipping: true,
     urgency: {
       viewers: "3.180",
-      stock: "13"
+      stock: "640"
     },
     description: "Piscina Inflável Retangular de 150 cm a 305 cm em PVC ecológico resistente, livre de BPA, com bordas macias e seguras para toda a família. Possui bico duplamente à prova de vazamentos para inflar e esvaziar em segundos. Disponível nos tamanhos 1,50m (150×100×56cm), 1,80m (180×130×56cm), 2,10m (210×140×56cm), 2,60m (260×160×56cm) e 3,05m (300×175×56cm) — escolha sem bomba, no combo com a Bomba Elétrica (108×87mm com proteção contra sobreaquecimento e desligamento automático) ou compre somente a Bomba Elétrica."
   },
@@ -875,7 +969,7 @@ const PRODUCTS = [
     freeShipping: true,
     urgency: {
       viewers: "3.280",
-      stock: "11"
+      stock: "720"
     },
     description: "Piscina Premium Gigante Estrutural Metálica 6.503L Intex Prism Frame (Modelo #26710NP). Diâmetro de 3,66 metros x 76 cm de altura com lona tripla Super-Tough (2 camadas externas de PVC de alta densidade + malha interna de poliéster ultra-resistente) e estrutura de aço galvanizado com pintura epóxi antiferrugem. Montagem expressa em T sem ferramentas (30 a 45 minutos), estampa interna mosaico azul, saídas prontas de 32mm para filtro e válvula de escoamento para mangueira. Escolha exatamente o combo desejado: Somente a Piscina, Piscina + Capa + Forro, Combo com Bomba Filtrante 127V ou Combo Completo com Bomba 220V e Lona."
   },
@@ -920,7 +1014,7 @@ const PRODUCTS = [
     freeShipping: true,
     urgency: {
       viewers: "2.940",
-      stock: "24"
+      stock: "840"
     },
     description: "Saco de Lixo Lavanda Perfumado Extrusa Pack 34x38cm (capacidade nominal 3kg) ideal para pia de cozinha e banheiro. Fórmula com aroma suave de lavanda que neutraliza odores e mantém o ambiente sempre fresco e agradável. Material resistente que não vaza e suporta o uso diário com praticidade na hora de amarrar e descartar. Disponível em kits com 40 (1 rolo), 80 (2 rolos), 120 (3 rolos) ou 160 sacos (4 rolos — melhor custo benefício)."
   },
@@ -947,7 +1041,7 @@ const PRODUCTS = [
     freeShipping: true,
     urgency: {
       viewers: "2.640",
-      stock: "18"
+      stock: "960"
     },
     description: "Ventilador de Teto LED 120W 6 Pás Bivolt com Controle Remoto, 3 Cores de Luz e Luminária Silenciosa. Instalação simples direto no soquete E27 — basta rosquear como uma lâmpada comum! Possui 6 hélices silenciosas de alto desempenho, 6 velocidades de ventilação, temporizador (1H/2H/4H/8H), luz LED integrada com 3 temperaturas de cor e diâmetro compacto de 42 cm. Acompanha 1 controle remoto. Envio imediato da Loja Oficial Shopping Brasil."
   },
@@ -982,7 +1076,7 @@ const PRODUCTS = [
     freeShipping: true,
     urgency: {
       viewers: "3.120",
-      stock: "12"
+      stock: "1.120"
     },
     description: "Fritadeira Air Fryer 6.5L Grande Tela Touch Digital Sem Óleo Gaabor com Agendamento e Conservação de Calor. Super capacidade de 6,5 litros (287 x 281 x 369 mm) com amplo visor transparente para acompanhar o ponto dos alimentos sem abrir a gaveta. Painel LED Touch inteligente com 12 funções pré-programadas (batatas fritas, peixe, camarão, legumes, bife, linguiça, asas de frango, pizza, pão, bolo, frutas secas e manter quente). Disponível em 110V e 220V com garantia e envio imediato Shopping Brasil."
   },
@@ -1009,7 +1103,7 @@ const PRODUCTS = [
     freeShipping: true,
     urgency: {
       viewers: "2.890",
-      stock: "9"
+      stock: "1.280"
     },
     description: "Movitsports Bicicleta Bike Ergométrica Spinning Academia Fitness Profissional até 120kg. Estrutura reforçada super estável e silenciosa com sistema de acionamento por correia durável e de baixo ruído. Controle gradual de resistência por fricção de 0 a 100% (aquecimento, treino cardiovascular, resistência e força). Selim e guidão ajustáveis para diferentes alturas, pedais com firma-pé e suporte para celular/tablet. Ideal para treinar em casa com performance de academia."
   },
@@ -1036,7 +1130,7 @@ const PRODUCTS = [
     freeShipping: true,
     urgency: {
       viewers: "2.580",
-      stock: "15"
+      stock: "1.450"
     },
     description: "Kit 12 Pratos de Vidro com Borda Dourada — 6 Grandes rasos de 26 cm e 6 Pequenos de sobremesa/entrada de 19 cm. Acabamento sofisticado com borda dourada vazada em alto relevo, perfeito para ceias de Natal, Réveillon, jantares especiais e datas comemorativas. Vidro resistente de excelente brilho e fácil limpeza, embalado com proteção reforçada para chegar intacto até a sua casa."
   },
@@ -1094,7 +1188,7 @@ const PRODUCTS = [
     freeShipping: true,
     urgency: {
       viewers: "3.150",
-      stock: "19"
+      stock: "1.580"
     },
     description: "Kit até 5 Sutiãs Poliamida Sem Aro com 3 Ajustes Confortável Básico Reforçado de Poliamida com Suporte Tridimensional e Sem Costura. Modelagem anatômica com efeito push-up suave (tamanhos P e M com bolha push-up; G e GG sem bolha para modelagem natural). Costuras invisíveis, reforço de base para segurança o dia todo, tecido macio e respirável. Disponível nos tamanhos P (38/40), M (42), G (44) e GG (46) e em 7 combinações de cores pelo mesmo valor promocional."
   },
@@ -1139,7 +1233,7 @@ const PRODUCTS = [
     freeShipping: true,
     urgency: {
       viewers: "2.720",
-      stock: "14"
+      stock: "218"
     },
     description: "TOMI MITO Conjunto Mochila Escolar 3 Peças (modelo X219) com mochila principal espaçosa (44 x 30 x 16 cm), bolsa de mão combinando e estojo organizador. Múltiplos bolsos frontais com zíper reforçado, fechos de engate rápido, alças acolchoadas confortáveis e tecido resistente para estudos, faculdade e uso cotidiano. Escolha entre 5 cores exclusivas (Vermelha, Preta, Rosa, Marrom e Roxa) ou a opção Aleatória."
   },
@@ -1177,7 +1271,7 @@ const PRODUCTS = [
     freeShipping: true,
     urgency: {
       viewers: "2.490",
-      stock: "16"
+      stock: "248"
     },
     description: "Kit Mochila Grande Feminina Escolar e Viagem Multineos Original com Estojo Organizador (21,5 x 15 x 5,5 cm) e Chaveiro de Flor Fofo. Mochila espaçosa (45 x 31 x 15 cm) com acabamento matelassê, divisória interna acolchoada para cadernos/notebook, bolsos laterais telados para garrafa, fivelas frontais ajustáveis e estojo amplo com divisória para lápis. Disponível nas cores Azul, Rosa e Preta."
   },
@@ -1218,7 +1312,7 @@ const PRODUCTS = [
     freeShipping: true,
     urgency: {
       viewers: "400.000",
-      stock: "7"
+      stock: "285"
     },
     description: "Console PlayStation 5 825GB SSD Controle Sem Fio DualSense + 2 Jogos Digitais Edição Digital 825GB. Desfrute do carregamento extremamente rápido com o SSD de altíssima velocidade, uma imersão mais profunda com suporte a feedback tátil, gatilhos adaptáveis e áudio 3D, além de uma geração incrível de jogos PlayStation®. Inclui console PS5 Slim Edição Digital, 1 controle sem fio DualSense original, base suporte, cabos HDMI e energia, e voucher para 2 jogos digitais completos. Produto 100% original Sony com garantia oficial de 12 meses e envio imediato com frete grátis Sedex para todo o Brasil."
   },
@@ -1259,7 +1353,7 @@ const PRODUCTS = [
     freeShipping: true,
     urgency: {
       viewers: "200.000",
-      stock: "12"
+      stock: "320"
     },
     description: "Jogo GTA 6 Edição Padrão (Standard) Físico Oficial – Pré-Venda Disponível – Grand Theft Auto VI. Grand Theft Auto VI leva você ao estado de Leonida, lar das ruas banhadas em neon de Vice City e muito além, na maior e mais imersiva evolução da série Grand Theft Auto de todos os tempos. Acompanhe a história de Jason e Lucia em uma trama cinematográfica de alta voltagem pelo submundo do crime. Mídia física oficial lacrada com mapa exclusivo de Vice City de colecionador e bônus digital de reserva. Envio prioritário no lançamento com garantia oficial e nota fiscal."
   },
@@ -1314,7 +1408,7 @@ const PRODUCTS = [
     freeShipping: true,
     urgency: {
       viewers: "2.480",
-      stock: "14"
+      stock: "340"
     },
     description: "LK Camisa Conjunto Lisa Masculina Slim Fit Manga Curta Férias na Praia Bolso Botão Crepinho. Kit completo com camisa manga curta de botões e bolso frontal + bermuda short com elástico confortável e cordão regulador. Confeccionado em tecido Crepinho de alto padrão: extremamente fresco, leve, respirável, toque suave e não amassa fácil. Modelagem Slim Fit elegante ideal para férias na praia, festas de fim de ano, Natal, Réveillon e passeios casuais. Disponível nos tamanhos P, M, G e GG em 7 cores exclusivas com garantia oficial e envio imediato Shopping Brasil."
   },
@@ -2185,7 +2279,7 @@ const PRODUCTS = [
       "Cereja 4,5L": "Mais de 100 vendidos",
       "Grafite 4,5L": "Mais de 100 vendidos"
     },
-    urgency: { viewers: "2.140", stock: "14" },
+    urgency: { viewers: "2.140", stock: "385" },
     badge: "Visor de Vidro",
     freeShipping: true,
     description: "Panela de Pressão com Visor de Vidro Grande Antiaderente 4,5L 6 Camadas de Alumínio Alta Durabilidade Cozimento Rápido e Seguro ENVIO IMEDIATO. Tampa com visor de vidro temperado transparente que permite acompanhar o cozimento dos alimentos sem abrir a panela. Revestimento antiaderente cerâmico interno e externo com 6 camadas que não gruda nada e facilita a limpeza. Cozimento ultra rápido com total segurança, cabo ergonômico antitérmico e trava de fechamento reforçada. Capacidade: 4,5 Litros."
@@ -2225,7 +2319,7 @@ const PRODUCTS = [
       "Branco Prata": "images/loja/relogio-poedagar-branco-prata.png",
       "Preto Total": "images/loja/relogio-poedagar-preto-total.png"
     },
-    urgency: { viewers: "1.420", stock: "16" },
+    urgency: { viewers: "1.420", stock: "420" },
     badge: "Luxo & Aço Inox",
     freeShipping: true,
     description: "Relógio Masculino POEDAGAR 910 Luxo Aço Inoxidável Quartzo Com Data Luminosa 30M Negócios Presente. Caixa e pulseira em aço inoxidável cirúrgico premium de alta durabilidade com fecho borboleta invisível. Movimento quartzo japonés de alta precisão com calendário de data e ponteiros luminescentes no escuro. Vidro de cristal mineral hardlex resistente a riscos. Resisténcia á prova d'água 30M (respingos, chuva e uso diário). Acompanha caixa oficial de luxo, manual e flanela - perfeito para presentear."
@@ -2261,7 +2355,7 @@ const PRODUCTS = [
       "Com Assento": 112.00,
       "Sem Assento": 98.00
     },
-    urgency: { viewers: "2.850", stock: "9" },
+    urgency: { viewers: "2.850", stock: "465" },
     badge: "350W - 35KM",
     freeShipping: true,
     description: "Patinete com Banco Elétrico Dobrável 350W | Autonomia 35KM + Velocidade 30KM/H | Suporta até 150KG. Motor potente de 350W com bateria de lítio de alta autonomia de até 35 km e velocidade máxima de 30 km/h. Sistema de freio a disco duplo, farol dianteiro de LED e luz de freio. Estrutura reforçada dobrável em 3 segundos. Disponível na versão Com Assento (com banco e bag almofadada confortável) e Sem Assento."
@@ -2295,7 +2389,7 @@ const PRODUCTS = [
       "Preto": "images/loja/aparelho-abdominal-treino.jpg",
       "Cinza": "images/loja/aparelho-abdominal-cinza.jpg"
     },
-    urgency: { viewers: "1.780", stock: "21" },
+    urgency: { viewers: "1.780", stock: "520" },
     badge: "Ventosa Dupla",
     freeShipping: true,
     description: "Aparelho Abdominal Multifuncional com Ventosa Dupla e Elásticos de Resisténcia para Exercícios em Casa, Braços, Pernas e Abdômen. Base estável com ventosa dupla de alto vácuo que adere com máxima firmeza em pisos lisos. Acompanha cordas elásticas tensoras removíveis com pegador emborrachado para treinar abdômen, costas, braços e pernas. Apoio de pernas acolchoado com espuma macia e 3 níveis de regulagem de altura."
@@ -3740,7 +3834,7 @@ const PRODUCTS = [
     colors: [],
     badge: "Mais Vendido",
     soldOut: false,
-    urgency: { viewers: "1.950", stock: "24" },
+    urgency: { viewers: "1.950", stock: "580" },
     freeShipping: true,
     description: "Gel de limpeza facial dermatológico para peles oleosas e acneicas com Vitamina C e Ácido Salicílico. Limpa profundamente os poros, reduz a oleosidade e previne cravos e espinhas."
   },
