@@ -2357,7 +2357,7 @@ function goToCheckout() {
     let sub = 0;
     cart.forEach(item => { sub += getCartItemPrice(item) * item.quantity; });
     let total = sub - ((STORE_CONFIG && typeof STORE_CONFIG.couponDiscount === "number") ? STORE_CONFIG.couponDiscount : 0.00);
-    if (total < 9.90) total = 9.90;
+    if (total < 5.00) total = 5.00;
     window.MetaPixel.trackInitiateCheckout(cart, total);
   }
 }
@@ -2450,7 +2450,7 @@ function updateCheckoutTotals() {
 
   const couponDiscount = (STORE_CONFIG && typeof STORE_CONFIG.couponDiscount === "number") ? STORE_CONFIG.couponDiscount : 0.00;
   let finalTotal = subtotal - couponDiscount;
-  if (finalTotal < 9.90) finalTotal = 9.90;
+  if (finalTotal < 5.00) finalTotal = 5.00;
 
   document.getElementById("checkoutSubtotal").textContent = `R$ ${subtotal.toFixed(2).replace('.', ',')}`;
   document.getElementById("checkoutTotalFinal").textContent = `R$ ${finalTotal.toFixed(2).replace('.', ',')}`;
@@ -2477,7 +2477,7 @@ async function processOrderCheckout() {
   let subtotal = 0;
   cart.forEach(item => { subtotal += getCartItemPrice(item) * item.quantity; });
   let finalTotal = subtotal - ((STORE_CONFIG && typeof STORE_CONFIG.couponDiscount === "number") ? STORE_CONFIG.couponDiscount : 0.00);
-  if (finalTotal < 9.90) finalTotal = 9.90;
+  if (finalTotal < 5.00) finalTotal = 5.00;
   finalTotal = Number(finalTotal.toFixed(2));
 
   // Meta Pixel InitiateCheckout (Disparado quando o cliente clica para processar o pagamento)
