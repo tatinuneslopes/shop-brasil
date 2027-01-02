@@ -1693,7 +1693,8 @@ function renderProducts(filterQuery = "") {
     list = list.filter(p => 
       p.title.toLowerCase().includes(q) || 
       p.categoryName.toLowerCase().includes(q) ||
-      (p.badge && p.badge.toLowerCase().includes(q))
+      (p.badge && p.badge.toLowerCase().includes(q)) ||
+      (p.searchTags && p.searchTags.toLowerCase().includes(q))
     );
   }
 
@@ -3620,6 +3621,13 @@ const PRODUCT_CUSTOM_REVIEWS = {
     "O AZUL é maravilhoso ao vivo! Coloquei dois chips e cartão de memória juntos sem precisar tirar nenhum. Chegou bem antes do prazo.",
     "Excelente custo-benefício! A Ilha Dinâmica fica bem legal e a câmera com IA tira fotos super nítidas. Recomendo demais a Shopping Brasil!",
     "Comprei pra minha mãe e ela amou — carregador rápido Type-C e bateria gigante. Valeu cada centavo!"
+  ],
+  "garrafa-termica-nurburgring-900ml-inox": [
+    "Garrafa sensacional! Peguei a Preta J1 por R$ 20,00 e a qualidade do aço inox é top demais — segura gelado o dia inteiro e não vaza nada!",
+    "Comprei a Branca J2 pro meu carro e fica perfeita no porta-copo! Chegou super rápido, alça super firme e estampa de Nürburgring impecável.",
+    "Por R$ 20,00 valeu demais! Já vou pedir mais duas de presente (Rosa J13 e Azul Marinho J8). Acabamento muito acima do preço!",
+    "Recebi certinho e muito bem embalada. Conserva água gelada por horas na academia e a tampa veda super bem.",
+    "Excelente atendimento e entrega rápida da Shopping Brasil. Recomendo demais!"
   ]
 };
 
@@ -3649,7 +3657,8 @@ const CUSTOM_REVIEW_PHOTO_1 = {
   "caderno-grande-espiral-capa-dura-gamer": "images/loja/caderno-gamer-todos.jpg",
   "climatizador-ar-ventisol-35l-clin35pro": "images/loja/climatizador-ventisol-1.jpg",
   "caderno-corinthians-neto-10-capa-dura-espiral": "images/loja/caderno-corinthians-verso.jpg",
-  "celular-android-14-69-12gb-512gb-8000mah": "images/loja/android14-prata.jpg"
+  "celular-android-14-69-12gb-512gb-8000mah": "images/loja/android14-prata.jpg",
+  "garrafa-termica-nurburgring-900ml-inox": "images/loja/garrafa-nurb-review-preta.jpg"
 };
 
 const CUSTOM_REVIEW_PHOTO_2 = {
@@ -3670,7 +3679,8 @@ const CUSTOM_REVIEW_PHOTO_2 = {
   "caderno-grande-espiral-capa-dura-gamer": "images/loja/caderno-gamer-interno.jpg",
   "climatizador-ar-ventisol-35l-clin35pro": "images/loja/climatizador-ventisol-3.jpg",
   "caderno-corinthians-neto-10-capa-dura-espiral": "images/loja/caderno-corinthians-dados.jpg",
-  "celular-android-14-69-12gb-512gb-8000mah": "images/loja/android14-azul.jpg"
+  "celular-android-14-69-12gb-512gb-8000mah": "images/loja/android14-azul.jpg",
+  "garrafa-termica-nurburgring-900ml-inox": "images/loja/garrafa-nurb-review-branca.jpg"
 };
 
 function getProductSpecificReviews(prod) {
