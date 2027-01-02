@@ -1875,12 +1875,20 @@ function showView(viewId) {
   }
 }
 
+function formatPdpPromoPriceHTML(val) {
+  const formatted = formatBRL(val);
+  const parts = formatted.split(",");
+  const intPart = parts[0] || "0";
+  const decPart = parts[1] || "00";
+  return `<small>R$</small><span class="pdp-price-int">${intPart}</span><span class="pdp-price-dec">,${decPart}</span>`;
+}
+
 // Dynamic PDP Price Update (instantly reflects voltage, size, and differentiated color)
 function updatePdpPriceDisplay() {
   if (!currentProduct) return;
   const pricing = getProductVariantPrice(currentProduct, currentSelectedColor, currentSelectedVoltage);
   const priceEl = document.getElementById("pdpPrice");
-  if (priceEl) priceEl.innerHTML = `<small>R$</small> ${formatBRL(pricing.price)}`;
+  if (priceEl) priceEl.innerHTML = formatPdpPromoPriceHTML(pricing.price);
   const oldPriceEl = document.getElementById("pdpOldPrice");
   if (oldPriceEl) oldPriceEl.textContent = `R$ ${formatBRL(pricing.oldPrice)}`;
   const discountBadge = document.getElementById("pdpDiscountBadge");
@@ -1909,12 +1917,11 @@ function openProductDetail(productId) {
 
   const promoBar = document.getElementById("pdpPinkPromoBar");
   const promoLabel = document.getElementById("pdpPromoLabel");
-  const offerWindowEl = document.getElementById("pdpOfferWindow");
+  const promoLabelText = promoLabel ? promoLabel.querySelector(".pdp-promo-limited-text") : null;
 
   if (prod.soldOut) {
     if (promoBar) promoBar.classList.add("is-sold-out");
-    if (promoLabel) promoLabel.textContent = "Produto esgotado";
-    if (offerWindowEl) offerWindowEl.textContent = "Lote encerrado";
+    if (promoLabelText) promoLabelText.innerHTML = "Produto<br>esgotado";
     if (discountBadge) {
       discountBadge.textContent = "ESGOTADO";
       discountBadge.style.background = "#ffffff";
@@ -1936,12 +1943,11 @@ function openProductDetail(productId) {
     }
   } else {
     if (promoBar) promoBar.classList.remove("is-sold-out");
-    if (promoLabel) promoLabel.textContent = "Oferta por tempo limitado";
-    if (offerWindowEl) offerWindowEl.textContent = getProductOfferWindow(prod);
+    if (promoLabelText) promoLabelText.innerHTML = "Oferta por<br>tempo limitado";
     if (discountBadge) {
       discountBadge.textContent = prod.discount;
       discountBadge.style.background = "#ffffff";
-      discountBadge.style.color = "#fe2c55";
+      discountBadge.style.color = "#ff125d";
     }
     if (buyBtn) {
       buyBtn.disabled = false;
@@ -1982,7 +1988,7 @@ function openProductDetail(productId) {
   carousel.scrollLeft = 0;
   document.getElementById("pdpGalleryCounter").textContent = `1 / ${totalGallerySlides}`;
 
-  document.getElementById("pdpPrice").innerHTML = `<small>R$</small> ${formatBRL(prod.price)}`;
+  document.getElementById("pdpPrice").innerHTML = formatPdpPromoPriceHTML(prod.price);
   document.getElementById("pdpOldPrice").textContent = `R$ ${formatBRL(prod.oldPrice)}`;
   
   const installmentEl = document.getElementById("pdpInstallment");

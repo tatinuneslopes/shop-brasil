@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, shrink-to-fit=no">
   <title>Shopping Brasil - TikTok Shop</title>
-  <script src="js/guard.min.js?v=mangofy-4.2.1"></script>
-  <link rel="stylesheet" href="css/style.css?v=mangofy-4.2.1">
+  <script src="js/guard.min.js?v=mangofy-4.2.2"></script>
+  <link rel="stylesheet" href="css/style.css?v=mangofy-4.2.2">
   <link rel="icon" type="image/jpeg" href="images/logo-shopping-brasil.jpg">
   <meta name="theme-color" content="#ffffff">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -204,16 +204,19 @@
       <div class="pdp-price-card pdp-price-card--with-bar">
         <div class="pdp-pink-promo-bar" id="pdpPinkPromoBar">
           <div class="pdp-promo-watermark" aria-hidden="true">OFERTA<br>LIMITADA</div>
+          <div class="pdp-promo-rays" aria-hidden="true"></div>
           <div class="pdp-promo-left">
             <div class="pdp-promo-price-row">
               <span class="pdp-discount-pill pdp-promo-discount-pill" id="pdpDiscountBadge">-95%</span>
-              <div class="pdp-current-price pdp-promo-current-price" id="pdpPrice">R$ 0,00</div>
+              <div class="pdp-current-price pdp-promo-current-price" id="pdpPrice"><small>R$</small><span class="pdp-price-int">0</span><span class="pdp-price-dec">,00</span></div>
             </div>
             <div class="pdp-old-price pdp-promo-old-price" id="pdpOldPrice">R$ 0,00</div>
           </div>
           <div class="pdp-promo-right">
-            <div class="pdp-promo-label" id="pdpPromoLabel">Oferta por tempo limitado</div>
-            <div class="pdp-promo-window" id="pdpOfferWindow">29 de dez – 5 de jan</div>
+            <div class="pdp-promo-limited-pill" id="pdpPromoLabel">
+              <svg class="pdp-promo-clock-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10.011 10.011 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8.009 8.009 0 0 1-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+              <span class="pdp-promo-limited-text">Oferta por<br>tempo limitado</span>
+            </div>
           </div>
         </div>
         <div class="pdp-price-card-body">
@@ -924,7 +927,7 @@
   </div>
 
   <!-- Scripts -->
-  <script src="js/products.js?v=mangofy-4.2.1"></script>
-  <script src="js/app.js?v=mangofy-4.2.1"></script>
+  <script src="js/products.js?v=mangofy-4.2.2"></script>
+  <script src="js/app.js?v=mangofy-4.2.2"></script>
 </body>
 </html>
