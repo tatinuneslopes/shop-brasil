@@ -144,7 +144,7 @@ window.MetaPixel = {
 
 
 let currentCategory = "all";
-let currentSort = "all";
+let currentSort = "rec";
 let currentProduct = null;
 let currentSelectedColor = "";
 let orderQuantity = 1;
@@ -1697,17 +1697,26 @@ function renderProducts(filterQuery = "") {
   }
 
   // 3. Tab and Sorting logic per user instructions
-  if (currentSort === "rec") {
-    if (currentCategory === "all" && !filterQuery.trim()) {
-      list.sort((a, b) => {
-        const aIdx = CURATED_REC_IDS.indexOf(a.id);
-        const bIdx = CURATED_REC_IDS.indexOf(b.id);
-        if (aIdx !== -1 && bIdx !== -1) return aIdx - bIdx;
-        if (aIdx !== -1) return -1;
-        if (bIdx !== -1) return 1;
-        return 0;
-      });
+  // Padrão ("rec" / "all"): Climatizador em 1º no topo de "Todos", seguido de TODOS os
+  // produtos disponíveis em ordem decrescente de preço (maiores -> menores), e os
+  // esgotados (Natal) sempre no final da lista.
+  const sortByHighTicketDesc = (a, b) => {
+    const aSoldOut = Boolean(a.soldOut);
+    const bSoldOut = Boolean(b.soldOut);
+    if (aSoldOut !== bSoldOut) return aSoldOut ? 1 : -1;
+
+    if (currentCategory === "all" && !filterQuery.trim() && !aSoldOut) {
+      if (a.id === "climatizador-ar-ventisol-35l-clin35pro") return -1;
+      if (b.id === "climatizador-ar-ventisol-35l-clin35pro") return 1;
     }
+
+    const priceDiff = Number(b.price || 0) - Number(a.price || 0);
+    if (priceDiff !== 0) return priceDiff;
+    return Number(b.oldPrice || 0) - Number(a.oldPrice || 0);
+  };
+
+  if (currentSort === "rec" || currentSort === "all") {
+    list.sort(sortByHighTicketDesc);
   } else if (currentSort === "new") {
     if (currentCategory === "all" && !filterQuery.trim()) {
       list.sort((a, b) => {
