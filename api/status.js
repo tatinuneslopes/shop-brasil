@@ -108,11 +108,13 @@ module.exports = async (req, res) => {
           });
         }
 
-        const normalizedStatus = normalizeStatus(tx && tx.payment_status);
+        const rawGatewayStatus = String((tx && tx.payment_status) || "").trim().toLowerCase();
+        const normalizedStatus = normalizeStatus(rawGatewayStatus);
         const record = {
           paymentCode: (tx && tx.payment_code) || id,
           externalCode: realExternalCode || ref || null,
           status: normalizedStatus,
+          gatewayStatus: rawGatewayStatus || null,
           amountCents: Number((tx && tx.payment_amount) || 0) || null,
           approvedAt: (tx && tx.approved_at) || null,
           verifiedAt: new Date().toISOString(),
@@ -129,6 +131,7 @@ module.exports = async (req, res) => {
           ref: record.externalCode,
           paid: normalizedStatus === "approved",
           status: normalizedStatus,
+          gatewayStatus: record.gatewayStatus,
           amountCents: record.amountCents,
           approvedAt: record.approvedAt,
           message: STATUS_MESSAGES[normalizedStatus] || STATUS_MESSAGES.pending,

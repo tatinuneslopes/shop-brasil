@@ -122,7 +122,8 @@ module.exports = async (req, res) => {
   const paymentCode = String(data.payment_code || data.id || "").trim();
   const webhookExternalCode = String(data.external_code || data.external_reference || "").trim();
   const webhookStatus = normalizeStatus(data.payment_status || data.status);
-  const webhookAmountCents = Number(data.payment_amount || 0);
+  const rawWebhookAmount = Number(String(data.payment_amount ?? data.amount ?? 0).replace(",", "."));
+  const webhookAmountValid = Number.isFinite(rawWebhookAmount) && rawWebhookAmount > 0;
 
   if (!paymentCode) {
     return res.status(400).json({ ok: false, error: "Missing payment_code" });
@@ -163,7 +164,8 @@ module.exports = async (req, res) => {
     }
 
     const tx = check.tx;
-    const realStatus = normalizeStatus(tx.payment_status);
+    const realStatusRaw = String(tx.payment_status || "").trim().toLowerCase();
+    const realStatus = normalizeStatus(realStatusRaw);
     const realExternalCode = String(tx.external_code || "").trim();
     const realAmountCents = Number(tx.payment_amount || 0);
 
@@ -173,16 +175,28 @@ module.exports = async (req, res) => {
       return res.status(400).json({ ok: false, error: "external_code mismatch" });
     }
 
-    if (webhookAmountCents > 0 && realAmountCents > 0 && webhookAmountCents !== realAmountCents) {
-      console.warn("[api/webhook] payment_amount mismatch:", { paymentCode, webhookAmountCents, realAmountCents });
-      return res.status(400).json({ ok: false, error: "payment_amount mismatch" });
+    // A Mangofy envia payment_amount em REAIS em alguns webhooks (ex.: 89.9, 197, 6.9),
+    // enquanto GET /api/v1/payment/{code} retorna em CENTAVOS (ex.: 8990, 19700, 690).
+    if (webhookAmountValid && realAmountCents > 0) {
+      const asCentsDirect = Math.round(rawWebhookAmount);
+      const asReaisToCents = Math.round(rawWebhookAmount * 100);
+      if (asCentsDirect !== realAmountCents && asReaisToCents !== realAmountCents) {
+        console.warn("[api/webhook] payment_amount mismatch:", {
+          paymentCode,
+          rawWebhookAmount,
+          asCentsDirect,
+          asReaisToCents,
+          realAmountCents
+        });
+        return res.status(400).json({ ok: false, error: "payment_amount mismatch" });
+      }
     }
 
     const record = {
       paymentCode,
       externalCode: realExternalCode || webhookExternalCode || null,
       status: realStatus,
-      amountCents: realAmountCents || webhookAmountCents || null,
+      amountCents: realAmountCents || (webhookAmountValid ? Math.round(rawWebhookAmount < 1000 && !Number.isInteger(rawWebhookAmount) ? rawWebhookAmount * 100 : rawWebhookAmount) : null),
       approvedAt: tx.approved_at || null,
       verifiedAt: new Date().toISOString(),
       verifiedByApi: true
@@ -202,6 +216,8 @@ module.exports = async (req, res) => {
       externalCode: record.externalCode,
       webhookStatus,
       realStatus,
+      realStatusRaw,
+      rawWebhookAmount,
       amountCents: record.amountCents
     });
 
